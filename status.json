@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T17:56:46Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Night Shift",
     "task": "Revisit"
@@ -33,5 +28,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T17:56:55Z"
+  "checked": "2026-12-28T18:00:10Z"
 }
