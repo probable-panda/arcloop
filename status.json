@@ -3,7 +3,7 @@
   "current": {
     "name": "Night Shift",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T17:34:01Z"
   },
   "upcoming": {
@@ -29,5 +29,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T17:34:14Z"
+  "checked": "2026-12-28T17:37:18Z"
 }
