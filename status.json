@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T16:08:11Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
@@ -24,6 +19,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "pending": [
@@ -31,5 +29,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:11:12Z"
+  "checked": "2026-12-28T16:15:45Z"
 }
