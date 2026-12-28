@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The House Goes Dark",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T21:49:33Z"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T21:58:49Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -38,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T21:57:55Z"
+  "checked": "2026-12-28T21:58:59Z"
 }
