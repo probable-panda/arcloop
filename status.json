@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Echo Vault",
-    "task": "Repair",
-    "phase": "Checking publication",
-    "started": "2026-12-28T15:58:16Z"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T16:05:40Z"
   },
   "upcoming": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -35,5 +35,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:04:42Z"
+  "checked": "2026-12-28T16:05:46Z"
 }
