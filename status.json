@@ -3,7 +3,7 @@
   "current": {
     "name": "Compare drafts · macOS",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T17:52:09Z"
   },
   "upcoming": {
@@ -30,5 +30,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T17:52:15Z"
+  "checked": "2026-12-28T17:55:04Z"
 }
