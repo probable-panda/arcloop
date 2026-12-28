@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T17:16:14Z"
+  },
+  "upcoming": {
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
-  "repairs": [
-    {
-      "name": "Field inspection · mobile"
-    }
-  ],
+  "repairs": [],
   "pending": [
     {
       "name": "Night Shift"
@@ -28,5 +29,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-28T17:16:13Z"
+  "checked": "2026-12-28T17:16:31Z"
 }
