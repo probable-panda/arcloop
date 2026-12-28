@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T20:30:40Z"
+    "name": "Night Shift",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T20:34:27Z"
   },
   "upcoming": {
-    "name": "Night Shift",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -22,9 +22,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Night Shift"
-    },
     {
       "name": "Frame-by-frame animation · iPad"
     },
@@ -41,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T20:30:47Z"
+  "checked": "2026-12-28T20:34:38Z"
 }
