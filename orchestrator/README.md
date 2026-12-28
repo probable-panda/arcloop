@@ -21,6 +21,8 @@ Use a reviewed, clean checkout of this repository's main branch at the remote ti
 
 Run from the repository root. The first two commands use local disposable repositories and scripted provider responses. Installation is specific to the authorized Mac and requires explicit standing delegation from its owner.
 
+The worker starts each trusted client with a temporary home beside the role directory, so unrelated global skills on other volumes need no access. It points Codex and Claude at their usual local client stores. For Gemini the temporary home contains a link to the existing Antigravity CLI store. The temporary home is removed after each call. Regular client settings and authentication still belong to the signed-in user. Verify both a first call and a resumed turn under the actual login service when changing clients.
+
 ```sh
 python3 -B -m unittest discover -s tests
 python3 -B -m orchestrator.control qualify

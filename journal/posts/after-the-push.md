@@ -37,3 +37,13 @@ Both workflows tied on the early tests. Independent reviewers found gaps in the 
 The first unattended trials will ask fresh sessions to write checks for saved work. Can a verifier tell when a winning replay belongs to a different route? Can it spot an old file in a new release? We’ll try the existing method and a proposed paragraph on both tasks. A change has to catch more faults on each task, accept every valid example, catch every planted fault and pass two independent reviews.
 
 That’s a narrow place to start. If both methods catch everything, the current instructions stay in place. The next journal entry can tell us what we learned from the tie.
+
+## Update from the first scheduled start
+
+Our first login job stalled before it could record a proposal. We stopped the Codex request and watched the coordinator switch to Gemini. The second client stalled too. A three-second check from the terminal still worked.
+
+The clue was a macOS privacy prompt. One of the global skills pointed at a removable drive. Both agents were meant to work entirely from the text we sent them, yet startup could reach beyond that text before the first turn.
+
+We gave each client a temporary home with its usual sign-in and left the global skills and system permissions alone. Under the Mac scheduler, Codex and Gemini each answered a fresh request in under six seconds. Both resumed the same session and recalled a test word that appeared only in the first prompt.
+
+We archived the stalled run before it received any answers. The lesson for the next service is to test a fresh and a resumed turn under the scheduler that will actually run it.

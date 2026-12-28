@@ -200,6 +200,36 @@ class Providers(unittest.TestCase):
         time.sleep(.95)
         self.assertFalse((self.dir / "escaped").exists())
 
+    def test_client_home_is_ephemeral_and_separate(self):
+        account = self.dir / "account"
+        (account / ".agents/skills").mkdir(parents=True)
+        store = account / ".gemini/antigravity-cli"
+        store.mkdir(parents=True)
+        (store / "existing").write_text("preserve")
+        work = self.dir / "job/work"
+        work.mkdir(parents=True)
+        homes = []
+        def inspect(args, data, directory, env):
+            temp = Path(env["HOME"])
+            homes.append(temp)
+            self.assertEqual(temp.parent, directory.parent)
+            self.assertNotEqual(temp, directory)
+            self.assertFalse((temp / ".agents").exists())
+            if args[0] == "codex":
+                self.assertEqual(env["CODEX_HOME"], str(account / ".codex"))
+            elif args[0] == "claude":
+                self.assertEqual(env["CLAUDE_CONFIG_DIR"], str(account / ".claude"))
+            else:
+                self.assertEqual((temp / ".gemini/antigravity-cli").resolve(), store)
+                raise providers.Unavailable()
+        with patch.dict(os.environ, {"HOME": str(account)}), patch.object(providers, "_communicate", inspect):
+            for command in ["codex", "claude"]:
+                providers._execute([command], b"", work)
+            with self.assertRaises(providers.Unavailable):
+                providers._execute(["agy"], b"", work)
+        self.assertTrue(all(not p.exists() for p in homes))
+        self.assertEqual((store / "existing").read_text(), "preserve")
+
 
 if __name__ == "__main__":
     unittest.main()

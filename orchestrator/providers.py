@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import tempfile
 import time
 from uuid import UUID
 
@@ -105,8 +106,26 @@ def _request(provider, prompt, directory, session):
 
 
 def _execute(args, data, directory):
-    # Do not forward API keys, provider overrides or the host's own thread ID.
-    env = {key: os.environ[key] for key in ("HOME", "PATH") if key in os.environ}
+    # A global skill can point at a removable volume. From launchd that can
+    # block startup on a privacy prompt before the CLI accepts any input.
+    # Keep the normal signed-in client store, without inheriting global skills.
+    with tempfile.TemporaryDirectory(prefix="client-home-", dir=directory.parent) as tmp:
+        client = Path(tmp)
+        env = {"HOME": tmp, "PATH": os.environ["PATH"]}
+        if args[0] == "codex":
+            env["CODEX_HOME"] = str(Path.home() / ".codex")
+        elif args[0] == "claude":
+            env["CLAUDE_CONFIG_DIR"] = str(Path.home() / ".claude")
+        elif args[0] == "agy":
+            store = Path.home() / ".gemini/antigravity-cli"
+            _require(store.is_dir() and not store.is_symlink(), "missing local Gemini store")
+            (client / ".gemini").mkdir(mode=0o700)
+            (client / ".gemini/antigravity-cli").symlink_to(store, target_is_directory=True)
+        return _communicate(args, data, directory, env)
+
+
+def _communicate(args, data, directory, env):
+    # Never forward API keys, provider overrides or the host's own thread ID.
     proc = subprocess.Popen(args, cwd=directory, env=env, start_new_session=True,
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     try:
