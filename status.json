@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T17:49:30Z"
+    "name": "Compare drafts · macOS",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T17:52:09Z"
   },
   "upcoming": {
-    "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -17,9 +17,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Compare drafts · macOS"
-    },
     {
       "name": "Frame-by-frame animation · iPad"
     },
@@ -33,5 +30,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T17:49:41Z"
+  "checked": "2026-12-28T17:52:15Z"
 }
