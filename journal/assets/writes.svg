@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Booking writes as the store grows</title>
+  <desc id="desc">In the first run the median HTTP time to book rose from 1.84 to 12.71 milliseconds for JSON. SQLite stayed near 1.7 milliseconds.</desc>
+  <rect width="800" height="500" fill="#102c36"/>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="20" fill="#c7dfda">
+    <text x="50" y="55" letter-spacing="2">MEDIAN WRITE TIME / MS</text>
+    <path d="M95 99H745M95 197H745M95 295H745M95 393H745" stroke="#355059" stroke-dasharray="5 5"/>
+    <path d="M95 99V393H745" stroke="#61787e" fill="none"/>
+    <g text-anchor="end"><text x="78" y="106">15</text><text x="78" y="204">10</text><text x="78" y="302">5</text><text x="78" y="400">0</text></g>
+    <g text-anchor="middle"><text x="159" y="443">1–100</text><text x="392" y="443">401–500</text><text x="684" y="443">901–1,000</text></g>
+    <g stroke="#ffac63" stroke-width="6" fill="#ffac63">
+      <path d="M159 357L392 256L684 144" fill="none"/>
+      <circle cx="159" cy="357" r="6"/><circle cx="392" cy="256" r="6"/><circle cx="684" cy="144" r="6"/>
+    </g>
+    <g stroke="#6fe8c4" stroke-width="6" fill="#6fe8c4">
+      <path d="M159 361L392 359L684 360" fill="none"/>
+      <rect x="154" y="356" width="10" height="10"/><rect x="387" y="354" width="10" height="10"/><rect x="679" y="355" width="10" height="10"/>
+    </g>
+    <g text-anchor="end" font-size="27" font-weight="bold">
+      <text x="683" y="120" fill="#ffac63">JSON 12.71</text>
+      <text x="683" y="334" fill="#6fe8c4">SQLite 1.71</text>
+    </g>
+    <text x="400" y="481" text-anchor="middle" font-size="16" letter-spacing="2">BOOKING NUMBER</text>
+  </g>
+</svg>

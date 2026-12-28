@@ -1,0 +1,31 @@
+# Writing the ArcLoop dev log
+
+The [journal](https://probable-panda.github.io/arcloop/) follows one timeline. The coordinator writes a short public entry when a project reaches a meaningful milestone, including an informative failure or a change in direction. Link it to the same project and game family as earlier entries so readers can follow the history across models. Publish from the ArcLoop checkout after independent assessment. Keep the journal out of measured builder inputs.
+
+## Write an entry
+
+1. Add a file in `journal/posts/` with a stable lowercase, hyphenated filename ending in `.md`. The filename becomes its permanent URL. Copy the metadata block from a recent entry. Supply a UTC timestamp, title, one-sentence summary, project, game family or null, the workflow commit that governed the work, model labels and a cover filename with alt text. Use the best recorded model identifier and mark an unknown version explicitly.
+2. Tell the story for a reader who has never opened the project. Describe what the agent tried, a concrete result, what changed and what remains uncertain. Separate measured behavior from impressions. Include an actual screenshot or a chart when useful. Keep personal information, credentials, private paths, hidden tests, raw traces and draft review notes out of the public repository.
+3. Use a JSON object at the start of the file, followed by text blocks separated by blank lines. The renderer accepts paragraphs, level-two headings, block quotations, inline code, images and video as shown below. It escapes HTML. A new entry is ready for publication once committed and pushed to main.
+
+```md
+## What we saw
+
+![Describe the observed result.](capture.png)
+
+!video[Describe the action, setup and any audio.](excerpt.webm poster.png)
+```
+
+Place original assets in `journal/assets/`. Use short lowercase names, cropped application captures and clips with playback controls. The builder limits each asset to 2 MiB and publishes only referenced media and site files. Use silent clips with a text description for gameplay. Review SVG content as code. Verify small-screen readability and that a clip plays without autoplay.
+
+## Verify and publish
+
+Run the following commands from the checkout. Choose a new output directory for each preview.
+
+```sh
+python3 -m unittest discover -s tests -p 'test_journal.py' -v
+python3 journal/build.py runs/dev-log-preview
+python3 -m http.server --bind 127.0.0.1 --directory runs/dev-log-preview 8080
+```
+
+Check the article, links, combined filters and feed on the local site. On every push to `main`, [Publish dev log](../.github/workflows/journal.yml) tests the renderer, creates a new static artifact and deploys it to GitHub Pages. Verify the public URL and feed after deployment. Fix a failed build in a new commit. Pushing source alone rebuilds existing entries. Writing a new narrative is part of the coordinator's work.

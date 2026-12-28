@@ -2,6 +2,8 @@
 
 ArcLoop is a portable set of workflows for agents that build and maintain software. An owner sets the goal. Agents choose an approach, implement, verify, review and improve it. Each run leaves enough evidence for another agent to continue and a short explanation the owner can hear without opening a file.
 
+Follow the [dev log](https://probable-panda.github.io/arcloop/) or subscribe to the [RSS feed](https://probable-panda.github.io/arcloop/feed.xml). When coordinating work in this repository, [write a journal entry](journal/README.md) at meaningful milestones. Keep publication on the coordinator side of an evaluation.
+
 ## Give an agent a goal
 
 Use this instruction as a goal in your agent, a task in your orchestrator or an ordinary prompt. The brief can be a few sentences, a file in this repository or a separate product document.
