@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T17:04:58Z"
+    "name": "Tidekeepers",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T17:07:50Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
-    "task": "Revisit"
+    "name": "Platformer + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Tidekeepers"
-    },
     {
       "name": "Field inspection · mobile"
     }
@@ -33,5 +30,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T17:05:11Z"
+  "checked": "2026-12-28T17:08:00Z"
 }
