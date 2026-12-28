@@ -1,13 +1,13 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
+    "name": "Echo Vault",
     "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T13:59:58Z"
+    "phase": "Building",
+    "started": "2026-12-28T14:09:33Z"
   },
   "upcoming": {
-    "name": "Echo Vault",
+    "name": "Frame-by-frame animation · iPad",
     "task": "First build"
   },
   "waiting": null,
@@ -33,7 +33,11 @@
     {
       "name": "Tidekeepers",
       "post": "loop-20261228t134405z-p5"
+    },
+    {
+      "name": "Field inspection · mobile",
+      "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:09:02Z"
+  "checked": "2026-12-28T14:09:34Z"
 }
