@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T18:59:51Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T19:04:40Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Crate puzzles",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [],
@@ -27,7 +27,10 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T19:03:08Z"
+  "checked": "2026-12-28T19:04:42Z"
 }
