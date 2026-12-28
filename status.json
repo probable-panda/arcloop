@@ -1,21 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Inventory + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T23:34:35Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T23:58:49Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [],
   "pending": [
-    {
-      "name": "Frame-by-frame animation · iPad"
-    },
     {
       "name": "Tidekeepers"
     },
@@ -32,5 +29,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T23:56:36Z"
+  "checked": "2026-12-28T23:58:56Z"
 }
