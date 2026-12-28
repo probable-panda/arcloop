@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T16:48:19Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T16:50:47Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Inventory + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Field inspection · mobile"
-    },
     {
       "name": "Frame-by-frame animation · iPad"
     },
@@ -33,5 +30,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T16:48:29Z"
+  "checked": "2026-12-28T16:50:48Z"
 }
