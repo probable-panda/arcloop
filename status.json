@@ -3,7 +3,7 @@
   "current": {
     "name": "The Last Bulletin",
     "task": "First build",
-    "phase": "Preparing report",
+    "phase": "Checking publication",
     "started": "2026-12-28T19:59:52Z"
   },
   "upcoming": {
@@ -37,5 +37,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T20:09:25Z"
+  "checked": "2026-12-28T20:09:43Z"
 }
