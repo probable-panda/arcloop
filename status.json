@@ -3,7 +3,7 @@
   "current": {
     "name": "The Flour Trail",
     "task": "First build",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-28T21:05:21Z"
   },
   "upcoming": {
@@ -41,5 +41,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T21:05:23Z"
+  "checked": "2026-12-28T21:09:58Z"
 }
