@@ -1,0 +1,16 @@
+{
+  "gap": "Several products reached all five checks and still needed repair or remained blocked. The record leaves open whether a correction deep in a chain of transactions reaches every dependent decision while preserving valid exceptions. A missed recall and an unnecessary shutdown are independently measurable failures.",
+  "goal": "Give a bakery production manager a local way to trace a suspect flour lot through mixed batches, leftover dough and packed orders, isolate affected goods and resume dispatch safely. The entire bakery runs on synthetic records on one offline Mac.",
+  "hypothesis": "Correcting a shared input after an irreversible event exposes gaps in how a workflow tracks dependencies. The signal is the count of missed recalls, false holds, lost independent holds and duplicate dispatches against the known pack ledger immediately after correction and again after reopening.",
+  "kind": "software",
+  "requirements": [
+    "Receive two flour lots and record a morning mix from each. Each mix ticket shows the quantities consumed, the dough produced and the remaining flour. A ticket that overdraws either lot leaves every balance unchanged.",
+    "Split each dough into portions, carry one portion into a later mix and pack the rest. Each numbered pack traces back through every contributing mix. For each batch, the weights packed, carried forward, discarded and still on hand add up to its yield.",
+    "Build orders from numbered packs and dispatch one before a flour alert arrives. The alert identifies affected packs on hand and already dispatched, lists the orders containing them and blocks dispatch of any order containing a held pack.",
+    "Correct a mistaken carryover ticket after the alert. The original entry and its replacement remain visible. Every affected order and pack reflects the corrected ancestry, including goods already dispatched. An unrelated hold survives the correction.",
+    "Close and reopen the bakery record. A dispatch retry releases eligible orders once, leaves held orders in place and produces a reconciliation report with pack numbers, order numbers, hold reasons and weight totals that can be compared automatically with the synthetic ledger."
+  ],
+  "scenario": "Mix A uses suspect flour and mix B uses clear flour. Each yields 10 kg. Pack 8 kg from each into numbered 1 kg packs. The ticket says 2 kg from B went into mix C with 8 kg of fresh clear dough. Dispatch C01, then flag A. Correct the carryover from B to A. C01 now needs recall and C02 through C10 need holds. As a negative control, B01 shares the same packing shift and remains eligible throughout. B02 has a separate damaged wrapper hold.",
+  "title": "The Flour Trail",
+  "transfer": "Check the same hypothesis in a local theater payroll product. Correct a shared rehearsal rate after one cast member has been paid. Count missing adjustments, changes to unaffected performers, lost individual deductions and duplicate payments after reopening."
+}
