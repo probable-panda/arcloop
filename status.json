@@ -3,7 +3,7 @@
   "current": {
     "name": "Issue triage",
     "task": "Repair",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-28T15:23:09Z"
   },
   "upcoming": {
@@ -41,5 +41,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:25:31Z"
+  "checked": "2026-12-28T15:26:50Z"
 }
