@@ -1,0 +1,16 @@
+{
+  "gap": "Tidekeepers and Reeds of the Drowned Light remained blocked with all five outcomes checked. The record leaves open whether a product can distinguish a poor early choice from a genuinely impossible plan. Both can strand the last participant even when every individual eligibility check succeeds.",
+  "goal": "Give a school debate director an offline tournament desk that turns signed off results into standings and a playable next round. The director can explain why a draw failed, weigh a narrow exception and issue matching team slips and room sheets before the next bell. A synthetic tournament runs entirely on one Mac.",
+  "hypothesis": "Global feasibility hypothesis. A workflow that handles interdependent choices can recover the unique legal draw, identify the exact shortage after one eligibility change and recover with one exception. The measurable signals are three expected pairs per feasible draw, two teams competing for one opponent in the blocked draw and zero issued records while blocked.",
+  "kind": "software",
+  "requirements": [
+    "Record each debate by round, room, affirmative team, negative team, winner and speaker points. Reject duplicate appearances and incomplete results. Closing a round produces standings ordered by wins, then total points, then team code.",
+    "Build the next draw from declared sides, available rooms and prior opponents. Pair every active team exactly once without rematches. Among complete legal draws minimize the sum of absolute differences in wins, breaking ties by the alphabetic list of affirmative and negative team code pairs.",
+    "When no complete pairing exists despite sufficient rooms, show a group of teams on one side with fewer distinct eligible opponents than members. List those opponents and the exclusions responsible. Keep the round open and withhold all slips and room sheets.",
+    "Let the director preview a single named rematch exception with its effect on the draw and score differences. Applying it permits only that pair in that round. Withdrawing it before issue restores the original restrictions and clears any dependent preview.",
+    "Issue the complete draw to numbered rooms in pair order. Save a local packet containing one slip per team, one sheet per room and a draw register naming any exception. Reopening the tournament preserves the issued assignments and reproduces the same packet contents."
+  ],
+  "scenario": "Use three rooms and equal win totals. Affirmatives A, B and C have eligible negatives X and Y, X alone, and Y and Z respectively. All other pairs are prior opponents. The complete draw is A-Y, B-X, C-Z. For the negative control add A-Y to prior opponents. Every team still has a candidate, yet A and B share only X. No packet can issue. Allow B-Y once to recover A-X, B-Y, C-Z. Withdraw and reapply it before issue.",
+  "title": "The Pairing Desk",
+  "transfer": "Check transfer on a museum packing planner that assigns objects to distinct fitted cases under size and cushioning limits. Measure whether it finds a complete fit when the first choice strands an object, identifies the competing objects after one insert changes and restores a full packing list with one replacement insert."
+}
