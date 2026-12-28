@@ -1,0 +1,16 @@
+{
+  "gap": "Field inspection reached only checks 4 and 5. Frame-by-frame animation missed check 1 and Compare drafts missed check 3. The record leaves open whether a user can act on the same physical detail through several transformed views. A convincing overlay can hide a misplaced edit, especially when the same alignment points also serve as proof of accuracy.",
+  "goal": "A paintings conservator needs to map cracks across visible light and infrared photographs before a treatment session. Build a local Mac workbench with synthetic paintings, paired photographs and known surface landmarks. The conservator can align the photographs, trace damage and take a reliable measurement sheet to the bench. Everything works offline.",
+  "hypothesis": "Independent spatial checks expose errors that survive a round trip through the same view. Measure the largest endpoint displacement in millimetres after each view change and exposure replacement, the absolute error against 58 mm and whether the deliberately shifted alignment releases a sheet.",
+  "kind": "software",
+  "requirements": [
+    "Open a study containing two paintings with similar details. Each has a full visible light photograph, a rotated and cropped infrared photograph and a ruler. Switching paintings restores each study's own view and unfinished work.",
+    "Pair landmarks across the two photographs to align them. A movable dividing line reveals the other photograph beneath the same point on the painting. Show the alignment error at independent check marks in millimetres.",
+    "Trace a branching crack across both views while zooming and panning. Selecting a branch from either photograph highlights the same branch in both. Report total length in millimetres with the shared trunk counted once.",
+    "Replace the infrared photograph with a differently cropped exposure. Keep the original traces anchored to the painting, flag the missing alignment and withhold the measurement sheet until a fresh alignment passes the independent checks.",
+    "Save and reopen the recovered study. Produce a local measurement sheet with painting identity, exposure identity, numbered branch endpoints, individual lengths and total length. Its coordinates and measurements remain identical across changes in zoom, pan and divider position."
+  ],
+  "scenario": "Use a synthetic painting with a 30 mm trunk and two branches of 12 and 16 mm. The sheet should read 58 mm. As a negative control, shift every infrared alignment pick 5 mm right while leaving the independent check marks fixed. The picks still fit one another exactly, but the 1 mm check limit must block the sheet. Correct the picks and recover the original endpoints and total. Known landmark coordinates and numeric sheet contents allow automatic comparison.",
+  "title": "Under the Varnish",
+  "transfer": "Check transfer in a local astronomy workbench where an observer marks stars across rotated telescope exposures. Measure the displacement of known stars after switching exposures and whether a consistently offset alignment admits a false motion report."
+}
