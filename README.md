@@ -1,17 +1,25 @@
 # ArcLoop
 
-ArcLoop is a portable, self-improving methodology for agent-executed software development. Games are its first proving ground, not its limit.
+ArcLoop is a portable set of workflows for agents that build and maintain software. An owner sets the goal. Agents choose an approach, implement, verify, review and improve it. Each run leaves enough evidence for another agent to continue and a short explanation the owner can hear without opening a file.
 
-## Starting point
+## Give an agent a goal
 
-Humans direct product intent and acceptance. Agents implement, test, review, document friction, and propose process improvements. The method itself is versioned and experimentally evaluated.
+Use this instruction as a goal in your agent, a task in your orchestrator or an ordinary prompt. The brief can be a few sentences, a file in this repository or a separate product document.
 
-Read `docs/OPERATING_CONTRACT.md`, then `docs/LOOPS.md`. The first experiment is in `evals/EXPERIMENT_001.md`. A fresh-context coding agent can begin with `handoffs/CODEX_START.md`.
+> Apply ArcLoop at `<repository or workflow directory>` to build the product in `<brief>` end to end.
 
-This is a version-zero proposal, not a validated methodology. The private repository `probable-panda/arcloop` was verified on 2026-12-27.
+The agent refines the brief, builds and tests the product, runs independent reviews, fixes issues and delivers a verified result with a short spoken summary. **Human review is optional unless the owner explicitly requests a stop.** For example, “Show me the first working version” invites feedback. “Stop after the first working version until I approve” sets a stopping point.
 
-The [Pong execution contract](evals/pong/CONTRACT.md) and [evaluator](evals/pong/README.md) cover the first game. Early play checks use standalone macOS and web. Windows and Linux builds wait for fleet hosts. The [first pilot](evals/pong/PILOT_001.md) exercises the workflow with one builder. No comparative runs have been executed.
+## Start here as the agent
 
-## Latest session decisions
+Follow [WORKFLOW.md](docs/WORKFLOW.md). Use the [product brief](docs/BRIEF.md) to fill gaps and the [run record](docs/RUN.md) to keep the work resumable. Keep the product in its own workspace. The owner can supply constraints and preferences at any time.
 
-The builder chooses a stack inside the [workflow](docs/WORKFLOW.md) and records the tradeoffs in a [stack decision](docs/STACK_DECISION.md). See [fresh workspaces](docs/WORKSPACES.md) for preparing a game directory. [Experiment 001](evals/EXPERIMENT_001.md) leaves the comparison policy open. Experiment 002 compares fresh and shared foundations. The [game ladder](evals/suite/README.md) keeps all eight core briefs fixed.
+The whole method travels as the plain Markdown `docs/` directory. The host supplies execution and persistence. [Decision rights](docs/OPERATING_CONTRACT.md) and [delivery and improvement loops](docs/LOOPS.md) apply across hosts. There are no default caps on elapsed time or model usage.
+
+## Test the method
+
+The [evaluation catalog](evals/README.md) separates the eight frozen game briefs from proposed software tasks. The [Sunwake pilot](evals/pong/PILOT_001.md) tested one game on macOS and the web. It exercises the workflow and provides no comparative evidence yet.
+
+## Integrations
+
+Use [local CLI and T3 examples](adapters/LOCAL.md) when they suit the host. The [Pong evaluator](evals/pong/README.md) belongs to its benchmark. Neither is required to use the core workflow.

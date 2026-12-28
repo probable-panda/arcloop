@@ -13,7 +13,7 @@ The evaluator checks adapter responses and saves evidence. Verify the adapter wi
 
 ## Single pilot
 
-Give a fresh builder only `01-pong.md`, `CONTRACT.md`, `PILOT.md` and `STACK_DECISION.md` in an otherwise empty workspace. Preserve copies and hashes. Keep evaluator code, scores and older builds out of that workspace. Save the results under a unique run directory.
+Follow the [workspace recipe](WORKSPACE.md) to give a fresh builder only `01-pong.md`, `CONTRACT.md`, `PILOT.md` and `STACK_DECISION.md` in an otherwise empty workspace. Preserve copies and hashes. Keep evaluator code, scores and older builds out of that workspace. Save the results under a unique run directory.
 
 Set `run_type` to `pilot`, `stack.policy` to `open` and `stack.owner_preferences` to `[]`. Capture a stack constraint if the owner gives one. Record first playable as elapsed seconds to the first point scored with real controls, including setup. Record each verified change with its description, elapsed seconds and evidence. Preserve tool creation, testing and switch costs, including failed attempts. Unknown values stay null with reasons. The evaluator checks these observations against the trace. Give blind reviewers only anonymous playable artifacts.
 
@@ -23,9 +23,11 @@ Use [the comparison questions](../EXPERIMENT_001.md) in the retrospective. Keep 
 
 1. Copy `manifest.example.json` and freeze the settings in CONTRACT.md, including methodology and fixture revisions, evaluator host, active targets and one common playtest target. When a host joins the fleet, add its target to `active_targets` for the next comparison and change its status from `deferred` to `pending`. Keep paid execution blocked until approved.
 2. Create a fresh workspace and fresh agent session per arm; copy only allowed inputs. Keep evaluator and previous artifacts inaccessible. Record randomized A/B order. Never use the current implementation conversation as a builder trial.
-3. Export complete builder trace and tool transcript, exact prompt, source/build and launch instructions. Record usage from provider reports; unavailable metrics stay null with a reason. Do not estimate them as zero.
+3. Preserve the first submission. Export the available builder trace, tool transcript, exact prompt, source, build and launch instructions. Record usage from provider reports. Leave unavailable metrics null with a reason. Resume the same session for the [retrospective](../../docs/REVIEW.md). Record a fresh code review per pass, preserve failed revisions and keep separate results for fixes until both code quality and correctness pass.
 4. The independent evaluator runs this harness once, checks that all active builds share the simulation and records the console port considerations. For each active target, record the artifact, checklist, video, runtime logs and result (`pass`, `fail` or `pending`). Record the reason for any missing check. A browser run on a desktop OS covers only the web target.
 5. Give blind reviewers anonymous artifacts on the common playtest target. Retain the restricted condition mapping separately.
-6. Record per-dimension craft and creativity, blockers and human playtest findings. Retrospective of B produces a versioned candidate methodology for C, without giving prior builds to C. Preserve failures. Do not promote methodology based on one trial.
+6. Record per-dimension craft and creativity, blockers and agent playtest findings. Keep any human findings distinct. The independent retrospective of B produces a versioned candidate methodology for C without giving prior builds to C. Preserve failures. Do not promote methodology based on one trial.
 
 Each run folder should contain manifest.json, prompt.txt, source or immutable source reference, build and launch instructions, builder trace, objective/, evidence for each target, independent reviews, usage report and friction log. Human acceptance and release status must remain explicit pending fields until recorded.
+
+Keep the original revision in `initial_submission`. Append a session ID, revision and retrospective path to `implementation_sessions` for each implementation turn. Append a fresh session ID, revision, both verdicts and evidence path to `review_passes` for each review. Clear the current verdicts when code changes. Set `reviewed_revision` only after a clean pass.

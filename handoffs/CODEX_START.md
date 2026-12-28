@@ -1,6 +1,6 @@
 # Start here on Milk
 
-The repository setup below is complete. Read the [pilot results](../evals/pong/PILOT_001.md), [experiment design](../evals/EXPERIMENT_001.md) and [workspace instructions](../docs/WORKSPACES.md) for the current state. Keep the pilot separate from comparative runs.
+The [initial setup](COLD_START.md) is complete. Start with the [portable workflow](../docs/WORKFLOW.md) and [evaluation catalog](../evals/README.md). The [pilot results](../evals/pong/PILOT_001.md), [experiment design](../evals/EXPERIMENT_001.md) and [Pong export instructions](../evals/pong/WORKSPACE.md) cover the first game. Keep the pilot separate from comparative runs.
 
 ## Original cloud handoff
 

@@ -8,7 +8,7 @@ Does a small shared foundation reduce agent development friction relative to a c
 
 ## Candidate task
 
-Create a minimal playable paddle-and-ball game from a fixed game-design document. Before execution, freeze functional requirements, automated checks, runtime target, and time/compute budget.
+Create a minimal playable paddle-and-ball game from a fixed game-design document. Before execution, freeze functional requirements, automated checks, runtime target and completion criteria.
 
 ## Arms
 
@@ -17,7 +17,7 @@ Create a minimal playable paddle-and-ball game from a fixed game-design document
 
 ## Controls
 
-Use equivalent agent/model settings, resource budgets, and test criteria. Start agents with fresh context. Run more than one trial per arm if feasible; vary task order to reduce ordering effects. Keep some game-spec variations unseen during methodology tuning.
+Use equivalent agent and model settings, tool access and test criteria. Record actual time and compute usage without capping them. Start agents with fresh context. Run more than one trial per arm if feasible and vary task order to reduce ordering effects. Keep some game-spec variations unseen during methodology tuning.
 
 ## Measures
 

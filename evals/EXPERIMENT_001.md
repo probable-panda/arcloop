@@ -20,8 +20,10 @@ Keep owner requirements and preferences identical within a comparison. Preserve 
 
 ## Comparison
 
-All arms receive the Pong brief and execution contract. Freeze the stack policy, target environments, independent tests, craft rubric, model settings and budget across arms before execution. For a baseline without methodology prompts, the evaluator records observed choices from artifacts and traces and marks unobserved rationale unknown.
+All arms receive the Pong brief and execution contract. Freeze the stack policy, target environments, independent tests, craft rubric, model settings and completion criteria across arms before execution. Measure elapsed time and model usage without capping them. For a baseline without methodology prompts, the evaluator records observed choices from artifacts and traces and marks unobserved rationale unknown.
 
 Run a cold-start handoff check first. Use fresh isolated sessions. A receives only the common inputs. B adds ArcLoop v0. C adds a revised methodology proposed after an independent retrospective of B. Keep prior builds out of builder context and blind subjective reviewers to condition.
+
+Snapshot each submission before the [follow-up retrospective and review loop](../docs/REVIEW.md). Send the retrospective prompt after the implementation turn so the baseline sees no methodology during its build. Report first-submission results separately from results after fixes. B's independent retrospective uses both the builder's account and the external evidence. It cannot revise the tests or acceptance criteria for C.
 
 Capture traces, builds, correctness by target, craft, creativity, tokens, time, retries, tool calls and interventions. One trial per arm validates the harness only. Replicate before performance claims. Experiment 002 compares fresh versus shared foundations after this harness works.

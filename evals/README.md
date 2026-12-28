@@ -1,0 +1,12 @@
+# Evaluation catalog
+
+The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works across software domains. Keep the task, fixtures and acceptance rules outside the method being evaluated.
+
+| Track | Status | What it tests |
+| --- | --- | --- |
+| [Game ladder](suite/README.md) | Eight v1 core briefs locked | Input, timing, simulation, agency and creative execution |
+| [Software proposals](suite/software/README.md) | Three drafts for discussion | Import quality, concurrent state changes and maintenance of an existing interface |
+
+[Experiment 001](EXPERIMENT_001.md) compares delivery methods after the [single pilot](pong/PILOT_001.md). [Experiment 002](EXPERIMENT_002.md) compares a fresh start with a shared foundation. Neither experiment requires changing the game ladder to admit a new track.
+
+Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.

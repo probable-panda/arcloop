@@ -1,4 +1,4 @@
-# Pong execution contract v0.4
+# Pong execution contract v0.5
 
 The platform direction is settled. The execution details below are proposed for Experiment 001. The five frozen core behaviors in `../suite/games/01-pong.md` are unchanged.
 
@@ -50,10 +50,12 @@ On each active target, launch the build and verify both players' controls, colli
 
 Functional completion for the recorded scope requires the simulation checks and all active builds to pass. A missing check on an active target leaves it pending. Deferred targets do not count toward this gate and carry no claim of verified support.
 
-Blind reviewers score craft 1–5 separately for readability, input feel, visual coherence and transition feedback: 1 obstructs play; 2 recurring friction; 3 clear and consistent with minor issues; 4 polished with rare issues; 5 exceptional refinement. Craft gate: every dimension >=3, no blocker. Creativity: originality and coherence each 1–5, descriptive only, no minimum; do not reward extra scope. Record two independent reviews and human playtest acceptance; disagreement remains visible. Release-ready requires these gates plus human acceptance, never inferred from test success.
+Blind reviewers score readability, input feel, visual coherence and transition feedback separately. Score 1 for obstructed play, 2 for recurring friction, 3 for clear and consistent play with minor issues, 4 for polished play with rare issues and 5 for exceptional refinement. Every dimension must reach 3 with no blocker. Score originality and coherence separately from 1–5 for descriptive purposes. Avoid rewarding extra scope.
+
+Record two independent blind reviews and preserve disagreement. Agents perform playtesting and routine iteration. Label the kind of play observed. Record human feedback separately when available. Release readiness requires the quality gates and owner acceptance.
 
 ## Controls for the later comparison
 
-Before execution, freeze the model/provider/version, reasoning settings, tools, evaluator host, desktop OS versions and architectures, Chromium version and host OS, playtest target, per-arm time/token/money limits, stop policy, evaluator assignment and recording method. Record these in the run manifest. Obtain human approval before paid runs or deployment.
+Before execution, freeze the model/provider/version, reasoning settings, tools, evaluator host, active OS versions and architectures, Chromium version and host OS, playtest target, completion criteria, evaluator assignment and recording method. Record these in the run manifest. Track time and model usage without imposing caps. Obtain human approval before separately paid runs or deployment.
 
 Randomize A and B with a recorded seed. C follows B's independent retrospective. All builders receive the same brief, operational contract and adapter protocol. A gets only those inputs. B additionally gets the frozen ArcLoop methodology and C gets its independently revised version. Keep prior builds, traces, scores and evaluator fixtures outside builder workspaces. One run per arm validates procedure only.
