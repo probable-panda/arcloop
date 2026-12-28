@@ -3,7 +3,7 @@
   "current": {
     "name": "Night Shift",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-28T20:34:27Z"
   },
   "upcoming": {
@@ -38,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T20:39:43Z"
+  "checked": "2026-12-28T20:40:01Z"
 }
