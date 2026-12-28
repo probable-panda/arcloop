@@ -1,6 +1,23 @@
 # Inventory command evaluation
 
+The [first pilot](PILOT_001.md) tested delivery from a brief with no preferred technology.
+
 The [public brief](../suite/software/inventory.md) and the portable workflow are the only project inputs for the pilot. Keep this evaluator, previous submissions and acceptance traces outside the builder workspace. Record the workflow revision, exact prompt, input hashes, host and tool versions. Preserve the first handoff before requesting a [retrospective and fresh review](../../docs/REVIEW.md).
+
+## Reproduce the pilot inputs
+
+From the ArcLoop checkout, export the pinned files to a new directory. Keep the coordinator's records elsewhere. Use a fresh builder session rooted at the empty product directory and limit its project access to this export.
+
+```sh
+revision=4ca2aec
+workspace=$(mktemp -d "${TMPDIR:-/tmp}/arcloop-inventory.XXXXXXXX")
+mkdir "$workspace/ArcLoop" "$workspace/product"
+git archive "$revision:docs" | tar -x -C "$workspace/ArcLoop"
+git show "$revision:evals/suite/software/inventory.md" > "$workspace/inventory.md"
+printf 'Apply ArcLoop at %s/ArcLoop to build the product in %s/inventory.md end to end.\n' "$workspace" "$workspace"
+```
+
+The host supplies the workspace boundaries, keeps the inputs fixed and takes responsibility for follow-up prompts and independent reviews. The agent chooses the stack. This pilot used local resources with no deployment.
 
 ## Exercise the delivered interface
 

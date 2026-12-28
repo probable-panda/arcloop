@@ -9,4 +9,6 @@ The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works 
 
 [Experiment 001](EXPERIMENT_001.md) compares delivery methods after the [single pilot](pong/PILOT_001.md). [Experiment 002](EXPERIMENT_002.md) compares a fresh start with a shared foundation. Neither experiment requires changing the game ladder to admit a new track.
 
+The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workflow on a command-line product. The [evaluator](inventory/README.md) and its fixtures remain separate from the builder's brief.
+
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.
