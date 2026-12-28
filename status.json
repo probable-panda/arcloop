@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Night Shift",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T20:34:27Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T20:41:59Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -19,6 +19,9 @@
     {
       "name": "A systems language for agents",
       "post": "loop-20261228t201017z-p37"
+    },
+    {
+      "name": "Night Shift"
     }
   ],
   "pending": [
@@ -38,5 +41,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T20:40:01Z"
+  "checked": "2026-12-28T20:42:05Z"
 }
