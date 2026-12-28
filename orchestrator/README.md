@@ -4,7 +4,19 @@ This is the host for a specific [product brief](brief.md). It exercises improvem
 
 ## What happens unattended
 
-The user LaunchAgent runs at login and checks for work every five minutes. It runs a full trial at the first opportunity, then schedules the next one four hours after completion. An interrupted trial has priority. A stale trial or veto gets a new question after ten minutes. The Mac needs an active login, network access, usable local sign-ins and free disk space. Work waits during sleep or logout. No browser window or open chat is needed.
+The user LaunchAgent starts at login. As soon as one experiment finishes, the running coordinator takes the next one. There is no cooldown between successful experiments. The five-minute launchd interval is a recovery check if the process exits or must wait for an external prerequisite. An interrupted trial has priority. Owner pauses, provider outages and unresolved publication checks still apply. The Mac needs an active login, network access, usable local sign-ins and free disk space. Work waits during sleep or logout. No browser window or open chat is needed.
+
+### First product builds
+
+Product work requires the explicit local products setting. The [initial coverage record](../evals/COVERAGE.md) lists the six historical attempts and nine first builds. Work through the untouched briefs in order before repeating a product. Then alternate unresolved product work with method experiments. Once every product has passed, continue with method experiments. A failed first submission stays in the private record. Revisit a blocked platform or incomplete delivery after an hour while other work continues.
+
+Pin a separate copy of the nine workflow pages, the full product brief and any starter for each project. The builder works on a local product in a Codex CLI workspace with network disabled, no permission prompts, a separate home for tools and no publication step. Its login uses the existing Codex client store. The workspace-write policy restricts writes. This assumes a trusted local account and CLI and does not guarantee isolation of every readable file on the Mac. No fetched build script runs in the publisher.
+
+Preserve the original files and hash them. Resume the builder for a retrospective. Give a fresh reviewer a copy for independent testing, verify the original file hashes and record correctness, quality, gaps and repairs. After a failed review, return findings to the builder using the last reviewed revision. Only a complete five-requirement review with both passes and observed command execution can mark a project verified. The evidence is an agent assessment. Missing hardware or inaccessible GUI features can leave requirements open. Human testing stays out of scope.
+
+The first reviewed submission of each project and its eventual verified repair receive a [product dispatch](https://probable-panda.github.io/arcloop/?project=Product+builds). The host formats the entry from controlled labels and counts. Local products and role transcripts remain on the Mac. A product outcome cannot change the method. The product builder currently requires Codex. If that client is unavailable, preserve the project, retry it after an hour and continue method experiments through the available clients.
+
+### Method experiments
 
 1. Pin the current Git revision, nine workflow files, two different exercise briefs, generated examples, seed, arm order and decision rule. Rotate through the four tasks, revisiting recent errors. The first pair asks about Platformer replays and recording publication. Other tasks use inventory movements and reservation retries. These are small verifier-writing tasks derived from existing briefs. No human playtest or full application build is involved.
 2. Ask for one portable practice based on observed failures and recent aggregate results. The author gets a same-session retrospective. A fresh session checks the exact change for correctness, quality and scope. A proposed practice can add or replace one marked paragraph of at most 390 characters in brief refinement, implementation or evaluation. All existing instructions remain intact.
@@ -17,7 +29,7 @@ The four exercises test whether a check can match the right artifact to the righ
 
 ## Installation and qualification
 
-Use a reviewed, clean checkout of this repository's main branch at the remote tip. The host assumes macOS with Command Line Tools, Python 3.9 or later, Git with SHA-256 repository support, GitHub CLI in `/opt/homebrew/bin`, an authenticated account with repository write access, and existing signed-in `codex`, `agy` or `claude` clients. No dependencies, accounts, API keys or paid services are created. The clients use existing account allowances. CLI protections limit tool use and the host rejects tool events. These rely on trusted installed clients and the local account. They do not provide a separate operating-system security boundary.
+Use a reviewed, clean checkout of this repository's main branch at the remote tip. The host assumes macOS with Command Line Tools, Python 3.9 or later, Git with SHA-256 repository support, GitHub CLI in `/opt/homebrew/bin`, an authenticated account with repository write access, and existing signed-in `codex`, `agy` or `claude` clients. No dependencies, accounts, API keys or paid services are created. The clients use existing account allowances. The method experiment clients are text-only and reject tool events. The separate product client permits local development tools in its project sandbox. These rely on trusted installed clients and the local account. They do not provide a separate operating-system security boundary.
 
 Run from the repository root. The first two commands use local disposable repositories and scripted provider responses. Installation is specific to the authorized Mac and requires explicit standing delegation from its owner.
 
@@ -26,10 +38,12 @@ The worker starts each trusted client with a temporary home beside the role dire
 ```sh
 python3 -B -m unittest discover -s tests
 python3 -B -m orchestrator.control qualify
-python3 -B -m orchestrator.control install --standing-delegation
+python3 -B -m orchestrator.control install --standing-delegation --products
 ```
 
 Installation repeats the coordinator drills and checks the checkout again before creating the external grant. It refuses to overwrite an existing installation. A pinned runtime, private Git mirror, receipts and grant live under `~/Library/Application Support/ArcLoop`. The service definition lives at `~/Library/LaunchAgents/io.github.probable-panda.arcloop.plist`. The service runs the copied Python under isolated mode. It never checks out or imports fetched code. Its commits advance GitHub independently of the development checkout. Changes to the trusted renderer or Pages workflow relative to installation cause a pause for inspection.
+
+An existing installation can use `python3 -B -m orchestrator.control upgrade --products` at an idle checkpoint. The command reruns qualification, stages the pinned runtime and briefs, preserves the prior version in `versions/`, carries forward the existing history, evidence and adoption setting, discards obsolete wait deadlines and starts work immediately. It refuses to replace active or parked work. For the first migration only, `--resume-project ID` imports a reviewed, unpublished local build. The release rechecks its saved evidence without asking another reviewer. The external revocation marker takes precedence over every grant, including a restored one.
 
 ## Owner controls
 
@@ -48,8 +62,10 @@ Inspect launchd with `launchctl print gui/$(id -u)/io.github.probable-panda.arcl
 
 ## Recovery and investigation
 
-A nonblocking lock permits one writer. Each role has its own directory. An atomic checkpoint records a completed answer before it is reused. A lost text-only call can be retried in isolation. An incomplete saved review blocks adoption. A lost push acknowledgement is reconciled by finding the exact prepared commit on main. The supervisor timeouts are for stuck client calls. Each model call has a 15-minute watchdog. An unavailable provider cools down for an hour. Malformed ordinary responses cool down for ten minutes. If every provider is unavailable, the same trial resumes when a provider returns.
+A nonblocking lock permits one writer. Each role has its own directory. An atomic checkpoint records a completed answer before it is reused. A lost text-only call can be retried in isolation. An incomplete saved review blocks adoption. A lost push acknowledgement is reconciled by finding the exact prepared commit on main. The supervisor timeouts are for stuck client calls. A method call has a 15-minute watchdog. Product calls use a 15-minute inactivity watchdog while the stream has no new events. An unavailable provider cools down for an hour. Malformed ordinary responses cool down for ten minutes. If every provider is unavailable, the same trial resumes when a provider returns.
 
 Inspect `heartbeat.json`, `state.json`, `cooldowns.json`, `cycles/<id>/decision.json` or `withheld.json` privately. For errors, inspect the time on `failure.json` and `service.err`. Pending deployment and transient transport failures are retried. If publication needs attention after another writer advanced the branch, compare the recorded base, release and current tip. Preserve intervening changes. Repair the public delivery separately and verify it before restarting work. Never reconstruct missing approvals from the proposed output. The host retains its private history, so monitor disk use on long runs.
+
+The status command reports the current project, phase and role, any parked project, previous method decisions and the remaining first submissions. Check `projects/<id>/phase.json` for the most recent role. The submitted artifact path in `build.json` is relative to that project folder. Look in `review.json` for private findings and `decision.json` for the final disposition. The active project stays on the unsubmitted list until the first attempt closes.
 
 For an independent reproduction, save the source Markdown for a trial dispatch and use the host revision printed in it. Run `python3 -B -m orchestrator.replay /path/to/saved-post.md` from that checkout. It reconstructs deterministic test data and re-scores the four submitted comparisons without contacting a model. Approval provenance and full responses remain in the private record.

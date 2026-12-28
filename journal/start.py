@@ -15,7 +15,7 @@ SOFTWARE = {
     "inspection": "Field inspection · mobile",
     "animation": "Frame-by-frame animation · iPad",
     "publish": "Publish a recording",
-    "triage": "Issue triage · needs a starter app",
+    "triage": "Issue triage · Fieldwork",
 }
 GAMES = {
     "01-pong": "Paddle duel",
@@ -87,7 +87,7 @@ def build(site, base_url, shell):
 <div id="custom"><label for="link">Your brief URL</label>
 <input id="link" type="url" placeholder="https://…" autocomplete="off" spellcheck="false" aria-describedby="privacy">
 <p id="privacy">This page never fetches or saves your link. Use a link your agent can read without sharing credentials.</p></div>
-<p id="starter" hidden>Use a workspace containing the issue tracker, its tests and its legacy data. This brief needs an existing app.</p>
+<p id="starter" hidden>Start with a copy of <a href="https://github.com/probable-panda/arcloop/tree/main/evals/triage/starter">Fieldwork</a>, including its tests and legacy data.</p>
 <div class="sources"><a id="brief" href="briefs/inventory.txt" hidden>Read the brief ↗</a>
 <a href="workflow.txt">Read the workflow ↗</a></div>
 </section>

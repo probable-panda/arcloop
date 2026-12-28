@@ -153,3 +153,61 @@ def _probe(commit, pages):
     with request.urlopen(build.SITE + "feed.xml?rev=" + commit, timeout=30) as response:
         links = {item.text for item in ElementTree.parse(response).findall("channel/item/link")}
     return "pass" if build.SITE + next(iter(pages)) in links else "different"
+
+
+# Only host-owned labels and numeric measurements cross from projects into the log.
+CASES = {
+    "04-sokoban": ("Can you undo the winning push?", [
+        "Single steps and walls", "Pushing without pulling", "Undo after a blocked or winning push",
+        "Victory only on the last target", "All three puzzles and clean resets"]),
+    "drafts": ("Can we merge two drafts without losing either original?", [
+        "Open and compare two files", "Selective edits and undo", "Save a new file safely",
+        "Detect an external edit", "Close and reopen with unsaved changes"]),
+    "05-signal-garden": ("What does a redirected pulse change?", ['Movement and pulse redirection', 'Three enemy tactics', 'Beacon pursuit', 'Escalating waves', 'Defense and destruction']),
+    "triage": ("Can a saved queue survive a deleted assignee?", [
+        "Combined filters", "Named views across reloads", "Recovery from a deleted assignee",
+        "Keyboard and focus behavior", "Existing records and editing"]),
+    "06-tidekeepers": ("Which sites survive the storm?", ['Repeatable water flow', 'Barriers', 'Pumps and energy', 'Defense costs', 'Survival across three storms']),
+    "inspection": ("What happens if a phone loses the upload reply?", [
+        "A usable inspection checklist", "Optional photo and camera denial", "Offline recovery",
+        "Delivery queue and retries", "Exactly one report after a lost reply"]),
+    "07-echo-vault": ("Can the player get back out after reloading?", ['Seed replay', 'Routes to the artifact', 'Inventory', 'Restoring world state', 'The return journey']),
+    "animation": ("Does an exported loop keep its timing?", [
+        "Drawing and erasing", "Independent frames", "Onion skinning", "Playback and holds",
+        "Reopening and exporting the project"]),
+    "08-night-shift": ("Can two routes through the same block both work?", ['Facility systems', 'Traceable detection', 'Two viable routes', 'Power interruption', 'Extraction and capture']),
+}
+
+
+def project_article(c, result):
+    from .projects import NAMES
+    name = c["name"]
+    title, labels = CASES[name]
+    project = NAMES[name]
+    decision = result["decision"]
+    word = {"verified": "Passed independent review", "blocked": "Verification remains open",
+            "repair": "Sent back for repairs"}[decision]
+    total = len(result["verified"]) if result["checks"] else 0
+    meta = dict(title=title if not c["previous"] else project + " · " + word,
+                summary=f"{project} · {word}. The independent reviewer verified {total} of 5 requirements.",
+                project=["ArcLoop", "Product builds", project],
+                game=project if name in start.GAMES else None, published=result["when"],
+                cover="loop.svg", alt="The ArcLoop mark", workflow=c["base"][:10],
+                models=[LABELS["codex"]])
+    body = [json.dumps(meta, indent=2, ensure_ascii=False),
+            f"The builder took the {project} brief into a private workspace with the nine workflow pages. "
+            f"We saved {result['files']} files, asked the builder to reflect in the same session "
+            "and gave a new reviewer a clean copy.",
+            "## What the reviewer could verify"]
+    for i in range(1, 6):
+        label = labels[i-1] if labels else f"Requirement {i}"
+        status = "Verified" if result["checks"] and i in result["verified"] else "Still open"
+        body.append(f"{label} · {status}")
+    body += ["## The decision",
+             f"Correctness was rated {result['correctness']}. Code quality was rated {result['quality']}. "
+             "These are agent assessments. They leave human usability and enjoyment open.",
+             {"repair": "The findings go back to the implementing session. The original submission stays available for comparison.",
+              "blocked": "The remaining evidence is incomplete. The coordinator can move on to the next brief while these checks stay open.",
+              "verified": "The submission passed this review. A product result alone cannot promote a change to the workflow."}[decision],
+             f"Run {c['id']} · Local submission `{result['digest'][:12]}`."]
+    return {"journal/posts/loop-" + c["id"] + ".md": "\n\n".join(body) + "\n"}

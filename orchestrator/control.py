@@ -5,13 +5,15 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from uuid import uuid4
 
-from . import host
-from .records import key, load, now, save
+from . import host, projects
+from .records import key, load, lock, now, save
 
 LABEL = "io.github.probable-panda.arcloop"
 DOMAIN = f"gui/{os.getuid()}"
@@ -39,17 +41,18 @@ def definition(home):
 def qualify():
     """Run required drills using a real local Git server directory and the shipping host."""
     version = host.build_id()
-    cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p",
-           "test_orchestrator.py", "-v"]
-    out = subprocess.run(cmd, cwd=ROOT, capture_output=True, check=False)
-    text = out.stderr.decode()
+    cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v", "-p"]
+    outputs = [subprocess.run(cmd + [name], cwd=ROOT, capture_output=True, check=False)
+               for name in ("test_orchestrator.py", "test_continuous.py")]
+    text = "".join(out.stderr.decode() for out in outputs)
     print(text, file=sys.stderr)
     names = ["recovery", "failover", "rollback"]
-    if (out.returncode or version != host.build_id() or
+    if (any(out.returncode for out in outputs) or version != host.build_id() or
+            "test_immediate_handoff_and_legacy_delay (" not in text or
             not all(any(line.startswith("test_" + n + " (") and line.endswith("... ok")
                         for line in text.splitlines()) for n in names)):
         raise RuntimeError("Qualification failed")
-    return dict(when=now(), build=version, passed=names, evidence=hashlib.sha256(out.stderr).hexdigest())
+    return dict(when=now(), build=version, passed=names, evidence=hashlib.sha256(text.encode()).hexdigest())
 
 
 def stage(home):
@@ -65,6 +68,11 @@ def stage(home):
                 shutil.copyfile(f, dest / f.name)
         (root / "journal/assets").mkdir()
         shutil.copyfile(ROOT / "journal/assets/loop.svg", root / "journal/assets/loop.svg")
+        for filename in projects.sources():
+            target = root / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            # The starter's file modes participate in the pinned manifest.
+            shutil.copy(ROOT / filename, target)
         (root / "entry.py").write_text(ENTRY)
         os.rename(root, home / "runtime")
 
@@ -77,7 +85,7 @@ def bootstrap():
     subprocess.run(["launchctl", "bootstrap", DOMAIN, str(PLIST)], check=True)
 
 
-def install(approve):
+def install(approve, products=False):
     if not approve:
         raise RuntimeError("Explicit standing delegation is required")
     if HOME.exists() or HOME.is_symlink() or PLIST.exists() or PLIST.is_symlink():
@@ -98,7 +106,7 @@ def install(approve):
     if store.head() != anchor:
         raise RuntimeError("Installation checkout differs from main")
     save(HOME / "grant.json", dict(when=now(), remote=host.REMOTE, anchor=anchor,
-         run=True, adopt=True, qualification=key(proof),
+         run=True, adopt=True, products=products, qualification=key(proof),
          scope="One independently improved field note and the associated public journal. "
                "No provider billing changes, new access, judge or supervisor changes."))
     PLIST.parent.mkdir(parents=True, exist_ok=True)
@@ -109,15 +117,112 @@ def install(approve):
     bootstrap()
 
 
+def migrate(state, anchor, resume=None, store=None):
+    if state.get("active") or state.get("parked"):
+        raise RuntimeError("An unfinished experiment owns this installation")
+    updated = dict(state, anchor=anchor, next=0)
+    if resume:
+        if not re.fullmatch(r"[0-9]{8}t[0-9]{6}z-p[0-9]+", resume):
+            raise ValueError("Invalid handoff")
+        root = HOME / "projects" / resume
+        plan = load(root / "project.json")
+        if (not plan or plan["id"] != resume or plan["name"] not in projects.ORDER
+                or plan["serial"] != state.get("product_count", 0) + 1
+                or plan["previous"] != state.get("products", {}).get(plan["name"], {}).get("last_review")
+                or (root / "decision.json").exists()):
+            raise ValueError("Unrecognized handoff")
+        inputs = root / "inputs"
+        pages = {"docs/" + p for p in projects.start.PAGES}
+        starter = inputs / "starter"
+        if (not store or not store.contains(plan["base"], anchor)
+                or {p: (inputs / p).read_text(encoding="utf8") for p in pages}
+                != store.files(plan["base"], names=pages)
+                or (inputs / "brief.md").read_text(encoding="utf8") != projects.start.brief(plan["name"])
+                or starter.exists() != (plan["name"] == "triage")
+                or starter.exists() and projects.manifest(starter) != projects.manifest(ROOT / projects.STARTER)):
+            raise ValueError("Handoff does not match the pinned workflow or catalog brief")
+        job = dict(plan, kind="project", stage="project", plan=key(plan))
+        job.update(result=projects.reconcile(root, job), stage="prepare", release_base=anchor)
+        updated["active"] = job
+    return updated
+
+
+def upgrade(enable_products, resume):
+    """Replace only an idle runtime. Retain the grant, prior receipts, evidence and mirror."""
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    anchor = git("rev-parse", "HEAD")
+    if git("status", "--porcelain") or git("branch", "--show-current") != "main":
+        raise RuntimeError("Use a reviewed clean main checkout")
+    if plistlib.loads(PLIST.read_bytes()) != definition(HOME):
+        raise RuntimeError("Unexpected service definition")
+    proof = qualify()
+    with tempfile.TemporaryDirectory(dir=HOME) as tmp:
+        stage(Path(tmp))
+        runtime = Path(tmp) / "runtime"
+        staged_id = subprocess.check_output([sys.executable, "-I", "-B", "-c",
+            "import sys;sys.path.insert(0,sys.argv[1]);from orchestrator.host import build_id;print(build_id())",
+            str(runtime)], text=True).strip()
+        if (staged_id != proof["build"] or git("status", "--porcelain")
+                or git("rev-parse", "HEAD") != anchor):
+            raise RuntimeError("Checkout changed during qualification")
+        with lock(HOME):
+            policy = load(HOME / "grant.json")
+            old = load(HOME / "qualification.json")
+            state = load(HOME / "state.json", host.frozen(HOME, policy["anchor"]))
+            if ((HOME / "PAUSE").exists() or policy.get("run") is not True
+                    or policy.get("remote") != host.REMOTE or policy["qualification"] != key(old)
+                    or state["anchor"] != policy["anchor"]):
+                raise RuntimeError("Inactive or inconsistent installation")
+            store = host.Store(HOME / "mirror", host.REMOTE)
+            if store.head() != anchor or not store.contains(policy["anchor"], anchor):
+                raise RuntimeError("Reviewed checkout must extend the installed release")
+            updated = migrate(state, anchor, resume, store)
+            policy.update(anchor=anchor, qualification=key(proof),
+                          products=enable_products or policy.get("products") is True)
+            if (HOME / "REVOKED").exists() or load(HOME / "grant.json").get("adopt") is not True:
+                policy["adopt"] = False
+            if resume and not policy["products"]:
+                raise RuntimeError("Product work requires an explicit grant")
+            backup = HOME / "versions" / uuid4().hex
+            backup.mkdir(parents=True)
+            files = ("grant.json", "qualification.json", "state.json")
+            for f in files:
+                if (HOME / f).exists():
+                    shutil.copyfile(HOME / f, backup / f)
+            os.rename(HOME / "runtime", backup / "runtime")
+            try:
+                os.rename(runtime, HOME / "runtime")
+                save(HOME / "state.json", updated)
+                save(HOME / "qualification.json", proof)
+                save(HOME / "grant.json", policy)
+                host.gate(HOME)
+            except BaseException:
+                if (HOME / "runtime").exists():
+                    os.rename(HOME / "runtime", runtime)
+                os.rename(backup / "runtime", HOME / "runtime")
+                for f in files:
+                    if (backup / f).exists():
+                        save(HOME / f, load(backup / f))
+                    elif (HOME / f).exists():
+                        os.rename(HOME / f, backup / ("failed-" + f))
+                raise
+    subprocess.run(["launchctl", "kickstart", DOMAIN + "/" + LABEL], check=True)
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["qualify", "install", "status", "pause", "resume",
+    parser.add_argument("action", choices=["qualify", "install", "upgrade", "status", "pause", "resume",
                                            "revoke", "unload", "bootstrap"])
     parser.add_argument("--standing-delegation", action="store_true")
+    parser.add_argument("--products", action="store_true")
+    parser.add_argument("--resume-project")
     args = parser.parse_args()
     if args.action == "install":
-        install(args.standing_delegation)
+        install(args.standing_delegation, args.products)
+    elif args.action == "upgrade":
+        upgrade(args.products, args.resume_project)
     elif args.action == "qualify":
         print(json.dumps(qualify(), indent=2))
     elif args.action == "bootstrap":
@@ -127,11 +232,22 @@ def main():
         active = state.get("active") or {}
         policy = load(HOME / "grant.json", {})
         beat = load(HOME / "heartbeat.json", {})
+        ledger = state.get("products", {})
+        phase = {}
+        if active.get("kind") == "project":
+            phase = load(HOME / "projects" / active["id"] / "phase.json", {})
         print(json.dumps(dict(installed=PLIST.exists(), paused=(HOME / "PAUSE").exists(),
                   last_check=beat.get("result"),
-                  adoption=policy.get("adopt", False), cycle=active.get("id"), phase=active.get("stage"),
+                  adoption=policy.get("adopt", False) and not (HOME / "REVOKED").exists(),
+                  cycle=active.get("id"), phase=active.get("stage"),
                   completed=state.get("cursor", 0), next_utc_epoch=state.get("next"),
-                  heartbeat=beat, last_dispatch=state.get("last")), indent=2))
+                  projects_enabled=policy.get("products", False), project=active.get("name"),
+                  role=phase.get("role") if active.get("stage") == "project" else None,
+                  project_runs=state.get("product_count", 0),
+                  projects={n:e["decision"] for n,e in ledger.items()},
+                  unsubmitted=[n for n in projects.ORDER if not ledger.get(n, {}).get("submitted")],
+                  parked=(state.get("parked") or {}).get("name"),
+                  heartbeat=beat, last_dispatch=state.get("last_dispatch",state.get("last"))), indent=2))
     elif args.action == "pause":
         (HOME / "PAUSE").touch(mode=0o600)
     elif args.action == "unload":
@@ -140,7 +256,9 @@ def main():
         if plistlib.loads(PLIST.read_bytes()) == definition(HOME):
             PLIST.rename(HOME / "unloaded.plist")
     elif args.action == "revoke":
-        save(HOME / "grant.json", dict(load(HOME / "grant.json"), adopt=False))
+        # Independent of a runtime swap and its backup. The marker wins even if
+        # an in-flight upgrade restores a previously authorized grant file.
+        save(HOME / "REVOKED", {"when": now()})
     elif args.action == "resume":
         (HOME / "PAUSE").unlink(missing_ok=True)
         host.gate(HOME)

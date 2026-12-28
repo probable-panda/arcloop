@@ -89,7 +89,7 @@ class Drills(unittest.TestCase):
         self.assertEqual(self.store.head(), before)
         self.assertEqual(self.calls, samples)
         self.assertEqual(len(self.store.files(before, "journal/posts")), 1)
-        self.assertEqual(self.coordinator().tick(), "idle")
+        self.assertEqual(load(self.go.state_file)["next"], 0)
 
     def test_failover(self):
         self.unavailable.add("codex")

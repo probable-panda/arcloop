@@ -5,13 +5,12 @@ import random
 import time
 import traceback
 
-from . import providers, public, replay, trial
+from . import projects, providers, public, replay, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
 REMOTE = "https://github.com/probable-panda/arcloop"
 HOME = Path.home() / "Library/Application Support/ArcLoop"
-PERIOD = 4 * 3600
 PROVIDERS = ["codex", "gemini", "claude"]
 
 
@@ -22,18 +21,22 @@ class Revoked(Exception):
 def build_id():
     here = Path(__file__).resolve().parent
     files = list(here.glob("*.py")) + [here.parent / "journal" / f for f in ("build.py", "start.py")]
-    return key({p.name: p.read_text() for p in files})
+    files += [here.parent / f for f in projects.sources()]
+    return key({str(p.relative_to(here.parent)): p.read_text() for p in files})
 
 
-def gate(home):
+def gate(home, running_build=None):
     if (home / "PAUSE").exists():
         raise Paused()
     policy = load(home / "grant.json", {})
     proof = load(home / "qualification.json", {})
     if (policy.get("run") is not True or policy.get("remote") != REMOTE or
             proof.get("passed") != ["recovery", "failover", "rollback"] or
-            proof.get("build") != build_id() or policy.get("qualification") != key(proof)):
+            proof.get("build") != build_id() or policy.get("qualification") != key(proof)
+            or (running_build is not None and running_build != proof["build"])):
         raise Paused()
+    if (home / "REVOKED").exists():
+        policy["adopt"] = False
     return policy
 
 
@@ -63,9 +66,10 @@ def candidate(plan, docs, result, folder):
 
 
 class Coordinator:
-    def __init__(self, home, store, invoke, check, guard):
+    def __init__(self, home, store, invoke, check, guard, build=None):
         self.home, self.repo, self.invoke, self.check, self.guard = home, store, invoke, check, guard
         self.state_file = home / "state.json"
+        self.build = build
 
     def checkpoint(self):
         self.state["updated"] = now()
@@ -84,7 +88,70 @@ class Coordinator:
 
     @property
     def folder(self):
-        return self.home / "cycles" / self.active["id"]
+        lane = "projects" if self.active.get("kind") == "project" else "cycles"
+        return self.home / lane / self.active["id"]
+
+    def begin(self, tip, policy):
+        name = projects.choose(self.state) if policy.get("products") is True else None
+        if name is None:
+            self.start(tip)
+            return
+        old = self.state.get("products", {}).get(name)
+        prior = old and old.get("last_review")
+        self.state["active"] = projects.create(self.home, name, self.method(tip), tip,
+                                              self.state.get("product_count", 0) + 1,
+                                              {"id": prior} if prior else None)
+        self.checkpoint()
+
+    def product(self, tip):
+        c = self.active
+        if self.guard().get("products") is not True:
+            raise Paused()
+        if c["stage"] == "project":
+            try:
+                result = projects.submit(self.home, c, self.guard, self.build or projects.builder.invoke)
+            except providers.Unavailable:
+                # Keep the exact session and all receipts while another provider works.
+                until = time.time() + 3600
+                save(self.folder / "provider-delay.json", {"when": now(), "until": until})
+                self.state["project_retry"] = until
+                self.state["parked"] = c
+                self.state["active"] = None
+                self.checkpoint()
+                return "provider-delay"
+            except Refused as error:
+                save(self.folder / "withheld.json", {"reason": str(error), "when": now()})
+                return self.finish_product("incomplete")
+            previous = self.state.get("products", {}).get(c["name"])
+            c["result"] = result
+            if previous and previous.get("published") and result["decision"] != "verified":
+                return self.finish_product(result["decision"])
+            c.update(stage="prepare", release_base=tip)
+            self.checkpoint()
+        return self.release()
+
+    def finish_product(self, decision, published=False):
+        c, state = self.active, self.state
+        ledger = state.setdefault("products", {})
+        previous = ledger.get(c["name"], {})
+        entry = dict(id=c["id"], name=c["name"], decision=decision, serial=c["serial"],
+                     finished=now(), base=c["base"], last_review=previous.get("last_review"),
+                     submitted=previous.get("submitted", False) or (self.folder / "build.json").exists(),
+                     published=published or previous.get("published", False))
+        if published:
+            entry["commit"] = c["commit"]
+            state["last_dispatch"] = entry["finished"]
+        if decision in ("blocked", "incomplete"):
+            # Retry a missing platform or an invalid delivery later. Other work continues now.
+            entry["retry"] = time.time() + 3600
+        if c.get("result"):
+            entry["result"] = c["result"]
+            entry["last_review"] = c["id"]
+        save(self.folder / "decision.json", entry)
+        ledger[c["name"]] = entry
+        state.update(active=None, last_kind="project", product_count=c["serial"], next=0)
+        self.checkpoint()
+        return decision
 
     def start(self, base):
         state = self.state
@@ -104,6 +171,8 @@ class Coordinator:
 
     def finish(self, decision, published=False):
         current = self.active
+        if current.get("kind") == "project":
+            return self.finish_product(decision, published)
         result = current.get("result", {})
         entry = dict(id=current["id"], decision=decision, finished=now(),
                      base=current["base"], topics=current["topics"], published=published)
@@ -114,6 +183,7 @@ class Coordinator:
         if published:
             entry["commit"] = current["commit"]
             self.state["last"] = entry["finished"]
+            self.state["last_dispatch"] = entry["finished"]
             self.state["pending"] = []
         elif decision in ("defer", "reject", "veto"):
             note = dict(id=current["id"], decision=decision)
@@ -129,7 +199,7 @@ class Coordinator:
             self.state["pending"].append(note)
         save(self.folder / "decision.json", entry)
         self.state["history"] = (self.state["history"] + [entry])[-12:]
-        self.state["next"] = time.time() + (600 if decision in ("stale", "veto") else PERIOD)
+        self.state.update(next=0, last_kind="method")
         self.state["cursor"] += 1
         self.state["active"] = None
         self.checkpoint()
@@ -157,6 +227,17 @@ class Coordinator:
 
     def assemble(self):
         c = self.active
+        if c.get("kind") == "project":
+            verified = projects.reconcile(self.folder, c)
+            post = public.project_article(c, verified)
+            base = c["release_base"]
+            commit = self.repo.prepare(base, post, "Record first pass or repair for " + c["name"])
+            docs = self.method(base)
+            path, text = next(iter(post.items()))
+            if (c.get("commit", commit) != commit or self.method(commit) != docs or
+                    self.repo.changed(base, commit) != [path] or self.repo.read(commit, path) != text):
+                raise Refused("Unexpected product report")
+            return commit, public.render(docs, post)
         docs = self.method(c["base"])
         plan = load(self.folder / "plan.json")
         result = c["result"]
@@ -190,7 +271,7 @@ class Coordinator:
     def release(self):
         c = self.active
         commit, pages = self.assemble()
-        parent = c.get("bad", c["base"])
+        parent = c.get("bad", c.get("release_base", c["base"]))
         if c["stage"] == "prepare":
             c.update(stage="push", commit=commit)
             self.checkpoint()
@@ -201,6 +282,8 @@ class Coordinator:
                     raise Stale("Main advanced")
                 def before_send():
                     policy = self.guard()
+                    if c.get("kind") == "project" and policy.get("products") is not True:
+                        raise Paused()
                     if ("bad" not in c and c["result"]["decision"] == "adopt"
                             and policy.get("adopt") is not True):
                         raise Revoked()
@@ -240,8 +323,8 @@ class Coordinator:
         with lock(self.home):
             policy = self.guard()
             self.state = load(self.state_file, frozen(self.home, policy["anchor"]))
-            if not self.active and time.time() < self.state["next"]:
-                return "idle"
+            # Ignore delays persisted by releases that used a fixed trial cadence.
+            self.state["next"] = 0
             tip = self.repo.head()
             anchor = self.state["anchor"]
             if anchor != policy["anchor"] or not self.repo.contains(anchor, tip):
@@ -250,16 +333,27 @@ class Coordinator:
             if any(p in protected for p in self.repo.changed(anchor, tip)):
                 raise Paused()
             if not self.active:
-                self.start(tip)
+                if self.state.get("parked") and time.time() >= self.state.get("project_retry", 0):
+                    self.state["active"] = self.state.pop("parked")
+                    self.checkpoint()
+                else:
+                    self.begin(tip, policy)
             if self.active["stage"] == "trial" and tip != self.active["base"]:
                 return self.finish("stale")
             try:
+                if self.active.get("kind") == "project":
+                    return self.product(tip)
                 if self.active["stage"] == "trial":
                     decision = self.proposal()
                     if decision:
                         return decision
                 return self.release()
             except Stale:
+                if self.active.get("kind") == "project":
+                    self.active.update(stage="prepare", release_base=self.repo.head())
+                    self.active.pop("commit", None)
+                    self.checkpoint()
+                    return "retry-report"
                 if "bad" in self.active:
                     raise Paused()
                 return self.finish("stale")
@@ -270,13 +364,22 @@ class Coordinator:
                 return self.finish("veto")
 
 
+def continuous(runner, home):
+    while True:
+        result = runner.tick()
+        save(home / "heartbeat.json", {"time": now(), "result": result})
+        if result in ("waiting-pages", "waiting-cache", "publication-needs-attention"):
+            return
+
+
 def run(home=HOME):
     os.umask(0o077)
     try:
-        gate(home)
+        running_build = build_id()
+        gate(home, running_build)
         runner = Coordinator(home, Store(home / "mirror", REMOTE), providers.invoke,
-                             public.live, lambda: gate(home))
-        result = runner.tick()
+                             public.live, lambda: gate(home, running_build))
+        return continuous(runner, home)
     except Busy:
         return
     except Paused:

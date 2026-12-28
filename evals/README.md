@@ -2,6 +2,8 @@
 
 The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works across software domains. Keep the task, fixtures and acceptance rules outside the method being evaluated.
 
+See [first attempts across the catalog](COVERAGE.md) for prior deliveries, the queue of untried briefs and links to public results.
+
 | Track | Status | What it tests |
 | --- | --- | --- |
 | [Game ladder](suite/README.md) | Eight v1 core briefs locked | Input, timing, simulation, agency and creative execution |
