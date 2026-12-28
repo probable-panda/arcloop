@@ -26,6 +26,20 @@ On a mismatch preserve the evidence, identify what changed and restore the recor
 
 Record the affected assignment, its last receipt, the earliest retry and who owns resumption. Preserve model assignments and the original implementation session in measured work. Check for an existing retry before launching one. Keep other providers productive on independent builds, verification, evaluator calibration or a separate proposal. Keep their evidence out of the delayed builder's inputs. If a comparison requires all submissions before feedback, work on a separate question until that condition holds.
 
+## Turn a project finding into the next test
+
+Start with a specific observation from a review or [retrospective](../docs/REVIEW.md). Save the failing example privately with the original submission, the input revisions and what a user should have observed. Reproduce it in a disposable copy. Look for the smallest [existing brief](../evals/README.md) that already requires this outcome.
+
+| What you found | What to do |
+| --- | --- |
+| A stated outcome fails | Repair the product. Keep the reproduction in the evaluator and check both the preserved failure and the repair. |
+| Another product has the same risk | Try the condition there too. Derive the expected result from that product's brief. Record the new observation separately from the original score. |
+| The brief leaves a consequential outcome unclear | Clarify the next version and preserve the previous input for comparisons. |
+| No existing brief exercises the missing outcome | Draft a new brief with a user, a constraint and an observable acceptance case. Record the gap in the catalog, keep the evaluator separate and [test the generated prompt](../journal/README.md#project-prompts) in a fresh workspace. |
+| Different products repeatedly miss a clear requirement | Use the cycle below to test one change to the method. Keep a different product for a check of whether the change transfers. |
+
+For example, a game recorder treated a directory it could not list as empty. We [reused that condition](../evals/publish/README.md#when-a-directory-cannot-be-listed) with an existing recording publisher. The two products could safely make different choices. In contrast, the question of whether a second process could identify an interrupted publication [had required its own brief](../evals/LINKS_001.md#how-to-use-the-next-finding).
+
 ## Run one cycle on any host
 
 1. **Choose a problem.** Match a retrospective to an independent failure or repeated friction. Write one narrow [brief](../evals/recursive/brief.md) and identify the behavior to preserve. Define an observable gain, a regression and the treatment of ties. Check that working and deliberately broken examples produce different results.

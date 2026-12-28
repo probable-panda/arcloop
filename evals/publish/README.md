@@ -21,3 +21,13 @@ On POSIX with a new, empty local destination, publish A normally. Confirm B is u
 The mask can leave the operator able to create a file and unable to read it. Check the resulting permissions on this host. If the system ignores the mask or the account bypasses permissions, mark the probe inconclusive. A writer that returns success must leave a fully readable B. A writer that refuses must leave A usable and B unpublished. Check both IDs in fresh processes, then retry B under ordinary permissions. Do not grant broader permissions to make the drill pass.
 
 Report the first handoff and each revision separately. Establish which attempt a reader can actually verify. Leave multi-writer coordination and power-loss durability outside this brief.
+
+## When a directory cannot be listed
+
+A game recorder once treated a failed directory listing as proof that the directory was empty. A note disappeared. The [publisher brief](../suite/software/publish.md) already requires preservation of unrelated files, so we added a separate probe to its evaluator.
+
+1. As an ordinary user on POSIX, publish A to a new disposable directory you own and add an operator note. Record its bytes and the directory mode. Give the owner write and search permissions only on that directory (mode `0300`). Confirm that listing fails but the note is still readable by name. If either observation differs, record the probe as inconclusive.
+2. Try to publish B. While the restriction is in place, ask two fresh readers for A and B. A success must leave both pairs verifiable with B current. A safe refusal must preserve A, decline B and explain the problem. Compare bytes and digests independently.
+3. Restore the original mode in a cleanup handler even if a check fails. Compare the note and both inputs to their originals. Retry B and verify the history again.
+
+On macOS the [fifth publisher submission](../LINKS_001.md) published B, returned A as historical and verified both pairs while the parent directory could not be listed. Retrying B recognized the existing publication. The repaired game recorder requires a fresh output directory, so it refused the same condition with exit 73. Both preserved the note. This exercise followed the original assessments and leaves their scores unchanged.
