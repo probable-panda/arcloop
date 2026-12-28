@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T16:50:47Z"
   },
   "upcoming": {
@@ -30,5 +30,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T16:50:48Z"
+  "checked": "2026-12-28T16:54:07Z"
 }
