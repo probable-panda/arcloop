@@ -10,7 +10,7 @@
     "name": "Platformer + Recording publisher",
     "task": "Workflow trial"
   },
-  "waiting": null,
+  "waiting": "Waiting for publication",
   "repairs": [
     {
       "name": "Reeds of the Drowned Light",
@@ -41,5 +41,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T21:11:50Z"
+  "checked": "2026-12-28T21:12:42Z"
 }
