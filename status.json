@@ -3,14 +3,14 @@
   "current": {
     "name": "Tidekeepers",
     "task": "First build",
-    "phase": "Independent review",
+    "phase": "Preparing report",
     "started": "2026-12-28T13:44:05Z"
   },
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "First build"
   },
-  "waiting": null,
+  "waiting": "Paused",
   "repairs": [
     {
       "name": "Crate puzzles",
@@ -30,5 +30,5 @@
     }
   ],
   "pending": [],
-  "checked": "2026-12-28T13:55:45Z"
+  "checked": "2026-12-28T13:57:42Z"
 }
