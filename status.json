@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Tidekeepers",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T15:40:13Z"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T15:45:00Z"
   },
   "upcoming": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -26,6 +26,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Tidekeepers"
     }
   ],
   "pending": [
@@ -37,5 +40,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:43:43Z"
+  "checked": "2026-12-28T15:45:02Z"
 }
