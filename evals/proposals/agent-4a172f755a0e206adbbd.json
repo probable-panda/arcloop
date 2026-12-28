@@ -1,0 +1,16 @@
+{
+  "gap": "Tidekeepers and Reeds of the Drowned Light remained blocked with all five outcomes checked. The record leaves open whether a product can detect plausible but corrupt inputs when its own catalog still reports success. Shared storage makes one silent error affect several otherwise independent deliverables.",
+  "goal": "Give a community radio archivist a local backup and recovery desk that can rescue a season of recordings from a damaged collection of removable drives. Run the entire job on one Mac using synthetic recordings and folders standing in for drives.",
+  "hypothesis": "Independent recovery checks will expose false success that a catalog check misses. Measure corrupt recordings released, intact recordings withheld and path or byte differences after repair across all four single drive outages. Each count should be zero.",
+  "kind": "software",
+  "requirements": [
+    "Create three dated collections of playable recordings with nested folders, repeated passages, renamed shows and different takes sharing a filename. Keep a separate reference listing of every original path, length and content digest for each date.",
+    "Back up all three dates across four capacity limited drive folders. Share storage for identical passages across dates and place two copies of each distinct passage on different drives. Show actual space used per drive and refuse a backup that cannot fit safely.",
+    "Let the archivist select a date and a subset of shows, take one drive offline and obtain a recovery plan. Identify every affected recording, distinguish missing passages from damaged ones and show which surviving copies can supply each passage.",
+    "Restore into a fresh folder without touching existing recordings. Check each assembled recording against its original digest before releasing it. Keep incomplete shows out of the finished collection and report the exact missing ranges while releasing every intact show.",
+    "Accept a replacement drive and resume an interrupted repair. Restore two independent copies of each passage, retain completed work and demonstrate that each date can be recovered with any one drive absent. Compare restored paths and bytes with the original reference automatically."
+  ],
+  "scenario": "Back up the season, remove one drive and restore the middle date successfully. For the negative control, replace the sole remaining copy of a shared passage with different bytes of equal length, keeping its name and dates. Repeat the restore. Every show using that passage must be withheld and all others must match. Reconnect the original drive, interrupt repair halfway, resume on a replacement and repeat the restore with the original absent.",
+  "title": "The Second Copy",
+  "transfer": "Check transfer on a local museum slide scanner that assembles large images from overlapping tiles. Substitute an equal sized tile from another slide under the expected name. Measure incorrect mosaics released and unaffected slides withheld, then compare rebuilt pixels with the original reference after rescanning."
+}
