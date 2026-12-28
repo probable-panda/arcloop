@@ -53,3 +53,23 @@ The reviewer tried interrupted recordings, blocked paths, corrupt video and miss
 Local record `runs/platformer-001/` holds the exact inputs, builds, checks, evidence, retrospective and independent reviews. Keep these outside future builder workspaces. Extract the archive and open `web/index.html` or the locally signed Apple Silicon app. We did not test physical key response, audio quality or other operating systems. There was no human playtest. The game remains local and the Mac app is ad hoc signed without notarization.
 
 The same harbor theme appeared in the [two brick games](../breakout/PAIR_001.md). None of the three briefs required a lighthouse. These observations concern a few builds from one model family. For a future comparison, reuse the same input bytes, hardware, tools and checks, verify actual provider model labels at launch, and collect anonymous reviews in varied order before disclosure.
+
+## Follow-up · What the lift changes
+
+The [cross-family protocol](../FAMILY_001.md) calls for a matched mistake. We revisited the unchanged build because the two original playtest routes used different steering. [Watch the synchronized runs](https://probable-panda.github.io/arcloop/the-lift/).
+
+Both controllers reach the flag at update 161 after movement begins. The clean route takes off near X 1020. Its partner jumps early at update 165, returns to the flag after falling, then uses the clean route’s takeoff rule. Both stop near X 1320 and board when the lift is returning and its left edge is below X 1480. This is a conservative boarding strategy.
+
+| Event | Clean route | One fall | Added time |
+| --- | ---: | ---: | ---: |
+| First landing on the dock | 219 | 312 | 1.55 s |
+| Landing on the lift | 324 | 636 | 5.20 s |
+| Reaching the bell | 597 | 909 | 5.20 s |
+
+These are simulation updates for a start without an initial wait. As an exploratory check we varied that wait from 0 through 311 updates, covering the lift’s full cycle. All 624 simulated crossings finished. The following distribution describes all possible starting moments for these two controllers. It cannot estimate how frequently people will miss the lift.
+
+| Extra updates to the bell | 0 | 1 | 311 | 312 |
+| --- | ---: | ---: | ---: | ---: |
+| Matched pairs | 217 | 2 | 1 | 92 |
+
+Controlled browser replays at offsets 0, 45, 76, 156 and 277 reproduced the arrival times at the flag, dock, lift, far bank and bell. Local evidence is in `runs/comparison-001/replay/`. The phase sweep supplements the frozen checks and carries no pass threshold.
