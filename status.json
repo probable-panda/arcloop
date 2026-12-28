@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "First build",
-    "phase": "Independent review",
+    "phase": "Publishing",
     "started": "2026-12-28T13:59:58Z"
   },
   "upcoming": {
@@ -35,5 +35,5 @@
       "post": "loop-20261228t134405z-p5"
     }
   ],
-  "checked": "2026-12-28T14:07:56Z"
+  "checked": "2026-12-28T14:08:44Z"
 }
