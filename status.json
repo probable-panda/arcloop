@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T16:05:40Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T16:08:11Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Frame-by-frame animation · iPad",
-      "post": "loop-20261228t142508z-p8"
-    },
     {
       "name": "Night Shift",
       "post": "loop-20261228t143552z-p9"
@@ -35,5 +31,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:05:46Z"
+  "checked": "2026-12-28T16:08:20Z"
 }
