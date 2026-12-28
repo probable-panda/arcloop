@@ -24,7 +24,9 @@ The [evaluation catalog](evals/README.md) separates the eight frozen game briefs
 
 ## Improve ArcLoop with ArcLoop
 
-Give a coordinator the [self-improvement trial](evals/recursive/README.md) and its [brief](evals/recursive/brief.md). It applies a fixed copy of the method to a separate editable copy, then compares both on the same maintenance tasks. The [local runner](evals/recursive/README.md#run-the-pilot-with-a-local-host) keeps the evidence and resumes across sessions. Only adoption of a specific proposal waits for owner approval during the pilot.
+> Apply ArcLoop to improve ArcLoop. Follow the [coordinator handoff](handoffs/SELF_IMPROVEMENT.md), resume existing work first and report the decision in the dev log.
+
+The [first trial](evals/recursive/README.md) gives a builder a fixed copy of the method to follow and a separate copy to improve. Fresh agents then use each version on the same maintenance tasks. The [local runner](evals/recursive/README.md#run-the-pilot-with-a-local-host) keeps the evidence and resumes across sessions. Only adoption of a specific proposal waits for owner approval during the pilot.
 
 ## Integrations
 
