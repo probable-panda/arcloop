@@ -5,7 +5,7 @@ The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works 
 | Track | Status | What it tests |
 | --- | --- | --- |
 | [Game ladder](suite/README.md) | Eight v1 core briefs locked | Input, timing, simulation, agency and creative execution |
-| [Software proposals](suite/software/README.md) | Three drafts for discussion | Import quality, concurrent state changes and maintenance of an existing interface |
+| [Software proposals](suite/software/README.md) | Five draft briefs | A command-line tool, a web service, an existing web app, a native desktop app and a mobile app |
 
 [Experiment 001](EXPERIMENT_001.md) compares delivery methods after the [single pilot](pong/PILOT_001.md). [Experiment 002](EXPERIMENT_002.md) compares a fresh start with a shared foundation. Neither experiment requires changing the game ladder to admit a new track.
 

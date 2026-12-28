@@ -1,6 +1,6 @@
 # Issue triage · draft
 
-Extend an existing issue tracker so a support agent can save and reopen a filtered queue using only the keyboard. Start from a fixed application revision with legacy data, an existing test suite and known behavior. The starter project is still to be selected.
+Extend an existing browser-based issue tracker so a support agent can save and reopen a filtered queue using only the keyboard. Start from a fixed application revision with legacy data, an existing test suite and known behavior. The starter project is still to be selected.
 
 1. Filter by status and assignee together. Show matching rows, the result count and a useful empty state.
 2. Save a named view, reload the app and restore the filters. Renaming or deleting a view must preserve the underlying issues.

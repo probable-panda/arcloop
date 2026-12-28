@@ -1,6 +1,6 @@
 # Room reservations · draft
 
-Two people try to reserve the same room from separate clients. Provide a local service with create, list and cancel operations and durable storage.
+Two people try to reserve the same room from separate clients. Provide a local HTTP service with create, list and cancel operations and durable storage. Document the request and response formats so independent clients can exercise it.
 
 1. Accept a room, client request ID and a UTC start and end. Reject invalid ranges without side effects. Adjacent intervals are allowed.
 2. Two concurrent overlapping requests for one room must produce exactly one booking. Both may succeed for different rooms.

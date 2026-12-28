@@ -22,6 +22,6 @@ Keep each requirement tied to an observable check in the [run record](RUN.md). W
 
 ## Example
 
-An operator says, “Give me stock totals from delivery files. Sometimes the same delivery arrives twice.” The agent identifies the event ID as a candidate way to recognize duplicates and checks the sample data. If the sample has stable IDs, a useful first test is that importing two identical rows for five units yields five units. A second test checks that a conflicting row is reported without changing the first total. If no reliable ID exists, the agent can still implement parsing and diagnostics while resolving what counts as a duplicate.
+A reader says, “Help me pick up a long article where I left off.” The agent checks whether the reader already has a library and stable article identifiers. A first test opens a second article and returns to the first at the saved paragraph. A second test reopens an article after the saved paragraph was removed. The agent can implement local progress tracking while resolving whether progress needs to follow the reader across devices.
 
 Return to the [workflow](WORKFLOW.md) and start implementation. A working brief does not require a sign-off unless the owner explicitly requested one.

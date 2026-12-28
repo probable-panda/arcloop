@@ -2,12 +2,14 @@
 
 These are draft tasks. Their identifiers and acceptance checks are open to revision. The eight v1 game contracts remain separate.
 
-| Task | Starting point | First observable outcome | Risk exposed |
+| Task | Product | First observable outcome | Risk exposed |
 | --- | --- | --- | --- |
-| [Inventory import](inventory.md) | Empty directory | One valid file reconciled into exact counts | Silent data loss and misleading diagnostics |
-| [Room reservations](reservations.md) | Empty service project | A reservation survives a restart | Double bookings, retries and stale state |
-| [Issue triage](triage.md) | Existing application with saved data | A keyboard user can reopen a saved view | Regressions, accessibility and data compatibility |
+| [Inventory import](inventory.md) | Command-line tool | One valid file reconciled into exact counts | Silent data loss and misleading diagnostics |
+| [Room reservations](reservations.md) | HTTP service | A reservation survives a restart | Double bookings, retries and stale state |
+| [Issue triage](triage.md) | Existing web app with saved data | A keyboard user can reopen a saved view | Regressions, accessibility and data compatibility |
+| [Compare drafts](drafts.md) | Native desktop app | A selected change appears in a new document | File handling, undo and external edits |
+| [Field inspection](inspection.md) | Mobile app | An offline observation survives a relaunch | Camera permissions, interruption and unreliable connectivity |
 
-Start with the importer. Its expected totals are easy to check independently, so a discrepancy is easy to explain in a spoken report. The service adds concurrent operations and the application adds maintenance of someone else's code.
+Start with the importer. Its expected totals are easy to check independently, so a discrepancy is easy to explain in a spoken report. For each subsequent task, exercise the product through its intended interface. Record the actual operating system, device or simulator and any substitutions. Keep the stack open within the product constraints.
 
 Before comparative runs, pin the input fixtures, host, public interface, failure semantics, evaluator version and quality thresholds. Supply a versioned starter for issue triage. Keep at least one input variation outside the builder packet. Report correctness, usability, implementation effort and review findings separately. Preserve the first attempt and the revision that passed review.
