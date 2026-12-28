@@ -1,0 +1,16 @@
+{
+  "gap": "Night Shift and Tidekeepers reached all five checks and still needed repair. The record leaves open whether an interruption can invalidate work already scheduled while a replacement run uses the same controls. A stale completion could stop a moving curtain early even when the final stage picture looks right.",
+  "goal": "Give a community theater stage manager a local rehearsal desk for running a live show, interrupting it safely and picking up from a chosen line. A simulated stage on one Mac shows the lights, curtains and sound levels throughout a performance.",
+  "hypothesis": "The workflow hypothesis is that recovery can restore visible state while leaving earlier timed actions alive. The measurable signal is the count of stage changes attributable to abandoned calls plus missing or mistimed changes from replacement calls across repeated holds at different points in a passage.",
+  "kind": "software",
+  "requirements": [
+    "The stage manager can assemble a two act show from synthetic cues, attach several effects to one spoken line and see which effects wait for a manual call and which follow a timed event.",
+    "A rehearsal clock can advance by a chosen interval or jump to the next event. The stage records each change with its time, cue and resulting device state. Both ways of advancing produce the same performance.",
+    "Calling a hold during a curtain move stops the curtain at its current position, brings up work lights and silences sound. Advancing the clock through every pending deadline leaves the stage in that condition.",
+    "The stage manager can select an earlier line, preview the positions and levels needed there and return the stage to those settings. A fresh call starts the selected passage with all timed effects measured from the new call.",
+    "A rehearsal report pairs each manual call with its resulting stage changes, lists abandoned effects separately and flags missing, extra or mistimed changes against a supplied synthetic performance schedule."
+  ],
+  "scenario": "At second 0 call a curtain rise lasting 10 seconds with a thunderclap due at second 12. Hold at second 5, return to the opening line at second 7 and call it again at second 8. The curtain must still be rising at second 10 and thunder must sound once at second 20. As a negative control, run the same passage without the hold or recall. The curtain finishes at second 10 and thunder sounds once at second 12.",
+  "title": "The House Goes Dark",
+  "transfer": "Check transfer on a local pottery kiln simulator where a potter aborts a firing during a temperature ramp and starts a shorter program. Count heater changes at abandoned deadlines and deviations from the replacement firing schedule, with an uninterrupted firing as the control."
+}
