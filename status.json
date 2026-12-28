@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Checking publication",
-    "started": "2026-12-28T21:46:51Z"
+    "name": "The House Goes Dark",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-28T21:49:33Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -38,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T21:48:51Z"
+  "checked": "2026-12-28T21:49:39Z"
 }
