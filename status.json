@@ -1,20 +1,24 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T20:10:17Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T20:30:40Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Night Shift",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "Reeds of the Drowned Light",
       "post": "loop-20261228t193817z-p35"
+    },
+    {
+      "name": "A systems language for agents",
+      "post": "loop-20261228t201017z-p37"
     }
   ],
   "pending": [
@@ -37,5 +41,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T20:29:59Z"
+  "checked": "2026-12-28T20:30:47Z"
 }
