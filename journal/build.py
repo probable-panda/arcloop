@@ -33,22 +33,25 @@ def read_post(path):
     required = {'title', 'published', 'project', 'game', 'workflow', 'models', 'summary', 'cover', 'alt'}
     if set(meta) != required:
         raise ValueError(f'Unexpected or missing fields in {path}: {set(meta) ^ required}')
-    for field in required - {'game', 'models'}:
+    for field in required - {'game', 'models', 'project'}:
         if not isinstance(meta[field], str) or not meta[field].strip():
             raise ValueError(f'Missing {field} in {path}')
     models = meta['models']
+    projects = meta['project'] if isinstance(meta['project'], list) else [meta['project']]
+    if not projects or not all(isinstance(p, str) and p.strip() for p in projects):
+        raise ValueError('Supply one or more project names')
     if not isinstance(models, list) or not models or not all(isinstance(m, str) and m.strip() for m in models):
         raise ValueError('Supply at least one model label')
     if meta['game'] is not None and not (isinstance(meta['game'], str) and meta['game'].strip()):
         raise ValueError('Use a game family or null')
-    if not re.fullmatch('[0-9a-f]{7,40}', meta['workflow']):
+    if not re.fullmatch('[0-9a-f]{7,64}', meta['workflow']):
         raise ValueError('Expected the workflow commit used for the run')
     date = datetime.strptime(meta['published'], '%Y-%m-%dT%H:%M:%S%z')
     blocks = text[start:].strip().split('\n\n')
     if not blocks[0]:
         raise ValueError(f'Empty post {path}')
     meta.update(slug=path.stem, date=date, blocks=blocks, assets={meta['cover']})
-    meta['tags'] = dict(project=[meta['project']], game=[meta['game']] if meta['game'] else [],
+    meta['tags'] = dict(project=projects, game=[meta['game']] if meta['game'] else [],
                         workflow=[meta['workflow']], model=models)
     return meta
 

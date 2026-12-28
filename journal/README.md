@@ -16,6 +16,8 @@ The [journal](https://probable-panda.github.io/arcloop/) follows one timeline. T
 !video[Describe the action, setup and any audio.](excerpt.webm poster.png)
 ```
 
+For a comparison, give `project` an array of project names so the entry appears in each history. Filters match articles. Name the model responsible for each product in the article.
+
 Place original assets in `journal/assets/`. Use short lowercase names, cropped application captures and clips with playback controls. The builder limits each asset to 2 MiB and publishes only referenced media and site files. Use silent clips with a text description for gameplay. Review SVG content as code. Verify small-screen readability and that a clip plays without autoplay.
 
 ## Verify and publish

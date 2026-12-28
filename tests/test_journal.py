@@ -21,7 +21,11 @@ class Page(HTMLParser):
             self.tags.append(json.loads(attrs['data-post']))
         if tag == 'select':
             self.controls.append(attrs['name'])
-        for key in ('src', 'href'):
+        if tag == 'video':
+            if (attrs.get('preload') != 'none' or 'autoplay' in attrs or
+                    'controls' not in attrs or not attrs.get('poster') or not attrs.get('aria-label')):
+                raise AssertionError('Clips need user controls, deferred playback, a poster and a description')
+        for key in ('src', 'href', 'poster'):
             if key in attrs:
                 self.links.append(attrs[key])
 
@@ -59,3 +63,18 @@ class JournalTests(unittest.TestCase):
         for name in ('../build.py', 'missing.png', '../assets/loop.svg', '/runs/trace.png'):
             with self.assertRaises(ValueError):
                 build.asset(name)
+
+    def test_comparison_project_histories(self):
+        source = next((build.ROOT / 'posts').glob('*.md'))
+        metadata, offset = json.JSONDecoder().raw_decode(source.read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'sample.md'
+            for projects in (['A', 'B'], [], [''], [False], None):
+                metadata['project'] = projects
+                path.write_text(json.dumps(metadata) + source.read_text(encoding='utf-8')[offset:],
+                                encoding='utf-8')
+                if projects == ['A', 'B']:
+                    self.assertEqual(build.read_post(path)['tags']['project'], projects)
+                else:
+                    with self.assertRaises(ValueError):
+                        build.read_post(path)

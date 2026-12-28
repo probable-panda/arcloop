@@ -1,5 +1,7 @@
 # Comparing original brick-clearing games
 
+The [first pair report](PAIR_001.md) records the two implementations, independent checks and blind replay preferences. Keep it outside the builder export.
+
 The [second game brief](../suite/games/02-breakout.md) keeps five fixed outcomes. Append the [creative supplement](CONTRACT.md) for a builder. Keep the checks below with the evaluator. Aiming, pacing, scoring values and presentation are intentional design choices for each model. Never show a candidate the earlier games or the reviewers' preferred solutions.
 
 ## Save one reusable input

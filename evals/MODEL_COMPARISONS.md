@@ -1,6 +1,6 @@
 # Replaying a brief across model releases
 
-The question is what different models make of the same creative opportunity. The [brick-clearing evaluation](breakout/README.md) is the first proposed case. No model comparison has been run yet.
+The question is what different models make of the same creative opportunity. The [first comparison](breakout/PAIR_001.md) used the [brick-clearing evaluation](breakout/README.md) to build and review two original games.
 
 ## Fix the inputs
 
