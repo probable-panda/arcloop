@@ -1,16 +1,11 @@
 {
   "version": 1,
-  "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T19:31:50Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Inventory + Recording publisher",
     "task": "Workflow trial"
   },
-  "waiting": null,
+  "waiting": "Paused",
   "repairs": [],
   "pending": [
     {
@@ -27,7 +22,10 @@
     },
     {
       "name": "Crate puzzles"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T19:35:38Z"
+  "checked": "2026-12-28T19:37:33Z"
 }
