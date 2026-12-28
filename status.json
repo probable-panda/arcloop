@@ -3,7 +3,7 @@
   "current": {
     "name": "Night Shift",
     "task": "First build",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T14:35:52Z"
   },
   "upcoming": {
@@ -47,5 +47,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:46:15Z"
+  "checked": "2026-12-28T14:48:18Z"
 }
