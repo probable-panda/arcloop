@@ -1,8 +1,13 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Field inspection · mobile",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-28T13:59:58Z"
+  },
+  "upcoming": {
+    "name": "Echo Vault",
     "task": "First build"
   },
   "waiting": null,
@@ -30,5 +35,5 @@
       "post": "loop-20261228t134405z-p5"
     }
   ],
-  "checked": "2026-12-28T13:59:25Z"
+  "checked": "2026-12-28T14:00:32Z"
 }
