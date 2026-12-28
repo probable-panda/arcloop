@@ -22,9 +22,15 @@ python3 -m adapters.trial_status "$RUN" "$SEAL"
 
 On a mismatch preserve the evidence, identify what changed and restore the recorded inputs in a separate checkout if possible. Never replace a missing seal with a new digest computed from the run being checked. The host must establish who performed the review. A name in a local file cannot authenticate a person or an agent.
 
+## Keep temporary work separate
+
+Give each builder and reviewer a fresh private directory for temporary files, including clean builds and tool experiments. Use the host's temporary directory API to create it and point the job's temporary path there. Restrict writes to that job where the host supports it. A fresh conversation alone cannot isolate files. Never clear a fixed path in a shared temporary directory. If a tool needs a particular filename, use it inside the new directory. Leave files of uncertain ownership alone and report unexpected writes.
+
 ## When one provider is unavailable
 
 Record the affected assignment, its last receipt, the earliest retry and who owns resumption. Preserve model assignments and the original implementation session in measured work. Check for an existing retry before launching one. Keep other providers productive on independent builds, verification, evaluator calibration or a separate proposal. Keep their evidence out of the delayed builder's inputs. If a comparison requires all submissions before feedback, work on a separate question until that condition holds.
+
+When a usable delivery also matters, let an available agent continue from a copy of the last reviewed archive. Record the source digest, maintenance agent and new revision sequence separately. Resume that agent for retrospectives and give each revision a fresh review. Preserve the original comparison scores. See the [four game repairs](../evals/FAMILY_001_MAINTENANCE.md).
 
 ## Turn a project finding into the next test
 
@@ -39,6 +45,8 @@ Start with a specific observation from a review or [retrospective](../docs/REVIE
 | Different products repeatedly miss a clear requirement | Use the cycle below to test one change to the method. Keep a different product for a check of whether the change transfers. |
 
 For example, a game recorder treated a directory it could not list as empty. We [reused that condition](../evals/publish/README.md#when-a-directory-cannot-be-listed) with an existing recording publisher. The two products could safely make different choices. In contrast, the question of whether a second process could identify an interrupted publication [had required its own brief](../evals/LINKS_001.md#how-to-use-the-next-finding).
+
+For a claim about visible output, compare the saved artifact with the expected result. Calibrate the check against a known good and a known bad example. In the [last-lantern test](../evals/FAMILY_001_MAINTENANCE.md#repeat-the-image-check), the game reported one lantern in both cases. The pictures showed different boards. Keep product-specific measurements with the evaluator.
 
 ## Run one cycle on any host
 
