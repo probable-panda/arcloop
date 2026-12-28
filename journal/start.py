@@ -1,4 +1,5 @@
 """Render only the public method and selected design briefs for a two-link start."""
+import hashlib
 from html import escape
 from pathlib import Path
 import re
@@ -71,8 +72,21 @@ def brief(key):
     return base + "\n" + source("evals/" + supplement.get(key, "suite/GAME_DELIVERY.md"))
 
 
+# Only a reviewed host revision can attach additional files to a product.
+# Bind the full rendered packet as well as the canonical proposal.
+LANGUAGE_ID = "agent-1c20ceb28daeca8e191f"
+LANGUAGE_FILES = ("evals/language/DELIVERY.md", "evals/suite/games/05-signal-garden.md",
+                  "evals/suite/games/06-tidekeepers.md", "evals/suite/GAME_DELIVERY.md")
+LANGUAGE_DIGEST = "3eedf41f24170441396b9cb6257d9d04f38721dc0ed49daefd805c08da146eb0"
+
+
 def experimental(item):
-    return briefs.render(item, source("evals/suite/GAME_DELIVERY.md") if item["kind"] == "game" else "")
+    text = briefs.render(item, source("evals/suite/GAME_DELIVERY.md") if item["kind"] == "game" else "")
+    if briefs.identifier(item) == LANGUAGE_ID:
+        text += "\n" + "\n".join(source(name) for name in LANGUAGE_FILES)
+        if hashlib.sha256(text.encode()).hexdigest() != LANGUAGE_DIGEST:
+            raise ValueError("Language trial inputs differ from the reviewed packet")
+    return text
 
 
 def build(site, base_url, shell):

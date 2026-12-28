@@ -23,7 +23,7 @@ STARTER = "evals/triage/starter"
 
 def sources():
     """Only the host's reviewed brief set can create project workspaces."""
-    files = ["evals/suite/GAME_DELIVERY.md"]
+    files = list(start.LANGUAGE_FILES)
     for name in ORDER:
         group = "games" if name in start.GAMES else "software"
         files.append(f"evals/suite/{group}/{name}.md")
@@ -32,7 +32,7 @@ def sources():
             raise ValueError("Unexpected starter link")
         if path.is_file() and not path.name.startswith("."):
             files.append(str(path.relative_to(ROOT)))
-    return files
+    return list(dict.fromkeys(files))
 
 
 def order(state):

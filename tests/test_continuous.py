@@ -314,6 +314,27 @@ class QueueTests(unittest.TestCase):
             self.assertEqual(projects.manifest(runtime / projects.STARTER),
                              projects.manifest(projects.ROOT / projects.STARTER))
 
+    def test_pinned_language_packet(self):
+        start = projects.start
+        item = start.briefs.catalog(start.ROOT)[start.LANGUAGE_ID]
+        launch = start.brief(start.LANGUAGE_ID)
+        for file in start.LANGUAGE_FILES:
+            self.assertEqual(launch.count(start.source(file)), 1)
+        self.assertNotIn(item["hypothesis"], launch)
+        self.assertNotIn(item["transfer"], launch)
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            control.stage(home)
+            runtime = home / "runtime"
+            with patch.object(start, "ROOT", runtime):
+                self.assertEqual(start.experimental(item), launch)
+                alternate = dict(item, title="Another language trial")
+                self.assertNotIn("# Signal Garden", start.experimental(alternate))
+                file = runtime / start.LANGUAGE_FILES[1]
+                file.write_text(file.read_text() + "Extra condition")
+                with self.assertRaisesRegex(ValueError, "reviewed packet"):
+                    start.experimental(item)
+
     def test_resume_overrides_original_working_directory(self):
         with tempfile.TemporaryDirectory() as d:
             work = Path(d).resolve() / "repair"

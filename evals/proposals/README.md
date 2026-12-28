@@ -15,3 +15,7 @@ A project can expose a gap in ArcLoop even if its tests pass. Propose a new prod
 [Reeds of the Drowned Light](https://probable-panda.github.io/arcloop/start/?brief=agent-74d2dce339d0799cc8e5) adds spatial reasoning, changing routes and a persistent campaign. An agent drafted it to exercise a gap in the original games. Review caught an ambiguous battery rule. The revised [source](agent-74d2dce339d0799cc8e5.json) measures the complete round trips for both deliveries. Two fresh reviewers independently passed that revision for a first build. It enters through the reviewed host upgrade to seed the catalog. Later submissions can enter directly through the running coordinator.
 
 The battery proof must consider routes through return passages. Reopening after a gate moves must restore collision behavior as well as the picture. These are checks for the delivery, which remains a separate experiment.
+
+## A systems language for agents
+
+An owner idea developed into an [experimental language brief](../language/README.md). Two fresh reviewers passed the proposal for a pilot. The design stays open, including whether to use function contracts. Build Signal Garden, revise the tools and build Tidekeepers. The central question is how reliably a fresh agent can change either game without the author's conversation.
