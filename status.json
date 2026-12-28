@@ -3,7 +3,7 @@
   "current": {
     "name": "Frame-by-frame animation · iPad",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T16:08:11Z"
   },
   "upcoming": {
@@ -31,5 +31,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:08:20Z"
+  "checked": "2026-12-28T16:10:54Z"
 }
