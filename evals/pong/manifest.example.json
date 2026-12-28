@@ -25,10 +25,11 @@
   "tools": null,
   "evaluator_host": null,
   "playtest_target": null,
+  "active_targets": ["macos", "web"],
   "targets": {
     "macos":   {"os_arch": null, "artifact": null, "evidence": null, "status": "pending"},
-    "windows": {"os_arch": null, "artifact": null, "evidence": null, "status": "pending"},
-    "linux":   {"os_arch": null, "artifact": null, "evidence": null, "status": "pending"},
+    "windows": {"os_arch": null, "artifact": null, "evidence": null, "status": "deferred", "reason": "Awaiting Windows fleet host"},
+    "linux":   {"os_arch": null, "artifact": null, "evidence": null, "status": "deferred", "reason": "Awaiting Linux fleet host"},
     "web":     {"os_arch": null, "chromium_version": null, "artifact": null, "evidence": null, "status": "pending"}
   },
   "console_port_notes": null,

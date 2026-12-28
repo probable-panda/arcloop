@@ -1,6 +1,6 @@
 # Minimal Experiment 001 harness
 
-Read [the execution contract](CONTRACT.md) first. Run the simulation checks on a macOS or Linux evaluator host with Python 3.9+ from the repository root. The harness uses POSIX pipe polling. The game itself targets macOS, Windows, Linux and the web.
+Read [the execution contract](CONTRACT.md) first. Run the simulation checks from the repository root on macOS with Python 3.9+. The harness uses POSIX pipe polling. Early play checks cover the standalone macOS app and Chromium. Windows and Linux stay deferred until their fleet hosts are available.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -21,10 +21,10 @@ Use [the comparison questions](../EXPERIMENT_001.md) in the retrospective. Keep 
 
 ## Comparative run procedure
 
-1. Copy `manifest.example.json` and freeze the settings in CONTRACT.md, including methodology and fixture revisions, evaluator host, all four target environments and one common playtest target. Leave evidence and results pending until collected. Keep paid execution blocked until approved.
+1. Copy `manifest.example.json` and freeze the settings in CONTRACT.md, including methodology and fixture revisions, evaluator host, active targets and one common playtest target. When a host joins the fleet, add its target to `active_targets` for the next comparison and change its status from `deferred` to `pending`. Keep paid execution blocked until approved.
 2. Create a fresh workspace and fresh agent session per arm; copy only allowed inputs. Keep evaluator and previous artifacts inaccessible. Record randomized A/B order. Never use the current implementation conversation as a builder trial.
 3. Export complete builder trace and tool transcript, exact prompt, source/build and launch instructions. Record usage from provider reports; unavailable metrics stay null with a reason. Do not estimate them as zero.
-4. The independent evaluator runs this harness once, checks that all builds share the simulation and records the console port considerations. For each target, record the artifact, checklist, video, runtime logs and result (`pass`, `fail` or `pending`). Record the reason for any missing check. A browser run on a desktop OS covers only the web target.
+4. The independent evaluator runs this harness once, checks that all active builds share the simulation and records the console port considerations. For each active target, record the artifact, checklist, video, runtime logs and result (`pass`, `fail` or `pending`). Record the reason for any missing check. A browser run on a desktop OS covers only the web target.
 5. Give blind reviewers anonymous artifacts on the common playtest target. Retain the restricted condition mapping separately.
 6. Record per-dimension craft and creativity, blockers and human playtest findings. Retrospective of B produces a versioned candidate methodology for C, without giving prior builds to C. Preserve failures. Do not promote methodology based on one trial.
 

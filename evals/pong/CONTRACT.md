@@ -1,10 +1,12 @@
-# Pong execution contract v0.3
+# Pong execution contract v0.4
 
 The platform direction is settled. The execution details below are proposed for Experiment 001. The five frozen core behaviors in `../suite/games/01-pong.md` are unchanged.
 
 ## Platform requirements
 
-Choose a cross-platform stack that supports macOS, Windows, Linux and the web from the same game source. The game must be able to run outside a browser on each desktop OS. Keep gameplay independent of browser APIs and OS-specific services. Any language or engine that meets these requirements is eligible.
+Choose a stack with a path from one game source to standalone macOS, Windows and Linux apps and a web build. Keep gameplay independent of browser APIs and OS-specific services. Any language or engine that meets these requirements is eligible.
+
+For early testing, build and play the **standalone macOS app and the web game**. Document how the stack would support Windows and Linux. Mark their builds and play checks deferred until the respective machines join the fleet. Add newly available targets to the next frozen comparison and preserve earlier results with their original scope.
 
 Treat owner requirements, preferences and freedom to choose as explicit inputs. Engines, frameworks and game-specific implementations are equally eligible. For the pilot, the builder chooses and documents the stack, with no owner preference. Record revisions to that choice and any extra tooling effort. The pilot leaves the comparison policy undecided.
 
@@ -12,7 +14,7 @@ Leave a path to console ports. Briefly identify how another platform would suppl
 
 ## Runtime and play
 
-Provide build and launch instructions for each desktop app and a self-contained web build served over localhost. Use Chromium for the browser check. Use a 960×600 logical playfield that can scale on resize. Bundle all assets. Avoid remote services and paid dependencies.
+Provide build and launch instructions for the active targets. Serve the self-contained web build over localhost and check it in Chromium. Use a 960×600 logical playfield that can scale on resize. Bundle all assets. Avoid remote services and paid dependencies.
 
 Two players share a keyboard. W/S move the left paddle and ArrowUp/ArrowDown move the right. Enter starts from the title and R restarts from any screen. Opposing inputs cancel. The title explains controls, scores remain visible during play and victory identifies the winner. Audio is optional and must be original or licensed and documented.
 
@@ -30,13 +32,23 @@ Any implementation language/engine may be used. Supply an executable adapter com
 - `{"op":"load","state":{...}}` loads a complete test snapshot.
 - `{"op":"step","frames":N,"keys":[...]}` advances N fixed steps with held keys (Enter/R are pressed on the first frame only).
 
-Each snapshot contains `phase` (`title`, `playing`, `victory`), `left`, `right` (paddle center y), `ball` (`x`,`y`,`vx`,`vy`), `scores` (left/right integers), `winner` (null, `left`, `right`), `serve` (seconds remaining). The evaluator verifies that the adapter and all four builds use the same simulation.
+Use the same snapshot format for `load.state` and every response. The `scores` field is an array of two integers in left, right order. Paddle positions are center y coordinates. The `serve` value is seconds remaining. During play, `phase` is `playing`. At `victory`, set `winner` to `left` or `right`. Otherwise it is null.
+
+The initial snapshot fixes the wire format.
+
+```json
+{"phase":"title","left":300,"right":300,"ball":{"x":480,"y":300,"vx":300,"vy":120},"scores":[0,0],"winner":null,"serve":0}
+```
+
+The evaluator verifies that the adapter and each active build use the same simulation.
 
 ## Gates and evidence
 
 Run the simulation checks once per submission on the fixed evaluator host. Every assertion must pass. Malformed output, process failure or timeout fails its fixture. Retain requests, responses and failures.
 
-On each target, launch the build and verify both players' controls, collisions, scoring, title and victory screens, restart, resizing and background pause. Save a recording and runtime errors for each. Use the same preselected target across arms for the ten-minute playtest and blind review. Record results per target. A missing test leaves that target pending. A full functional pass requires the simulation checks and all four playable builds to pass.
+On each active target, launch the build and verify both players' controls, collisions, scoring, title and victory screens, restart, resizing and background pause. Save a recording and runtime errors for each. Use the same preselected target across arms for the ten-minute playtest and blind review.
+
+Functional completion for the recorded scope requires the simulation checks and all active builds to pass. A missing check on an active target leaves it pending. Deferred targets do not count toward this gate and carry no claim of verified support.
 
 Blind reviewers score craft 1–5 separately for readability, input feel, visual coherence and transition feedback: 1 obstructs play; 2 recurring friction; 3 clear and consistent with minor issues; 4 polished with rare issues; 5 exceptional refinement. Craft gate: every dimension >=3, no blocker. Creativity: originality and coherence each 1–5, descriptive only, no minimum; do not reward extra scope. Record two independent reviews and human playtest acceptance; disagreement remains visible. Release-ready requires these gates plus human acceptance, never inferred from test success.
 

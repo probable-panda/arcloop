@@ -10,7 +10,8 @@ Read `docs/OPERATING_CONTRACT.md`, then `docs/LOOPS.md`. The first experiment is
 
 This is a version-zero proposal, not a validated methodology. The private repository `probable-panda/arcloop` was verified on 2026-12-27.
 
-The proposed Pong execution contract and minimal evaluator are in `evals/pong/`. See `docs/COLD_START.md` for the pickup review and remaining freeze requirements. No comparative runs have been executed.
+The [Pong execution contract](evals/pong/CONTRACT.md) and [evaluator](evals/pong/README.md) cover the first game. Early play checks use standalone macOS and web. Windows and Linux builds wait for fleet hosts. The [first pilot](evals/pong/PILOT_001.md) exercises the workflow with one builder. No comparative runs have been executed.
 
 ## Latest session decisions
-Read `docs/WORKFLOW.md`, `docs/RUBRIC.md`, and `evals/suite/README.md` plus all eight game briefs. Experiment 001 is now the baseline/methodology/retrospective shakedown; fresh vs shared foundation is Experiment 002. Start with `handoffs/CODEX_START.md`.
+
+The builder chooses a stack inside the [workflow](docs/WORKFLOW.md) and records the tradeoffs in a [stack decision](docs/STACK_DECISION.md). See [fresh workspaces](docs/WORKSPACES.md) for preparing a game directory. [Experiment 001](evals/EXPERIMENT_001.md) leaves the comparison policy open. Experiment 002 compares fresh and shared foundations. The [game ladder](evals/suite/README.md) keeps all eight core briefs fixed.
