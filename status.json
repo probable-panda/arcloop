@@ -1,21 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T17:21:23Z"
+    "name": "Night Shift",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T17:34:01Z"
   },
   "upcoming": {
-    "name": "Night Shift",
-    "task": "Revisit"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [],
   "pending": [
-    {
-      "name": "Night Shift"
-    },
     {
       "name": "Crate puzzles"
     },
@@ -32,5 +29,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T17:32:55Z"
+  "checked": "2026-12-28T17:34:14Z"
 }
