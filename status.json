@@ -3,7 +3,7 @@
   "current": {
     "name": "Tidekeepers",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-28T15:40:13Z"
   },
   "upcoming": {
@@ -37,5 +37,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:40:23Z"
+  "checked": "2026-12-28T15:43:43Z"
 }
