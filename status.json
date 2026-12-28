@@ -1,21 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T18:45:22Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T18:59:51Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [],
   "pending": [
-    {
-      "name": "Field inspection · mobile"
-    },
     {
       "name": "Crate puzzles"
     },
@@ -32,5 +29,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-28T18:55:40Z"
+  "checked": "2026-12-28T19:00:00Z"
 }
