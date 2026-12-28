@@ -1,16 +1,18 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Crate puzzles",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T19:20:02Z"
+  },
+  "upcoming": {
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [],
   "pending": [
-    {
-      "name": "Crate puzzles"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -27,5 +29,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T19:19:31Z"
+  "checked": "2026-12-28T19:21:52Z"
 }
