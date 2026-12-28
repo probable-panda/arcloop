@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Crate puzzles",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T16:25:19Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T16:30:42Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,7 +28,10 @@
   "pending": [
     {
       "name": "Night Shift"
+    },
+    {
+      "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:28:49Z"
+  "checked": "2026-12-28T16:30:54Z"
 }
