@@ -1,0 +1,8 @@
+# Inspect the minimum macOS version in a shipped app
+
+ArcLoop evaluators need to spot a contradiction that running a game on a newer Mac cannot expose. An app's Info.plist advertises one minimum macOS version, yet the main executable can require a newer version. Build a small optional coordinator check for a trusted, unpacked, modern local .app. Do not launch or modify it.
+
+- Use a command like python3 evals/macos/check.py /path/to/Sample.app, including paths with spaces. Inspect the actual main executable named in the bundle. Compare macOS deployment targets to the declared minimum for each present CPU architecture. Compare numeric components, allow an executable to target an older version. Show any per-architecture declaration or mark unsupported cases as unverified.
+- Give readable per-architecture evidence and distinct exit codes for consistent, contradiction and unable to check. A missing declaration, missing binary, wrong platform, unrecognized output or failed tool must not produce a clean verdict. Explain limits. Checking metadata cannot establish runtime compatibility.
+- Keep this separate from game workspaces. Use Python 3.9+ standard library, installed macOS tools if needed, no packages. No network or execution of submitted code. Preserve portability of the rest of the repository.
+- Deliver evals/macos/check.py, a short evals/macos/README.md, and tests/test_macos_delivery.py discoverable via python3 -m unittest discover -s tests. Tests must also work off Mac with self-contained fixtures or mocks. Avoid expanding beyond this focused check. The host can test against actual archived apps after submission.
