@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T14:50:35Z"
+    "name": "Crate puzzles",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T14:52:34Z"
   },
   "upcoming": {
-    "name": "Crate puzzles",
-    "task": "Revisit"
+    "name": "Inventory + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Crate puzzles",
-      "post": "loop-20261228t124846z-p1"
-    },
     {
       "name": "Compare drafts · macOS",
       "post": "loop-20261228t130432z-p2"
@@ -51,5 +47,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:50:42Z"
+  "checked": "2026-12-28T14:52:48Z"
 }
