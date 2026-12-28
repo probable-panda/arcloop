@@ -22,6 +22,10 @@ python3 -m adapters.trial_status "$RUN" "$SEAL"
 
 On a mismatch preserve the evidence, identify what changed and restore the recorded inputs in a separate checkout if possible. Never replace a missing seal with a new digest computed from the run being checked. The host must establish who performed the review. A name in a local file cannot authenticate a person or an agent.
 
+## When one provider is unavailable
+
+Record the affected assignment, its last receipt, the earliest retry and who owns resumption. Preserve model assignments and the original implementation session in measured work. Check for an existing retry before launching one. Keep other providers productive on independent builds, verification, evaluator calibration or a separate proposal. Keep their evidence out of the delayed builder's inputs. If a comparison requires all submissions before feedback, work on a separate question until that condition holds.
+
 ## Run one cycle on any host
 
 1. **Choose a problem.** Match a retrospective to an independent failure or repeated friction. Write one narrow [brief](../evals/recursive/brief.md) and identify the behavior to preserve. Define an observable gain, a regression and the treatment of ties. Check that working and deliberately broken examples produce different results.

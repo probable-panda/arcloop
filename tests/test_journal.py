@@ -6,7 +6,7 @@ import unittest
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
-from journal import build
+from journal import build, start
 
 
 class Page(HTMLParser):
@@ -31,6 +31,33 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    def test_two_link_start(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "out"
+            build.build(destination)
+            entry = destination / "start"
+            pages = (entry/"workflow.txt").read_text()
+            self.assertEqual({f.name for f in (start.ROOT/"docs").glob("*.md")}, set(start.PAGES))
+            for name in start.PAGES:
+                self.assertEqual(pages.count(start.source("docs/" + name)), 1)
+            suite = start.ROOT/"evals/suite"
+            self.assertEqual({p.stem for p in (suite/"games").glob("*.md")}, set(start.GAMES))
+            self.assertEqual({p.stem for p in (suite/"software").glob("*.md") if p.stem != "README"},
+                             set(start.SOFTWARE))
+            briefs = entry/"briefs"
+            self.assertEqual({p.name for p in briefs.iterdir()},
+                             {k+".txt" for k in (*start.GAMES, *start.SOFTWARE)})
+            for key in start.SOFTWARE:
+                self.assertEqual((briefs/(key+".txt")).read_bytes(), (suite/"software"/(key+".md")).read_bytes())
+            for key in start.GAMES:
+                extra = {"01-pong": "pong/CONTRACT.md", "02-breakout": "breakout/CONTRACT.md"}
+                delivery = suite.parent / extra.get(key, "suite/GAME_DELIVERY.md")
+                expected = (suite/"games"/(key+".md")).read_bytes() + b"\n" + delivery.read_bytes()
+                self.assertEqual((briefs/(key+".txt")).read_bytes(), expected)
+            for key in ("../inventory/check.py", "README", "PILOT_001", "SELF_001"):
+                with self.assertRaises(ValueError):
+                    start.brief(key)
+
     def test_public_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp).resolve() / 'site'

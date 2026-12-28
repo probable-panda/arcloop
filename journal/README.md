@@ -2,6 +2,12 @@
 
 The [journal](https://probable-panda.github.io/arcloop/) follows one timeline. The coordinator writes a short public entry when a project reaches a meaningful milestone, including an informative failure or a change in direction. Link it to the same project and game family as earlier entries so readers can follow the history across models. Publish from the ArcLoop checkout after independent assessment. Keep the journal out of measured builder inputs.
 
+## Project prompts
+
+[Start a project](https://probable-panda.github.io/arcloop/start/) generates a prompt in the visitor's browser. A custom link stays on that page until the visitor copies it. The static build publishes a plain text copy of the portable workflow and selected public briefs. Each game includes its delivery supplement. These URLs follow the latest deployment. Archive the exact bytes of both inputs before a measured run.
+
+To add a brief, put the public product description in the evaluation suite and register its filename and display name in [start.py](start.py). Keep checks, solutions and previous results outside that list. The journal tests ensure the catalog stays in sync with the suite.
+
 ## Write an entry
 
 1. Add a file in `journal/posts/` with a stable lowercase, hyphenated filename ending in `.md`. The filename becomes its permanent URL. Copy the metadata block from a recent entry. Supply a UTC timestamp, title, one-sentence summary, project, game family or null, the workflow commit that governed the work, model labels and a cover filename with alt text. Use the best recorded model identifier and mark an unknown version explicitly.

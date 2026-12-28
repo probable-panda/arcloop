@@ -73,6 +73,7 @@ blockquote { border-left: 5px solid #96c563; padding-left: 24px; margin: 30px 0;
   .tags { margin-top: 14px; }
 }
 @media(max-width:660px) {
+  nav .repo { display: none; }
   header { height: 67px; }
   nav { gap: 15px; }
   .intro, article { display: block; }
@@ -84,4 +85,9 @@ blockquote { border-left: 5px solid #96c563; padding-left: 24px; margin: 30px 0;
   .byline { margin-top: 32px; }
   .byline, time, label { font-size: .65rem; }
   .story { margin-top: 24px; }
+}
+@media(max-width:370px) {
+  .brand { font-size: 1.18rem; gap: 6px; }
+  .brand img { width: 28px; height: 28px; }
+  nav { font-size: .8rem; gap: 12px; }
 }

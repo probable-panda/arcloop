@@ -10,6 +10,11 @@ import shutil
 from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from . import start
+else:
+    import start
+
 ROOT = Path(__file__).resolve().parent
 SITE = 'https://probable-panda.github.io/arcloop/'
 REPO = 'https://github.com/probable-panda/arcloop'
@@ -110,7 +115,7 @@ def shell(content, title, summary, slug='', cover='loop.svg'):
 <link rel="stylesheet" href="{root}style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{root}"><img alt="" src="{root}assets/loop.svg" width="34" height="34">ArcLoop</a>
-<nav><a href="{REPO}">GitHub ↗</a><a href="{root}feed.xml">RSS <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2" fill="currentColor"/><path d="M2 9q9 0 9 9M2 3q15 0 15 15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></nav></header>
+<nav><a href="{root}start/">Start a project</a><a class="repo" href="{REPO}">GitHub ↗</a><a href="{root}feed.xml">RSS <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2" fill="currentColor"/><path d="M2 9q9 0 9 9M2 3q15 0 15 15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></nav></header>
 <main id="main">{content}</main>
 <footer><a href="{root}">ArcLoop dev log</a><a href="{REPO}/tree/main/journal">How we publish ↗</a></footer>
 </body></html>'''
@@ -192,6 +197,7 @@ def build(out):
         shutil.copyfile(ROOT/name, out/name)
     (out/'index.html').write_text(home(posts), encoding='utf-8')
     (out/'feed.xml').write_bytes(feed(posts))
+    start.build(out, SITE, shell)
     for post in posts:
         folder = out/post['slug']
         folder.mkdir()

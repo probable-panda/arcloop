@@ -6,7 +6,13 @@ Follow the [dev log](https://probable-panda.github.io/arcloop/) or subscribe to 
 
 ## Give an agent a goal
 
-Use this instruction as a goal in your agent, a task in your orchestrator or an ordinary prompt. The brief can be a few sentences, a file in this repository or a separate product document.
+Open [Start a project](https://probable-panda.github.io/arcloop/start/) to copy a prompt for an existing brief or your own design document. Paste it into a fresh project in any agent or orchestrator that can read the two links.
+
+> Apply the ArcLoop workflow at https://probable-panda.github.io/arcloop/start/workflow.txt to build the product in https://probable-panda.github.io/arcloop/start/briefs/inventory.txt end to end.
+
+Replace the second link with a brief your agent can access. A few sentences are enough to begin. For an existing application, start in a workspace containing the expected revision and data. For an offline agent, save both files and use their paths. The workflow link contains all nine pages. The game links include their delivery instructions.
+
+For a local checkout the equivalent instruction is
 
 > Apply ArcLoop at `<repository or workflow directory>` to build the product in `<brief>` end to end.
 
@@ -21,6 +27,8 @@ The whole method travels as the plain Markdown `docs/` directory. The host suppl
 ## Test the method
 
 The [evaluation catalog](evals/README.md) separates the eight frozen game briefs from proposed software tasks. The [Sunwake pilot](evals/pong/PILOT_001.md) tested one game on macOS and the web. It exercises the workflow and provides no comparative evidence yet.
+
+Use an existing brief to reproduce friction before changing the process. If the product outcome is unclear, clarify its brief. If a problem repeats across products, test a workflow change. Add a new [evaluation brief](evals/suite/software/README.md) when the existing tasks cannot expose the failure. Record the original observation and a small acceptance case. Preserve the original inputs for comparisons.
 
 ## Improve ArcLoop with ArcLoop
 
