@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T16:50:47Z"
+    "name": "Inventory + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T16:55:17Z"
   },
   "upcoming": {
-    "name": "Inventory + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -17,6 +17,9 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "pending": [
@@ -30,5 +33,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T16:54:25Z"
+  "checked": "2026-12-28T16:55:28Z"
 }
