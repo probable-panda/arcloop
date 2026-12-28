@@ -11,7 +11,7 @@ The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works 
 
 The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workflow on a command-line product. The [evaluator](inventory/README.md) and its fixtures remain separate from the builder's brief.
 
-[Stack preference trials](stack/README.md) vary the owner's technology guidance inside selected briefs. Keep the original product checks fixed across variants.
+[Stack preference trials](stack/README.md) vary the owner's technology guidance inside selected briefs. Keep the original product checks fixed across variants. The [room reservation trial](reservations/PILOT_001.md) compared two fresh builds with and without a preference for JSON storage.
 
 The [second game evaluation](breakout/README.md) leaves aiming and game feel open. The [model comparison procedure](MODEL_COMPARISONS.md) describes how to preserve and compare playable games across releases.
 
