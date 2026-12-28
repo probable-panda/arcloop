@@ -13,4 +13,6 @@ The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workf
 
 [Stack preference trials](stack/README.md) vary the owner's technology guidance inside selected briefs. Keep the original product checks fixed across variants.
 
+The [second game evaluation](breakout/README.md) leaves aiming and game feel open. The [model comparison procedure](MODEL_COMPARISONS.md) describes how to preserve and compare playable games across releases.
+
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.
