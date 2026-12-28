@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Night Shift",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T16:17:48Z"
+    "name": "Inventory + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T16:22:34Z"
   },
   "upcoming": {
-    "name": "Inventory + Room reservations",
-    "task": "Workflow trial"
+    "name": "Crate puzzles",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,7 +28,10 @@
   "pending": [
     {
       "name": "Crate puzzles"
+    },
+    {
+      "name": "Night Shift"
     }
   ],
-  "checked": "2026-12-28T16:21:16Z"
+  "checked": "2026-12-28T16:22:35Z"
 }
