@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T15:47:43Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T15:55:29Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Echo Vault",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -29,6 +29,9 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "pending": [
@@ -36,5 +39,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:51:43Z"
+  "checked": "2026-12-28T15:55:40Z"
 }
