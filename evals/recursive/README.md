@@ -39,3 +39,36 @@ For this pilot, recommend adoption only if the candidate catches more seeded fau
 - **Independent adoption.** A separate authorized host checks the grant, any explicit stops, the reviewed hash, unmodified rules, complete evidence and the current baseline. Re-evaluate stale candidates on the new baseline. Integrate only the reviewed change, preserve a known-good revision and test it again in a fresh workspace. Revert a regression with a new commit and verify the restored behavior. Quarantine the failed proposal and continue on the last verified version.
 - **Limits.** Candidates cannot grant themselves authority or edit their own judge. Changing the grant, evaluator, publishing access or rollback policy needs a separately authorized process. Missing authority holds only the affected action. Respect a pause or revocation immediately. Avoid duplicate runs by recording each decision against its baseline and candidate hashes before resuming.
 - **Public record.** After each meaningful result, publish a short entry with the hypothesis, what changed, comparative evidence, open risks and the next question. Include rejections and rollbacks. Keep private artifacts out of Git. New journal commits deploy the site and do not start another development cycle. The host schedules or resumes the next useful investigation.
+
+## Run the pilot with a local host
+
+The [optional adapter](../../adapters/self_trial.py) turns the procedure above into a resumable run. It uses the existing signed-in Claude Code client with no tools, skills or MCP servers in an empty directory per conversation. The host sends each role only its assigned files in a JSON packet. The proposal author can replace exact passages of its virtual product. A maintenance builder can change one verifier and exercise it through the host. The host saves each first submission, session ID, retrospective, source and assessment under the private run directory. The baseline and proposed method stay separate. The public journal and the Git checkout are never model tools in this adapter.
+
+This pilot uses macOS, Python 3.9+, Node, Playwright and a local Chromium. Set `PLAYWRIGHT` to the installed module directory and `CHROME` to its browser executable if they are outside the [local defaults](exercises.py). The host records versions and paths and checks the resolved model against the pin. The Claude account must already offer that model. Only start a trial with permission to use that account. Keep evidence and assignment records private. The portable workflow itself needs none of these tools.
+
+Run from a full checkout at the committed trial revision. Choose unused directories in `runs/` for each new calibration and pilot.
+
+```sh
+python3 -m unittest discover -s tests
+python3 -m evals.recursive.exercises runs/calibration-001
+python3 -m evals.recursive.pilot runs/self-test-001
+```
+
+Record the printed SHA-256 outside the run. Use that value as `SEAL` for the following commands. Check the calibration against the table above before launching a builder. The eight rows each cover four checks. A missing directory also fails recovery into another fresh directory. The stale-report defect appears only after interruption. The failed-write defect appears only with a blocked output.
+
+```sh
+python3 -m adapters.self_trial runs/self-test-001 "$SEAL"
+python3 -m evals.recursive.audit runs/self-test-001 "$SEAL"
+```
+
+Use the same command and directory to resume. An optional `--through proposal` or `--through first` stops at a host checkpoint. Completed calls reuse matching input receipts. A lock excludes duplicate coordinators. For a started call without a receipt, confirm the actual client process and session state before recovery. Preserve the partial folder and inspect the raw client reply. Do not assume a timeout is a failed session or silently start a second attempt. If the host cannot prove continuity, preserve the run as incomplete. Record the reason and use a new freeze for another trial. If two fresh reviewers report a missing prerequisite, restore it without changing pinned inputs and write the evidence to `prerequisite-restored.txt` inside the blocked retry folder.
+
+### What counts
+
+The fixed launcher runs either two actual offline Chromium captures or a CSV detail and totals export. The author controls only `verify.py`. On macOS the [host](guard.py) drops access to the network, external processes and nontrial data before loading that code. The disposable verification command has a 30-second process watchdog and a 64 KiB output limit. An overrun fails the check. Agent work has no time cap. Do not run unreviewed submissions directly with an unrestricted interpreter.
+
+Each producer uses a fresh identifier. The evaluator checks exact bytes, report fields, return status, error messages, preservation of unrelated data and an interrupted producer with a prior successful report. Independent [scoring](assess.py) receives opaque IDs, domains and sources only. The submission order and model contexts stay with the coordinator. Builders have the same test controls in both arms. This makes the ability to exercise failures explicit and may reduce the difference between methods.
+
+A separate reviewer checks the audit summary against first-hand reproduction logs, clean checks, final fixes, cost records, method diff, portability, preservation of decision rights, and manual work. Supply the printed evidence digest as `reviewed`, a reviewer identifier, a written `evidence` summary and booleans `cost_checked` and `no_new_manual_step` in a private JSON assessment. Run the audit command again with `--assessment PATH` to record the decision. A gain must appear both in seeded checks passed and in faults reproduced on the original source and resolved before external feedback. A tie leaves the baseline in place. The adapter has no adoption, deployment or scheduling command.
+
+For the next cycle, give a new coordinator the pinned revision, decision, public update, private evidence locations and one unresolved question. Follow the same proposal, review, paired test and decision sequence with a newly frozen brief and checks. A failed trial, new provider version or new hypothesis gets a new manifest. Do not rewrite an old one.

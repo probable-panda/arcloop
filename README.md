@@ -22,6 +22,10 @@ The whole method travels as the plain Markdown `docs/` directory. The host suppl
 
 The [evaluation catalog](evals/README.md) separates the eight frozen game briefs from proposed software tasks. The [Sunwake pilot](evals/pong/PILOT_001.md) tested one game on macOS and the web. It exercises the workflow and provides no comparative evidence yet.
 
+## Improve ArcLoop with ArcLoop
+
+Give a coordinator the [self-improvement trial](evals/recursive/README.md) and its [brief](evals/recursive/brief.md). It applies a fixed copy of the method to a separate editable copy, then compares both on the same maintenance tasks. The [local runner](evals/recursive/README.md#run-the-pilot-with-a-local-host) keeps the evidence and resumes across sessions. Only adoption of a specific proposal waits for owner approval during the pilot.
+
 ## Integrations
 
 Use [local CLI and T3 examples](adapters/LOCAL.md) when they suit the host. The [Pong evaluator](evals/pong/README.md) belongs to its benchmark. Neither is required to use the core workflow.
