@@ -11,7 +11,15 @@
   "model_provider_version": null,
   "model_settings": null,
   "tools": null,
-  "os_browser_versions": null,
+  "evaluator_host": null,
+  "playtest_target": null,
+  "targets": {
+    "macos":   {"os_arch": null, "artifact": null, "evidence": null, "status": "pending"},
+    "windows": {"os_arch": null, "artifact": null, "evidence": null, "status": "pending"},
+    "linux":   {"os_arch": null, "artifact": null, "evidence": null, "status": "pending"},
+    "web":     {"os_arch": null, "chromium_version": null, "artifact": null, "evidence": null, "status": "pending"}
+  },
+  "console_port_notes": null,
   "randomization_seed_and_order": null,
   "budget_seconds_tokens_money": null,
   "stop_policy": null,

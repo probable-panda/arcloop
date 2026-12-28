@@ -5,7 +5,7 @@ Downloaded package: `~/Downloads/arcloop-milk-handoff`, matching the initial loc
 ## Ambiguities and decisions
 
 - Core suite is frozen, operational contracts are not. Added proposed Pong v0.1 execution contract without changing frozen game brief. Exact physics, controls, platform and scoring anchors are operational proposals, not previously agreed facts.
-- No working harness existed. Added dependency-free Python evaluator speaking a language-neutral JSON-lines adapter protocol; implementation engine remains free. Browser distribution is a proposed common runtime target.
+- No working harness existed. Added a dependency-free Python evaluator speaking a language-neutral JSON-lines adapter protocol. The [v0.2 contract](../evals/pong/CONTRACT.md) supersedes the initial browser proposal. The stack must support macOS, Windows, Linux and the web while keeping future console ports feasible. Engine choice remains open.
 - Independent review means an evaluator separate from the builder with immutable fixtures and blind subjective artifact IDs. Automated checks alone do not verify rendering or actual keyboard wiring.
 - Fresh sessions cannot be simulated by continuing this setup conversation. No builders have run. No costs beyond this assistant session were incurred; provider totals are unavailable here.
 - Experiment 001 takes precedence over the earlier fresh/shared experiment, which remains Experiment 002. C follows B's retrospective; A/B can be randomized, all three cannot be independently randomized in time.
@@ -13,7 +13,7 @@ Downloaded package: `~/Downloads/arcloop-milk-handoff`, matching the initial loc
 
 ## Blockers to comparative execution
 
-Select exact model/settings, tools, resource limits, environment/browser version, reviewer assignment and recording method; validate real artifact/adapter integration; freeze revisions and complete manifest. Obtain human approval before paid runs or deployment. No monetary budget has been inferred.
+Select exact model/settings, tools, resource limits, environments for all four targets, common playtest target, reviewer assignment and recording method. Validate real artifact/adapter integration, freeze revisions and complete the manifest. Obtain human approval before paid runs or deployment. No monetary budget has been inferred.
 
 ## Next action
 
