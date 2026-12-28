@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T16:41:20Z"
+    "name": "Tidekeepers",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T16:44:36Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Tidekeepers"
-    },
     {
       "name": "Field inspection · mobile"
     },
@@ -33,5 +30,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T16:41:27Z"
+  "checked": "2026-12-28T16:44:49Z"
 }
