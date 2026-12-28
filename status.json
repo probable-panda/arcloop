@@ -1,17 +1,22 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T19:38:17Z"
+    "name": "Design a new brief",
+    "task": "Coverage review",
+    "phase": "Drafting and reviewing",
+    "started": "2026-12-28T19:56:11Z"
   },
   "upcoming": {
-    "name": "Design a new brief",
-    "task": "Coverage review"
+    "name": "New experiment",
+    "task": "If accepted after review"
   },
   "waiting": null,
-  "repairs": [],
+  "repairs": [
+    {
+      "name": "Reeds of the Drowned Light",
+      "post": "loop-20261228t193817z-p35"
+    }
+  ],
   "pending": [
     {
       "name": "Night Shift"
@@ -32,5 +37,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T19:55:42Z"
+  "checked": "2026-12-28T19:56:15Z"
 }
