@@ -39,6 +39,22 @@ CASES = (
 )
 
 
+def boundary_cases():
+    """A stock movement inside a quoted ID must never become a delivery."""
+    embedded = '\nb,A,15\n'
+    for length in (131072, 131073):
+        event_id = 'x' * (length - len(embedded)) + embedded
+        yield Case(f'quoted_id_{length}', HEADER + f'"{event_id}",B,1\nb,A,4\n',
+                   {'A': 4, 'B': 1})
+    # Force a parser failure before it reaches the first embedded newline
+    # on runtimes with the default 128 KiB field limit.
+    event_id = 'x' * 131073 + embedded
+    yield Case('embedded_movement', HEADER + f'"{event_id}",B,1\nb,A,4\n',
+               {'A': 4, 'B': 1})
+    yield Case('rejected_delta', HEADER + f'a,B,"{event_id}"\nb,A,4\n',
+               {'A': 4}, (2,))
+
+
 def check_response(case, status, out, err):
     if case.totals is None:
         if status <= 0 or out.strip():
@@ -80,10 +96,10 @@ def exercise(case, command, folder, stdin):
         previous = result
 
 
-def run(command, output, stdin=False):
+def run(command, output, stdin=False, *, cases=CASES):
     output.mkdir(parents=True, exist_ok=False)
     results = []
-    for case in CASES:
+    for case in cases:
         row = dict(case=case.name, passed=False, expected=case.totals, errors=case.errors)
         try:
             exercise(case, command, output / case.name, stdin)
@@ -101,9 +117,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--stdin', action='store_true', help='Pipe CSV bytes instead of appending a file path')
+    parser.add_argument('--boundaries', action='store_true',
+                        help='Run only the large quoted-field regressions, separate from the original pilot')
     parser.add_argument('command', nargs=argparse.REMAINDER)
     options = parser.parse_args()
     command = options.command[1:] if options.command[:1] == ['--'] else options.command
     if not command:
         parser.error('Supply the inventory command after --')
-    raise SystemExit(0 if run(command, options.output, options.stdin) else 1)
+    cases = boundary_cases() if options.boundaries else CASES
+    raise SystemExit(0 if run(command, options.output, options.stdin, cases=cases) else 1)

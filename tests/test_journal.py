@@ -1,6 +1,8 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from urllib.parse import urlsplit
@@ -31,6 +33,15 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node is required for the prompt controls')
+    def test_start_controls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            build.build(out)
+            subprocess.run(['node', str(Path(__file__).with_name('start_controls.cjs')),
+                            str(out / 'start'), build.SITE + 'start/',
+                            *start.SOFTWARE, *start.GAMES], check=True)
+
     def test_two_link_start(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "out"

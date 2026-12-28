@@ -1,13 +1,42 @@
+import csv
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from evals.inventory.check import Case, check_response, exercise
+from evals.inventory.check import CASES, Case, boundary_cases, check_response, exercise
 
 
 class InventoryHarnessTests(unittest.TestCase):
     case = Case('fixture', 'event_id,sku,delta\na,A,1\nb,B,2\n', {'A': 1, 'B': 2})
+
+    def test_embedded_movements_stay_inside_one_field(self):
+        self.assertEqual(len(CASES), 12)
+        previous = csv.field_size_limit(200000)
+        self.addCleanup(csv.field_size_limit, previous)
+        lengths = []
+        cases = list(boundary_cases())
+        self.assertEqual([c.name for c in cases], [
+            'quoted_id_131072', 'quoted_id_131073', 'embedded_movement', 'rejected_delta'])
+        for case in cases:
+            header, first, second = csv.reader(io.StringIO(case.content), strict=True)
+            self.assertEqual(header, ['event_id', 'sku', 'delta'])
+            self.assertEqual(second, ['b', 'A', '4'])
+            if case.name == 'rejected_delta':
+                self.assertEqual(first[:2], ['a', 'B'])
+                self.assertTrue(first[2].endswith('\nb,A,15\n'))
+                check_response(case, 1, b'{"A":4}', b'record 2 invalid delta')
+                with self.assertRaises(ValueError):
+                    check_response(case, 1, b'{"A":15}', b'record 2 invalid delta')
+                continue
+            self.assertTrue(first[0].endswith('\nb,A,15\n'))
+            self.assertEqual(first[1:], ['B', '1'])
+            lengths.append(len(first[0]))
+            check_response(case, 0, b'{"A":4,"B":1}', b'')
+            with self.assertRaises(ValueError):
+                check_response(case, 0, b'{"A":15}', b'')
+        self.assertEqual(lengths, [131072, 131073, 131081])
 
     def test_sorted_integer_object(self):
         check_response(self.case, 0, b'{"A":1,"B":2}\n', b'')

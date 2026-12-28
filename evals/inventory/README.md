@@ -29,6 +29,16 @@ python3 evals/inventory/check.py --output runs/example/inventory -- path/to/inve
 
 Choose a new evidence directory each time. The evaluator stores the CSV, exit status and both streams for each attempt. It checks the brief's example and eleven variations, including quoted multiline fields, leading zeroes, duplicate conflicts in different orders and recovery after invalid data. It repeats successful invocations to check byte stability. It exits 0 if all automatic cases pass.
 
+## Replay a review finding
+
+Run these four regressions separately. The original twelve cases and the scores of previous pilots stay fixed.
+
+```sh
+python3 evals/inventory/check.py --boundaries --output runs/example/large-fields -- path/to/inventory
+```
+
+One large quoted field contains a line that looks like a stock movement. Test the field at 131,072 characters, one character over and with the apparent movement entirely after that boundary. Then put the same content in a rejected delta. A parser that loses its place can turn the embedded line into a delivery and suppress the real event. Check totals and confirm the rejected delta produces one diagnostic for record 2. Repeat with `--stdin` and a new output directory if supported. Keep this follow-up outside the builder's inputs.
+
 ## Complete the assessment
 
 Inspect the diagnostics for each rejection. Verify the record numbers, accurate and actionable reasons, lack of spurious errors and separation from totals. A number in a message can appear for other reasons, so the automatic presence check alone is insufficient. Correct a rejected delivery and confirm it can be reprocessed. Check the operator instructions and run the supplied tests from an unpacked copy. Record open interpretations separately from failures under the brief.
