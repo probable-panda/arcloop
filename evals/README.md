@@ -21,6 +21,8 @@ The [second game evaluation](breakout/README.md) leaves aiming and game feel ope
 
 The [Platformer pilot](platformer/PILOT_001.md) used a one-frame change in jump timing to measure how Tidebell handles a near miss on macOS and the web. The [checks](platformer/README.md) leave the amount of jump forgiveness to each builder.
 
+The [cross-family comparison](FAMILY_001_RESULTS.md) revisited both briefs with six new games and three earlier builds. Its [protocol](FAMILY_001.md) separates delivery, blind play and controlled timing. Each of the four reviewers played a first and a learned attempt on every game in their assigned group.
+
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.
 
 The [recursive trial](recursive/README.md) applies ArcLoop to its own workflow. In [Trial 001](SELF_001.md), both methods caught all six planted faults and reviewers found issues outside the initial checks. The decision was to defer the change. Use the [coordinator handoff](../handoffs/SELF_IMPROVEMENT.md) to verify an existing run or prepare the next one.
