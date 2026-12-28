@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T21:39:50Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T21:45:11Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -33,7 +33,10 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T21:43:09Z"
+  "checked": "2026-12-28T21:45:13Z"
 }
