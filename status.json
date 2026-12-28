@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T18:11:16Z"
+    "name": "Inventory + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T18:15:23Z"
   },
   "upcoming": {
-    "name": "Inventory + Room reservations",
-    "task": "Workflow trial"
+    "name": "Tidekeepers",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [],
@@ -27,7 +27,10 @@
     },
     {
       "name": "Night Shift"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T18:13:45Z"
+  "checked": "2026-12-28T18:15:34Z"
 }
