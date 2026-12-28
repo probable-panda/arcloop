@@ -25,5 +25,23 @@ Autonomous behavior, navigation, combat
 - Any interpretation choices must be recorded before the run and held constant across comparisons.
 
 ## Agreed refinement
-Open creative direction. A strange garden and central beacon, autonomous threats and a meaningful pulse-redirection ability.
-Apply the shared rubric in `docs/RUBRIC.md`. Finalize exact rules and fixtures before execution.
+
+Give the player a moving defender in a strange garden. Make it possible to read where an energy pulse is going, change its course and see what the change accomplished. A timely redirection must be able to prevent a specific threat from damaging the beacon. Leaving the garden undefended must eventually cost the beacon.
+
+## The shape of a run
+
+- **Opening.** Give the player a readable opportunity to redirect a pulse against a threat. Show the condition of the beacon and the current wave.
+- **Second wave.** Introduce a different threat behavior that changes a useful player decision. It might change where to stand, when to act or which threat to address first.
+- **Third wave.** By now the player has encountered three behaviorally distinct drone types. Put at least two types in play together so the player must prioritize.
+
+Increase pressure at both transitions. Document one observable increase each time, such as overlapping attack windows, approach directions or less time to intervene. A new color, label or larger health bar alone cannot establish a new behavior or a harder wave.
+
+Define how each wave ends and how many waves make a complete run. Surviving the final wave wins. A destroyed beacon loses, including on the final action. Make the outcome clear and let the player begin a fresh run.
+
+## What you decide
+
+Choose the garden, movement, pulse source, aiming or timing mechanic, drone tactics, balance and any waves beyond the first three. The player should be able to learn a better defense from the result of a missed interception.
+
+## Show it working
+
+Provide a repeatable opening with and without one redirection, a demonstration of each type acting autonomously, and ordinary play through a win and a loss. Describe what changes between adjacent waves.
