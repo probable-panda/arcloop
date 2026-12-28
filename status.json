@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T14:25:08Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Night Shift",
     "task": "First build"
@@ -31,6 +26,10 @@
     {
       "name": "Echo Vault",
       "post": "loop-20261228t140933z-p7"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad",
+      "post": "loop-20261228t142508z-p8"
     }
   ],
   "pending": [
@@ -43,5 +42,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:35:18Z"
+  "checked": "2026-12-28T14:35:51Z"
 }
