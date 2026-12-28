@@ -1,5 +1,6 @@
 {
   "run_id": null,
+  "run_type": null,
   "anonymous_artifact_id": null,
   "condition_mapping_restricted_location": null,
   "benchmark": "01-pong",
@@ -7,6 +8,17 @@
   "fixture_revision": null,
   "methodology_revision": null,
   "input_hashes": null,
+  "stack": {
+    "policy": null,
+    "requirements": null,
+    "owner_preferences": null,
+    "chosen": null,
+    "decision_record": null,
+    "seconds_to_first_playable": null,
+    "verified_iterations": [],
+    "tooling_and_test_effort": null,
+    "switches": []
+  },
   "source_revision": null,
   "model_provider_version": null,
   "model_settings": null,

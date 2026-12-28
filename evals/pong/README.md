@@ -9,9 +9,17 @@ python3 evals/pong/check.py --output runs/example/objective -- path/to/adapter
 
 Each invocation requires a new output directory; existing evidence is never overwritten. Exit 0 means the automated subset passed, 1 means failures. Five fixtures map to numbered core behaviors: controls, collisions, points, victory, restart. JSONL traces preserve requests and raw responses; stderr and results are separate. A response has a five-second limit and 100 KB cap. Adapter processes are trusted local code, not sandboxed by this harness.
 
-This is a small evaluator, not an orchestrator, game engine or complete correctness proof. It does not launch builders, collect vendor usage or record a browser. Verify real artifact behavior and adapter wiring independently. Tests check error capture, timeout/EOF handling and the initial-state oracle; no actual game has passed yet. Expand collision edge cases and validate with deliberate faulty adapters before freezing fixtures for comparison.
+The evaluator checks adapter responses and saves evidence. Verify the adapter wiring and play each artifact separately. Export usage, builder traces and recordings outside the harness. Run Python with assertions enabled. The adapter must exit cleanly when standard input closes.
 
-## Manual run procedure
+## Single pilot
+
+Give a fresh builder only `01-pong.md`, `CONTRACT.md`, `PILOT.md` and `STACK_DECISION.md` in an otherwise empty workspace. Preserve copies and hashes. Keep evaluator code, scores and older builds out of that workspace. Save the results under a unique run directory.
+
+Set `run_type` to `pilot`, `stack.policy` to `open` and `stack.owner_preferences` to `[]`. Capture a stack constraint if the owner gives one. Record first playable as elapsed seconds to the first point scored with real controls, including setup. Record each verified change with its description, elapsed seconds and evidence. Preserve tool creation, testing and switch costs, including failed attempts. Unknown values stay null with reasons. The evaluator checks these observations against the trace. Give blind reviewers only anonymous playable artifacts.
+
+Use [the comparison questions](../EXPERIMENT_001.md) in the retrospective. Keep this run outside the A/B/C dataset.
+
+## Comparative run procedure
 
 1. Copy `manifest.example.json` and freeze the settings in CONTRACT.md, including methodology and fixture revisions, evaluator host, all four target environments and one common playtest target. Leave evidence and results pending until collected. Keep paid execution blocked until approved.
 2. Create a fresh workspace and fresh agent session per arm; copy only allowed inputs. Keep evaluator and previous artifacts inaccessible. Record randomized A/B order. Never use the current implementation conversation as a builder trial.

@@ -19,7 +19,7 @@ def state(**changes):
 
 
 def near(actual, expected):
-    assert isinstance(actual, (int, float)) and math.isfinite(actual)
+    assert type(actual) in (int, float) and math.isfinite(actual)
     assert abs(actual - expected) < 0.05, (actual, expected)
 
 
@@ -40,12 +40,17 @@ def controls(ask):
     ask(op='load', state=state())
     s = ask(op='step', frames=10, keys=['w', 'ArrowDown'])
     near(s['left'], 270); near(s['right'], 330)
+    near(s['ball']['x'], 505); near(s['ball']['y'], 310)
     s = ask(op='step', frames=10, keys=['s', 'ArrowUp'])
     near(s['left'], 300); near(s['right'], 300)
     s = ask(op='step', frames=1, keys=['w', 's', 'ArrowUp', 'ArrowDown'])
     near(s['left'], 300); near(s['right'], 300)
-    s = ask(op='step', frames=240, keys=['w', 'ArrowDown'])
-    near(s['left'], 50); near(s['right'], 550)
+    # Clamping takes 84 ticks. A longer probe can score and reset the paddles.
+    for keys, left, right in [(['w', 'ArrowDown'], 50, 550),
+                              (['s', 'ArrowUp'], 550, 50)]:
+        ask(op='load', state=state())
+        s = ask(op='step', frames=90, keys=keys)
+        near(s['left'], left); near(s['right'], right)
 
 
 def collisions(ask):
@@ -57,24 +62,40 @@ def collisions(ask):
         s = ask(op='step', frames=1, keys=[])
         near(s['ball']['vy'], -vy)
     for x, vx in [(46, -300), (914, 300)]:
-        ask(op='load', state=state(ball=dict(x=x, y=300, vx=vx, vy=0)))
+        ask(op='load', state=state(ball=dict(x=x, y=300, vx=vx, vy=120)))
         s = ask(op='step', frames=1, keys=[])
         near(s['ball']['vx'], -vx)
+        near(s['ball']['vy'], 120)
         s = ask(op='step', frames=1, keys=[])
         near(s['ball']['vx'], -vx)
+        # A clear miss and a ball moving away from the face must not reflect.
+        for y, speed in [(100, vx), (300, -vx)]:
+            ask(op='load', state=state(ball=dict(x=x, y=y, vx=speed, vy=0)))
+            s = ask(op='step', frames=1, keys=[])
+            near(s['ball']['vx'], speed)
+            near(s['ball']['x'], x + speed / 120)
 
 
 def points(ask):
     for x, vx, scores in [(-8, -300, [0, 1]), (968, 300, [1, 0])]:
-        ask(op='load', state=state(ball=dict(x=x, y=100, vx=vx, vy=0)))
+        ball = dict(x=x - vx / 120, y=100, vx=vx, vy=0)
+        ask(op='load', state=state(left=175, right=415, ball=ball))
+        s = ask(op='step', frames=1, keys=[])
+        assert s['scores'] == [0, 0], 'The ball is still touching the boundary'
+        near(s['ball']['x'], x)
         s = ask(op='step', frames=1, keys=[])
         assert s['scores'] == scores and s['phase'] == 'playing'
         near(s['ball']['x'], 480); near(s['ball']['y'], 300)
         near(s['left'], 300); near(s['right'], 300)
+        near(s['ball']['vx'], vx); near(s['ball']['vy'], 120)
         near(s['serve'], 1)
-        s = ask(op='step', frames=60, keys=[])
+        s = ask(op='step', frames=119, keys=[])
         assert s['scores'] == scores
-        near(s['ball']['x'], 480)
+        near(s['ball']['x'], 480); near(s['ball']['y'], 300)
+        s = ask(op='step', frames=3, keys=[])
+        assert s['scores'] == scores
+        near(s['serve'], 0)
+        assert (s['ball']['x'] - 480) * vx > 0, 'Serve must resume toward conceding player'
 
 
 def victory(ask):
@@ -100,13 +121,22 @@ CASES = [controls, collisions, points, victory, restart]
 
 
 def run(command, output, timeout=5):
+    if not __debug__:
+        raise RuntimeError('Run the evaluator without Python optimization to enable assertions')
     output.mkdir(parents=True, exist_ok=False)
     results = []
     for case in CASES:
         with (output / (case.__name__ + '.jsonl')).open('w') as trace, \
              (output / (case.__name__ + '.stderr')).open('w') as err:
-            proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                    stderr=err, text=True, bufsize=1)
+            started = time.monotonic()
+            try:
+                proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                        stderr=err, text=True, bufsize=1)
+            except OSError as exc:
+                results.append(dict(case=case.__name__, passed=False,
+                                    error=f'{type(exc).__name__}: {exc}',
+                                    seconds=time.monotonic() - started))
+                continue
             selector = selectors.DefaultSelector()
             selector.register(proc.stdout, selectors.EVENT_READ)
             def ask(**request):
@@ -129,9 +159,13 @@ def run(command, output, timeout=5):
                 value = json.loads(line)
                 assert isinstance(value, dict), 'Snapshot must be an object'
                 return value
-            started = time.monotonic()
             try:
                 case(ask)
+                proc.stdin.close()
+                if proc.wait(timeout=timeout) != 0:
+                    raise RuntimeError(f'Adapter exited with status {proc.returncode}')
+                if proc.stdout.read(1):
+                    raise ValueError('Unexpected extra adapter output')
                 results.append(dict(case=case.__name__, passed=True))
             except Exception as exc:
                 results.append(dict(case=case.__name__, passed=False,

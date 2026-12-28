@@ -11,6 +11,15 @@ spec.loader.exec_module(check)
 
 
 class HarnessTests(unittest.TestCase):
+    def test_missing_adapter_records_every_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'evidence'
+            self.assertFalse(check.run([str(Path(directory) / 'missing')], output))
+            results = json.loads((output / 'results.json').read_text())
+            self.assertEqual(len(results), 5)
+            self.assertTrue(all(not r['passed'] and 'FileNotFoundError' in r['error']
+                                for r in results))
+
     def failure(self, program, expected):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'evidence'
