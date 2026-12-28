@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T21:17:53Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T21:21:22Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -29,9 +29,6 @@
   ],
   "pending": [
     {
-      "name": "Field inspection · mobile"
-    },
-    {
       "name": "Crate puzzles"
     },
     {
@@ -41,5 +38,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T21:18:05Z"
+  "checked": "2026-12-28T21:21:25Z"
 }
