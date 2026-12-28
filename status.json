@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T19:04:40Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Crate puzzles",
     "task": "Revisit"
@@ -32,5 +27,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T19:14:53Z"
+  "checked": "2026-12-28T19:19:31Z"
 }
