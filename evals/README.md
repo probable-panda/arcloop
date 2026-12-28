@@ -11,6 +11,8 @@ The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works 
 
 The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workflow on a command-line product. The [evaluator](inventory/README.md) and its fixtures remain separate from the builder's brief.
 
+The [two-link pilot](LINKS_001.md) used a familiar brief and a [new recording task](publish/README.md) to test starting from an empty directory. To try another task, [copy a project prompt](https://probable-panda.github.io/arcloop/start/).
+
 [Stack preference trials](stack/README.md) vary the owner's technology guidance inside selected briefs. Keep the original product checks fixed across variants. The [room reservation trial](reservations/PILOT_001.md) compared two fresh builds with and without a preference for JSON storage.
 
 The [second game evaluation](breakout/README.md) leaves aiming and game feel open. The [first pair](breakout/PAIR_001.md) compares Lumen Harbor and Tidekick. The [model comparison procedure](MODEL_COMPARISONS.md) describes how to preserve and compare playable games across releases.
