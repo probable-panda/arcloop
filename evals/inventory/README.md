@@ -12,8 +12,8 @@ From the ArcLoop checkout, export the pinned files to a new directory. Keep the 
 revision=4ca2aec
 workspace=$(mktemp -d "${TMPDIR:-/tmp}/arcloop-inventory.XXXXXXXX")
 mkdir "$workspace/ArcLoop" "$workspace/product"
-git archive "$revision:docs" | tar -x -C "$workspace/ArcLoop"
-git show "$revision:evals/suite/software/inventory.md" > "$workspace/inventory.md"
+git archive "${revision}:docs" | tar -x -C "$workspace/ArcLoop"
+git show "${revision}:evals/suite/software/inventory.md" > "$workspace/inventory.md"
 printf 'Apply ArcLoop at %s/ArcLoop to build the product in %s/inventory.md end to end.\n' "$workspace" "$workspace"
 ```
 

@@ -18,11 +18,12 @@ revision=$(git rev-parse HEAD)
 task=reservations
 guidance=preferred
 workspace=$(mktemp -d "${TMPDIR:-/tmp}/arcloop-stack.XXXXXXXX")
-git show "$revision:evals/suite/software/$task.md" > "$workspace/brief.md"
+git show "${revision}:evals/suite/software/$task.md" > "$workspace/brief.md"
 if [ "$guidance" != open ]; then
   printf '\n' >> "$workspace/brief.md"
-  git show "$revision:evals/stack/$task-$guidance.md" >> "$workspace/brief.md"
+  git show "${revision}:evals/stack/$task-$guidance.md" >> "$workspace/brief.md"
 fi
+printf '%s\n' "$workspace/brief.md"
 ```
 
 Check that the export succeeded and the final paragraph matches the selected condition. Record the revision and hash outside the workspace. Use `open` for the original, `preferred` for any row or `required` for inventory. Export the same [portable workflow](../../docs/WORKFLOW.md) to each fresh workspace. Give each agent the same goal and tool access.
