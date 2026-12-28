@@ -3,7 +3,7 @@
   "current": {
     "name": "Crate puzzles",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-28T17:41:30Z"
   },
   "upcoming": {
@@ -30,5 +30,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T17:45:10Z"
+  "checked": "2026-12-28T17:47:22Z"
 }
