@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T15:06:49Z"
+    "name": "Signal Garden",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T15:08:58Z"
   },
   "upcoming": {
-    "name": "Signal Garden",
-    "task": "Revisit"
+    "name": "Platformer + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Signal Garden",
-      "post": "loop-20261228t131623z-p3"
-    },
     {
       "name": "Issue triage",
       "post": "loop-20261228t133442z-p4"
@@ -49,5 +45,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:07:00Z"
+  "checked": "2026-12-28T15:09:04Z"
 }
