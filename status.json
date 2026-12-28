@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T21:58:49Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T22:01:29Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Revisit"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Reeds of the Drowned Light",
-      "post": "loop-20261228t193817z-p35"
-    },
     {
       "name": "A systems language for agents",
       "post": "loop-20261228t201017z-p37"
@@ -38,5 +34,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T21:58:59Z"
+  "checked": "2026-12-28T22:01:33Z"
 }
