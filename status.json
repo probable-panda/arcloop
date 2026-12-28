@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T21:45:11Z"
+    "name": "Design a new brief",
+    "task": "Coverage review",
+    "phase": "Drafting and reviewing",
+    "started": "2026-12-28T21:46:51Z"
   },
   "upcoming": {
-    "name": "Design a new brief",
-    "task": "Coverage review"
+    "name": "New experiment",
+    "task": "If accepted after review"
   },
   "waiting": null,
   "repairs": [
@@ -38,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T21:45:13Z"
+  "checked": "2026-12-28T21:47:02Z"
 }
