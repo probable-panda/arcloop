@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Tidekeepers",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T13:44:05Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "First build"
@@ -29,6 +24,11 @@
       "post": "loop-20261228t133442z-p4"
     }
   ],
-  "pending": [],
-  "checked": "2026-12-28T13:58:31Z"
+  "pending": [
+    {
+      "name": "Tidekeepers",
+      "post": "loop-20261228t134405z-p5"
+    }
+  ],
+  "checked": "2026-12-28T13:59:25Z"
 }
