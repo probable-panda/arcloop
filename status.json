@@ -3,7 +3,7 @@
   "current": {
     "name": "Signal Garden",
     "task": "Repair",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-28T15:08:58Z"
   },
   "upcoming": {
@@ -45,5 +45,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:17:51Z"
+  "checked": "2026-12-28T15:19:33Z"
 }
