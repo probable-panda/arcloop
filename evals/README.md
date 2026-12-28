@@ -16,3 +16,5 @@ The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workf
 The [second game evaluation](breakout/README.md) leaves aiming and game feel open. The [model comparison procedure](MODEL_COMPARISONS.md) describes how to preserve and compare playable games across releases.
 
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.
+
+The [recursive trial](recursive/README.md) applies ArcLoop to its own workflow. Its first question is whether future builders detect unreliable verification before handoff. It includes a pinned workspace recipe and a route from pilot approval to unattended improvement.
