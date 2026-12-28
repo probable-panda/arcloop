@@ -3,7 +3,7 @@
   "current": {
     "name": "Crate puzzles",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T16:25:19Z"
   },
   "upcoming": {
@@ -30,5 +30,5 @@
       "name": "Night Shift"
     }
   ],
-  "checked": "2026-12-28T16:25:24Z"
+  "checked": "2026-12-28T16:28:29Z"
 }
