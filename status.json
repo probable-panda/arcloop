@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T22:41:17Z"
+    "name": "Tidekeepers",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T22:45:21Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Tidekeepers"
-    },
     {
       "name": "A systems language for agents"
     }
@@ -33,5 +30,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T22:41:23Z"
+  "checked": "2026-12-28T22:45:28Z"
 }
