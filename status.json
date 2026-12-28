@@ -3,7 +3,7 @@
   "current": {
     "name": "Echo Vault",
     "task": "First build",
-    "phase": "Independent review",
+    "phase": "Publishing",
     "started": "2026-12-28T14:09:33Z"
   },
   "upcoming": {
@@ -39,5 +39,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:22:06Z"
+  "checked": "2026-12-28T14:24:09Z"
 }
