@@ -9,12 +9,15 @@ The agent prepares the brief. Start from the owner's words, a file or a referenc
 | Goal and user | Who needs the product, what do they do today and what should improve? |
 | Scope | Which user journeys must work end to end? What stays unchanged? What is out of scope? |
 | Behavior | What enters the system, what state changes, what comes back and how should failure and recovery work? |
+| Technology | Which parts of the stack does the owner require, prefer or leave open? Capture their exact words, the reason if given and any instructions about switching. |
 | Constraints | Which environments, interfaces, data handling, accessibility or performance requirements apply? Separate preferences and open choices. |
 | Delivery | Which runnable, installable or integrated result and instructions should the owner receive? Which external actions are authorized? |
 | Evidence | What observable result proves each outcome? Include the first useful milestone, normal use, a failure and recovery, and regressions. |
 | Owner involvement | Which feedback opportunities would be useful? Record explicit stop instructions verbatim with their scope and resume condition. Default to no stops. |
 
 ## Resolve uncertainty while working
+
+Look for stack guidance throughout the brief and subsequent feedback. A named example may just illustrate an option. An existing codebase may constrain one layer while leaving others open. Carry the owner's intent into the [stack decision](STACK_DECISION.md) and give it to the builder with the task.
 
 Check existing code, documentation and examples before assuming. Distinguish owner requirements from agent assumptions. Use the smallest reversible assumption consistent with the goal, record why and proceed. A missing preference does not require a response. When a consequential ambiguity cannot be resolved safely, ask one focused question and advance the unaffected work.
 

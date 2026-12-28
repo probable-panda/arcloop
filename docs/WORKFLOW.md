@@ -34,7 +34,7 @@ Supply the task, starting files and public acceptance criteria in a [fresh works
 
 > Deliver the requested change. State what must work and what must stay unchanged. Check the starting state, choose an approach and explain the main tradeoff. Implement the smallest useful outcome first. Exercise it through the user interface or public API, then finish the remaining requirements. Test failure and recovery. Record the revision, how to reproduce the checks, what failed along the way and anything still unverified. Return a concise handoff and leave the result available for review.
 
-On an existing system, identify the behavior and interfaces that must survive the change. On a new project, make stack selection part of the [inner loop](LOOPS.md). Consider an existing platform, a framework and purpose-built code on equal terms. Choose for total effort across building, testing, changing and delivering the product at the required quality. Explain departures from owner preferences. Extract shared tools only when repeated use justifies their upkeep.
+On an existing system, identify the behavior and interfaces that must survive the change. On a new project, make stack selection part of the [inner loop](LOOPS.md). Honor mandatory choices and start with the owner's preferred stack where feasible. Follow the [stack decision guide](STACK_DECISION.md) when the work exposes friction. For open choices, consider an existing platform, a framework and purpose-built code on equal terms. Choose for total effort across building, testing, changing and delivering the product at the required quality. Extract shared tools only when repeated use justifies their upkeep.
 
 ## 4. Verify, review and iterate
 

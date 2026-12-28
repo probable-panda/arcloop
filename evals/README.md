@@ -11,4 +11,6 @@ The question is whether the same [delivery workflow](../docs/WORKFLOW.md) works 
 
 The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workflow on a command-line product. The [evaluator](inventory/README.md) and its fixtures remain separate from the builder's brief.
 
+[Stack preference trials](stack/README.md) vary the owner's technology guidance inside selected briefs. Keep the original product checks fixed across variants.
+
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.

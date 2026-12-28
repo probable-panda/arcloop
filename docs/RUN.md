@@ -33,6 +33,8 @@ Record each submission, correction and review. Use a local label when the harnes
 
 Record the first verified outcome, changes, failed attempts, setup work, interventions and usage where available. Mark unavailable measurements and the reason. Keep a failed review or missing capability visible.
 
+Link the [stack decision](STACK_DECISION.md). Record the owner's wording, the initial and final choices, what triggered reconsideration, the checks used to compare options and the cost of keeping or changing the approach.
+
 ## Resume or deliver
 
 Update this section at each milestone and before a pause. Save the current product and brief revisions, workspace, completed outcomes, remaining work, active stops, unresolved dependencies, last verified result and next concrete action. Check for intervening feedback on resume. If another agent takes over, include the context needed to continue without reading the conversation.
