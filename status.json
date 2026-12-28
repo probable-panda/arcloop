@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T21:21:22Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T21:28:50Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Crate puzzles",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -36,7 +36,10 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T21:26:03Z"
+  "checked": "2026-12-28T21:28:53Z"
 }
