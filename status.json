@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Issue triage",
-    "task": "Repair",
-    "phase": "Checking publication",
-    "started": "2026-12-28T15:23:09Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T15:27:28Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Tidekeepers",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -41,5 +41,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:26:50Z"
+  "checked": "2026-12-28T15:27:38Z"
 }
