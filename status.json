@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T17:52:09Z"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T17:56:46Z"
   },
   "upcoming": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial"
+    "name": "Night Shift",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,7 +28,10 @@
     },
     {
       "name": "Crate puzzles"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T17:55:22Z"
+  "checked": "2026-12-28T17:56:55Z"
 }
