@@ -3,7 +3,7 @@
   "current": {
     "name": "Echo Vault",
     "task": "Repair",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-28T15:58:16Z"
   },
   "upcoming": {
@@ -35,5 +35,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:03:09Z"
+  "checked": "2026-12-28T16:04:42Z"
 }
