@@ -25,6 +25,7 @@ Keep the existing [Pong](../pong/README.md) and [brick-clearing](../breakout/REA
 | [Sokoban](games/04-sokoban.md) | [Puzzle solutions and undo](../sokoban/README.md) | Teaching, feedback and presentation |
 | [Signal Garden](games/05-signal-garden.md) | [Defense and escalation](../signal-garden/README.md) | Drone tactics, redirection and balance |
 | [Tidekeepers](games/06-tidekeepers.md) | [Three settlement scenarios](../tidekeepers/README.md) | Terrain, pacing, water model and defense costs |
+| [Echo Vault](games/07-echo-vault.md) | [Seeds, return paths and saves](../echo-vault/README.md) | Generation, resonance and exploration |
 
 Run the following from the repository root. Set `game` to the filename stem from the table. Use one pinned revision for all inputs in the comparison. Give each builder a fresh copy of the resulting workspace and an empty product directory.
 
