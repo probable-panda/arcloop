@@ -1,11 +1,16 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
-    "name": "Inventory + Recording publisher",
-    "task": "Workflow trial"
+  "current": {
+    "name": "Reeds of the Drowned Light",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-28T19:38:17Z"
   },
-  "waiting": "Paused",
+  "upcoming": {
+    "name": "Design a new brief",
+    "task": "Coverage review"
+  },
+  "waiting": null,
   "repairs": [],
   "pending": [
     {
@@ -27,5 +32,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T19:37:33Z"
+  "checked": "2026-12-28T19:38:17Z"
 }
