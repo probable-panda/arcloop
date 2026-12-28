@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "current": {
+    "name": "Tidekeepers",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-28T13:44:05Z"
+  },
+  "upcoming": {
+    "name": "Field inspection · mobile",
+    "task": "First build"
+  },
+  "waiting": null,
+  "repairs": [
+    {
+      "name": "Crate puzzles",
+      "post": "loop-20261228t124846z-p1"
+    },
+    {
+      "name": "Compare drafts · macOS",
+      "post": "loop-20261228t130432z-p2"
+    },
+    {
+      "name": "Signal Garden",
+      "post": "loop-20261228t131623z-p3"
+    },
+    {
+      "name": "Issue triage",
+      "post": "loop-20261228t133442z-p4"
+    }
+  ],
+  "pending": [],
+  "checked": "2026-12-28T13:54:51Z"
+}
