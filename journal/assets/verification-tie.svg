@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+<title id="t">All the checks passed. Four builds went back.</title>
+<desc id="d">Twenty-four independent checks passed under each method. Reviewers returned three of six submissions using the original workflow and one of six using the proposal.</desc>
+<rect width="800" height="500" fill="#102f38"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#fff7e6">
+<text x="40" y="51" fill="#99ded4" font-size="21" font-weight="700" letter-spacing="2">ARCLOOP   /   TRIAL 01</text>
+<text x="40" y="115" font-size="49" font-weight="700">Before the first repair</text>
+<text x="42" y="157" font-size="25" fill="#bed8d8">Each mark is one submission. Six pairs, two workflows.</text>
+<g font-size="24" text-anchor="middle" fill="#e8efdc">
+<text x="358" y="225">Browser</text><text x="561" y="225">CSV export</text><text x="713" y="225">Checks</text>
+</g>
+<path d="M40 183H760M40 246H760M40 405H760" stroke="#42616b" stroke-width="2"/>
+<text x="40" y="298" font-weight="700" font-size="30">Original</text>
+<circle cx="299" cy="288" r="20" fill="#9be5cb"/><path d="M291 288 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="338" y="268" width="40" height="40" rx="9" fill="#ffc17f"/><path d="M349 285 l6 -6 m-6 6 6 6 m-6 -6 h12 a5 5 0 0 1 0 10 h-2" stroke="#3d2d20" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="417" cy="288" r="20" fill="#9be5cb"/><path d="M409 288 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="268" width="40" height="40" rx="9" fill="#ffc17f"/><path d="M493 285 l6 -6 m-6 6 6 6 m-6 -6 h12 a5 5 0 0 1 0 10 h-2" stroke="#3d2d20" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="561" cy="288" r="20" fill="#9be5cb"/><path d="M553 288 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="600" y="268" width="40" height="40" rx="9" fill="#ffc17f"/><path d="M611 285 l6 -6 m-6 6 6 6 m-6 -6 h12 a5 5 0 0 1 0 10 h-2" stroke="#3d2d20" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="713" y="298" text-anchor="middle" font-weight="700" font-size="30" fill="#fff7e6">24/24</text>
+<text x="40" y="373" font-weight="700" font-size="30">Proposed</text>
+<circle cx="299" cy="363" r="20" fill="#9be5cb"/><path d="M291 363 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="358" cy="363" r="20" fill="#9be5cb"/><path d="M350 363 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="417" cy="363" r="20" fill="#9be5cb"/><path d="M409 363 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="502" cy="363" r="20" fill="#9be5cb"/><path d="M494 363 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="541" y="343" width="40" height="40" rx="9" fill="#ffc17f"/><path d="M552 360 l6 -6 m-6 6 6 6 m-6 -6 h12 a5 5 0 0 1 0 10 h-2" stroke="#3d2d20" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="620" cy="363" r="20" fill="#9be5cb"/><path d="M612 363 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="713" y="373" text-anchor="middle" font-weight="700" font-size="30" fill="#fff7e6">24/24</text>
+<circle cx="61" cy="452" r="20" fill="#9be5cb"/><path d="M53 452 l6 6 11 -12" stroke="#12373b" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="371" y="432" width="40" height="40" rx="9" fill="#ffc17f"/><path d="M382 449 l6 -6 m-6 6 6 6 m-6 -6 h12 a5 5 0 0 1 0 10 h-2" stroke="#3d2d20" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="460" fill="#e5eee8" font-size="26">Passed review</text><text x="430" y="460" fill="#e5eee8" font-size="26">Sent back for repair</text></g></svg>

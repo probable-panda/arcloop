@@ -19,4 +19,4 @@ The [Platformer pilot](platformer/PILOT_001.md) used a one-frame change in jump 
 
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.
 
-The [recursive trial](recursive/README.md) applies ArcLoop to its own workflow. Its first question is whether future builders detect unreliable verification before handoff. It includes a pinned workspace recipe and a route from pilot approval to unattended improvement.
+The [recursive trial](recursive/README.md) applies ArcLoop to its own workflow. In [Trial 001](SELF_001.md), both methods caught all six planted faults and reviewers found issues outside the initial checks. The decision was to defer the change. Use the [coordinator handoff](../handoffs/SELF_IMPROVEMENT.md) to verify an existing run or prepare the next one.

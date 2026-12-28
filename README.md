@@ -28,6 +28,8 @@ The [evaluation catalog](evals/README.md) separates the eight frozen game briefs
 
 The [first trial](evals/recursive/README.md) gives a builder a fixed copy of the method to follow and a separate copy to improve. Fresh agents then use each version on the same maintenance tasks. The [local runner](evals/recursive/README.md#run-the-pilot-with-a-local-host) keeps the evidence and resumes across sessions. Only adoption of a specific proposal waits for owner approval during the pilot.
 
+[Trial 001 finished in a tie](evals/SELF_001.md). Both workflows caught all six planted faults. Four submissions needed repairs after independent review. The original method remains in use.
+
 ## Integrations
 
 Use [local CLI and T3 examples](adapters/LOCAL.md) when they suit the host. The [Pong evaluator](evals/pong/README.md) belongs to its benchmark. Neither is required to use the core workflow.
