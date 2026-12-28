@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T22:01:29Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T22:06:13Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -32,7 +32,10 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-28T22:04:11Z"
+  "checked": "2026-12-28T22:06:15Z"
 }
