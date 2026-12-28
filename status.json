@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Drafting and reviewing",
-    "started": "2026-12-28T23:12:20Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T23:13:03Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -21,9 +21,6 @@
   ],
   "pending": [
     {
-      "name": "Reeds of the Drowned Light"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -33,5 +30,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-28T23:12:32Z"
+  "checked": "2026-12-28T23:13:06Z"
 }
