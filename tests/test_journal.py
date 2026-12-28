@@ -33,6 +33,11 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'Node is required for the journal reader')
+    def test_status_reader(self):
+        subprocess.run(['node', str(Path(__file__).with_name('journal_status.cjs')),
+                        str(build.ROOT / 'journal.js')], check=True)
+
     def test_live_home_and_publication_times(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'site'

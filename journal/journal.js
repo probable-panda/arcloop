@@ -12,12 +12,13 @@
   const panel = el('live');
   if (!panel) return;
 
-  const endpoint = 'https://raw.githubusercontent.com/probable-panda/arcloop/live-status/status.json';
+  const endpoint = 'https://api.github.com/repos/probable-panda/arcloop/contents/status.json?ref=live-status';
+  const backup = 'https://raw.githubusercontent.com/probable-panda/arcloop/live-status/status.json';
   const refresh = el('refresh');
   const notice = el('notice');
   const ageLimit = 7 * 60 * 1000;
-  const poll = 30000;
-  let saved, inFlight = false, failed = false;
+  const poll = 75000;
+  let saved, start, inFlight = false, failed = false, cached = false;
 
   function valid(data) {
     const label = value => typeof value === 'string' && value.length > 0 && value.length <= 100;
@@ -54,12 +55,10 @@
     let action = current?.phase;
     if (action === 'Building') action = current.task === 'Repair' ? 'Repairing' : 'Building first version';
     el('phase').textContent = [action, platform].filter(Boolean).join(' · ');
-    if (current) {
-      const start = document.createElement('time');
+    start = current && document.createElement('time');
+    if (start) {
       start.dateTime = current.started;
-      const date = new Date(current.started);
-      start.textContent = 'Started ' + (day.format(date) === day.format(new Date()) ? clock.format(date) : stamp(date));
-      start.title = date.toUTCString();
+      start.title = new Date(current.started).toUTCString();
       el('phase').append(start);
     }
     const [next, target] = label(upcoming);
@@ -81,33 +80,51 @@
       el('checked').textContent = failed ? 'Unavailable' : 'Checking for updates…';
       if (failed) warning = 'The status feed could not be reached. We’ll try again automatically.';
     } else {
+      if (start) {
+        const began = new Date(start.dateTime);
+        start.textContent = 'Started ' + (day.format(began) === day.format(new Date()) ? clock.format(began) : stamp(began));
+      }
       el('checked').textContent = 'Updated ' + (stale ? stamp(date) : clock.format(date));
       el('checked').title = date.toUTCString();
       if (stale) warning = 'Updates are overdue. This is the last known queue.';
       else if (failed) warning = 'Refresh failed. Showing the last known queue while we retry.';
+      else if (cached) warning = 'Showing the last known queue. Cached updates can lag by several minutes.';
       else if (saved.waiting) warning = saved.waiting;
-      el('current-label').textContent = stale || failed ? 'Last recorded' : saved.waiting ? 'On hold' : 'Working on';
+      el('current-label').textContent = stale || failed || cached ? 'Last recorded' : saved.waiting ? 'On hold' : 'Working on';
     }
     panel.dataset.state = warning ? 'waiting' : saved ? 'live' : 'loading';
     if (notice.textContent !== warning) notice.textContent = warning;
     notice.hidden = !warning;
   }
 
-  async function update(manual = false) {
-    if (inFlight || document.hidden) return;
-    inFlight = true;
-    refresh.setAttribute('aria-busy', 'true');
+  async function read(url, headers) {
     const request = new AbortController();
-    const timeout = setTimeout(() => request.abort(), 10000);
+    const timeout = setTimeout(() => request.abort(), 8000);
     try {
-      // A shared cache key per interval avoids the five-minute raw file cache.
-      const slot = manual ? Date.now() : Math.floor(Date.now() / poll);
-      const response = await fetch(endpoint + '?check=' + slot, {
-        credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal
+      const response = await fetch(url, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal, headers
       });
       if (!response.ok) throw Error('Status unavailable');
       const data = await response.json();
       if (!valid(data)) throw Error('Invalid status');
+      return data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function update(manual = false) {
+    if (inFlight || document.hidden) return;
+    inFlight = true;
+    refresh.setAttribute('aria-busy', 'true');
+    try {
+      // The raw file CDN can serve an old branch head even with a new query.
+      // Keep scheduled requests below the unauthenticated API hourly limit.
+      const slot = manual ? Date.now() : Math.floor(Date.now() / poll);
+      let fallback = false;
+      const data = await read(endpoint + '&check=' + slot, {Accept: 'application/vnd.github.raw+json'})
+        .catch(() => { fallback = true; return read(backup); });
+      cached = fallback || (saved && Date.parse(data.checked) < Date.parse(saved.checked));
       if (!saved || Date.parse(data.checked) >= Date.parse(saved.checked)) {
         // Keep keyboard focus on report links across heartbeat-only refreshes.
         if (!saved || ['current','upcoming','repairs','pending'].some(k =>
@@ -118,7 +135,6 @@
     } catch {
       failed = true;
     } finally {
-      clearTimeout(timeout);
       inFlight = false;
       refresh.removeAttribute('aria-busy');
       freshness();
