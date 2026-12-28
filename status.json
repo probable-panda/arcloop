@@ -3,7 +3,7 @@
   "current": {
     "name": "Reeds of the Drowned Light",
     "task": "First build",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2026-12-28T19:38:17Z"
   },
   "upcoming": {
@@ -32,5 +32,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T19:55:24Z"
+  "checked": "2026-12-28T19:55:42Z"
 }
