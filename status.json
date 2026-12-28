@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T21:00:25Z"
+    "name": "Design a new brief",
+    "task": "Coverage review",
+    "phase": "Drafting and reviewing",
+    "started": "2026-12-28T21:02:34Z"
   },
   "upcoming": {
-    "name": "Design a new brief",
-    "task": "Coverage review"
+    "name": "New experiment",
+    "task": "If accepted after review"
   },
   "waiting": null,
   "repairs": [
@@ -41,5 +41,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T21:00:27Z"
+  "checked": "2026-12-28T21:02:46Z"
 }
