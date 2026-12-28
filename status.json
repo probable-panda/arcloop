@@ -1,13 +1,13 @@
 {
   "version": 1,
   "current": {
-    "name": "Echo Vault",
+    "name": "Frame-by-frame animation · iPad",
     "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T14:09:33Z"
+    "phase": "Building",
+    "started": "2026-12-28T14:25:08Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
+    "name": "Night Shift",
     "task": "First build"
   },
   "waiting": null,
@@ -27,6 +27,10 @@
     {
       "name": "Issue triage",
       "post": "loop-20261228t133442z-p4"
+    },
+    {
+      "name": "Echo Vault",
+      "post": "loop-20261228t140933z-p7"
     }
   ],
   "pending": [
@@ -39,5 +43,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:24:27Z"
+  "checked": "2026-12-28T14:25:15Z"
 }
