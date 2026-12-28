@@ -28,6 +28,12 @@ We tried the route with a small C program before asking a new compiler to travel
 
 All four produced the same 49,152 bytes across six tiny frames. Flipping one byte in the reference made the browser test fail. That tells us the comparison can spot a difference. The language itself has yet to be built or timed.
 
+## Does the compiler need to run on every device?
+
+Suppose we add a Raspberry Pi target. A developer should be able to build the game with the Pi unplugged. Every computer we support for development must produce every supported target. The device gets involved when we want to see the game run. Adding a second development host to the three initial targets would give us six builds to check per game.
+
+We tried one extra target with the same C source. The Mac produced a Linux ARM64 executable without contacting a device. Even though both systems use ARM64, the Linux file and Mac app need different executable formats. We inspected the Linux file and left execution open.
+
 ## When can it build itself?
 
 First, try writing a parser in the new language and give it its own source file. A parser that recognizes itself is a useful milestone. To reach self-hosting, the compiler written in the language must build another working copy of itself. We plan to put the original compiler out of reach for that rebuild and run independent checks on the result.

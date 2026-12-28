@@ -77,7 +77,7 @@ def brief(key):
 LANGUAGE_ID = "agent-1c20ceb28daeca8e191f"
 LANGUAGE_FILES = ("evals/language/DELIVERY.md", "evals/suite/games/05-signal-garden.md",
                   "evals/suite/games/06-tidekeepers.md", "evals/suite/GAME_DELIVERY.md")
-LANGUAGE_DIGEST = "3eedf41f24170441396b9cb6257d9d04f38721dc0ed49daefd805c08da146eb0"
+LANGUAGE_DIGEST = "06bfd3c1d1a277a579741ccd48bd4e3d1a72f60bb86820a41da5ada1f4cfddd1"
 
 
 def experimental(item):

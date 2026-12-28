@@ -10,15 +10,21 @@ Leave the name, representation, type system, compiler architecture and assurance
 
 Two relevant precedents illustrate different options. [Anthropic's Rattle](https://github.com/anthropics/rattle) turns contracts into obligations over an intermediate representation. Its proofs have explicit assumptions. [Anomaly's Blood](https://github.com/anomalyco/blood/blob/dev/skills/blood/references/traps.md) reports runtime contract violations with distinct caller and callee diagnostics. Its [toolchain](https://github.com/anomalyco/blood) also supports incremental checks and generated tests. Neither approach is a required feature or an established performance baseline for this experiment.
 
-## Three targets from one host
+## Independent development hosts and output targets
 
 The [delivery notes](DELIVERY.md), [Signal Garden](../suite/games/05-signal-garden.md), [Tidekeepers](../suite/games/06-tidekeepers.md) and [game delivery rules](../suite/GAME_DELIVERY.md) travel together with the proposal. The launcher and local coordinator verify the same full input. The extra constraints apply only to the language experiment. Both original game briefs stay unchanged.
 
-| Target | First evidence | Remaining check |
+Freeze two lists before each run. Start with an ARM64 Mac as the first development host. Each supported host must produce every target locally. A new host adds a row of builds. A new target adds a column across all hosts, even if the target never runs a compiler. Hold the source revision fixed for each game. Keep the first [published packet](https://github.com/probable-panda/arcloop/tree/8e15feb/evals/language) available for comparison. The owner clarified this rule before the first build.
+
+| Initial target | Delivery | Separate execution check |
 | --- | --- | --- |
 | ARM64 macOS | Native app and scripted replay | Play through the actual window |
 | x86-64 Linux | Native headless executable on a matching CPU | Compare step traces and complete outcomes |
 | Browser | WebAssembly with a thin browser interface | Exercise ordinary input and compare the same replays |
+
+Check the full table independently, starting from the declared lists. Rebuild both games into empty output directories with the target disconnected and network access disabled. Inspect the compiler, linker and any generated tools that run during the build. Check the actual artifact format, architecture and target ABI against the request. Repeat in reverse order to catch stale caches. Test a missing local prerequisite in a disposable copy and retry after restoring it. An unavailable SDK leaves an explicit gap. Never silently drop that pair or accept a host binary in its place.
+
+For example, two hosts and three targets require six build results per game. Adding an ARM64 Linux target requires two more per game, even if one host already makes ARM64 macOS binaries. Use a second development host to test that expansion before claiming multi-host coverage. A future console port depends on access to the vendor's authorized tools on each host. Never distribute those tools with the brief.
 
 Use a separate authorized runner for reviewed native builds. Keep machine identity and access outside the builder packet. Cross-compiling does not establish native execution. Record any use of translation. A matching framebuffer on a small example cannot establish speed or game correctness.
 
