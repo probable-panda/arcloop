@@ -43,12 +43,12 @@ def qualify():
     version = host.build_id()
     cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v", "-p"]
     outputs = [subprocess.run(cmd + [name], cwd=ROOT, capture_output=True, check=False)
-               for name in ("test_orchestrator.py", "test_continuous.py")]
+               for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py")]
     text = "".join(out.stderr.decode() for out in outputs)
     print(text, file=sys.stderr)
     names = ["recovery", "failover", "rollback"]
     if (any(out.returncode for out in outputs) or version != host.build_id() or
-            "test_immediate_handoff_and_legacy_delay (" not in text or
+            "test_immediate_handoff_and_legacy_delay (" not in text or "test_isolated_feed (" not in text or
             not all(any(line.startswith("test_" + n + " (") and line.endswith("... ok")
                         for line in text.splitlines()) for n in names)):
         raise RuntimeError("Qualification failed")
@@ -85,7 +85,7 @@ def bootstrap():
     subprocess.run(["launchctl", "bootstrap", DOMAIN, str(PLIST)], check=True)
 
 
-def install(approve, products=False):
+def install(approve, products=False, live=False):
     if not approve:
         raise RuntimeError("Explicit standing delegation is required")
     if HOME.exists() or HOME.is_symlink() or PLIST.exists() or PLIST.is_symlink():
@@ -106,7 +106,7 @@ def install(approve, products=False):
     if store.head() != anchor:
         raise RuntimeError("Installation checkout differs from main")
     save(HOME / "grant.json", dict(when=now(), remote=host.REMOTE, anchor=anchor,
-         run=True, adopt=True, products=products, qualification=key(proof),
+         run=True, adopt=True, products=products, live=live, qualification=key(proof),
          scope="One independently improved field note and the associated public journal. "
                "No provider billing changes, new access, judge or supervisor changes."))
     PLIST.parent.mkdir(parents=True, exist_ok=True)
@@ -118,7 +118,14 @@ def install(approve, products=False):
 
 
 def migrate(state, anchor, resume=None, store=None):
-    if state.get("active") or state.get("parked"):
+    active = state.get("active")
+    # A protected renderer update can arrive during a build. The old worker
+    # checkpoints the sealed result when it loses its lease on main. Permit
+    # that exact handoff only, with its existing independent review intact.
+    if state.get("parked") or (active and not (
+            resume and active.get("id") == resume and active.get("kind") == "project"
+            and active.get("stage") == "prepare" and active.get("result")
+            and active.get("release_base") == anchor and not active.get("commit"))):
         raise RuntimeError("An unfinished experiment owns this installation")
     updated = dict(state, anchor=anchor, next=0)
     if resume:
@@ -143,11 +150,13 @@ def migrate(state, anchor, resume=None, store=None):
             raise ValueError("Handoff does not match the pinned workflow or catalog brief")
         job = dict(plan, kind="project", stage="project", plan=key(plan))
         job.update(result=projects.reconcile(root, job), stage="prepare", release_base=anchor)
+        if active and active != job:
+            raise ValueError("Handoff differs from sealed checkpoint")
         updated["active"] = job
     return updated
 
 
-def upgrade(enable_products, resume):
+def upgrade(enable_products, resume, live=None):
     """Replace only an idle runtime. Retain the grant, prior receipts, evidence and mirror."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
@@ -180,6 +189,8 @@ def upgrade(enable_products, resume):
             updated = migrate(state, anchor, resume, store)
             policy.update(anchor=anchor, qualification=key(proof),
                           products=enable_products or policy.get("products") is True)
+            if live is not None:
+                policy["live"] = live
             if (HOME / "REVOKED").exists() or load(HOME / "grant.json").get("adopt") is not True:
                 policy["adopt"] = False
             if resume and not policy["products"]:
@@ -218,11 +229,12 @@ def main():
     parser.add_argument("--standing-delegation", action="store_true")
     parser.add_argument("--products", action="store_true")
     parser.add_argument("--resume-project")
+    parser.add_argument("--live-status", action=argparse.BooleanOptionalAction, default=None)
     args = parser.parse_args()
     if args.action == "install":
-        install(args.standing_delegation, args.products)
+        install(args.standing_delegation, args.products, args.live_status is True)
     elif args.action == "upgrade":
-        upgrade(args.products, args.resume_project)
+        upgrade(args.products, args.resume_project, args.live_status)
     elif args.action == "qualify":
         print(json.dumps(qualify(), indent=2))
     elif args.action == "bootstrap":
@@ -242,6 +254,8 @@ def main():
                   cycle=active.get("id"), phase=active.get("stage"),
                   completed=state.get("cursor", 0), next_utc_epoch=state.get("next"),
                   projects_enabled=policy.get("products", False), project=active.get("name"),
+                  live_status=policy.get("live", False),
+                  last_snapshot=load(HOME / "public-status/sent.json", {}).get("checked"),
                   role=phase.get("role") if active.get("stage") == "project" else None,
                   project_runs=state.get("product_count", 0),
                   projects={n:e["decision"] for n,e in ledger.items()},

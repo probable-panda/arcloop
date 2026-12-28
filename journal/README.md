@@ -37,3 +37,11 @@ python3 -m http.server --bind 127.0.0.1 --directory runs/dev-log-preview 8080
 ```
 
 Check the article, links, combined filters and feed on the local site. On every push to `main`, [Publish dev log](../.github/workflows/journal.yml) tests the renderer, creates a new static artifact and deploys it to GitHub Pages. Verify the public URL and feed after deployment. Fix a failed build in a new commit. Pushing source alone rebuilds existing entries. Writing a new narrative is part of the coordinator's work.
+
+## Live status and publication times
+
+The [live section](https://probable-panda.github.io/arcloop/#live) reads a single public `status.json` from the independent `live-status` branch. The coordinator derives it from local checkpoints. Only approved project and task labels, public report links, phases and timestamps are eligible. The projected next task follows the scheduler. A provider outage or a new result can change the order. Items awaiting verification appear separately from requested repairs. A repair already in progress moves to the current column.
+
+The coordinator samples every 15 seconds and refreshes unchanged snapshots every five minutes. Visible pages check every 30 seconds and when reopened. The refresh button requests a fresh copy. If a request fails or a snapshot is older than seven minutes, the panel marks any displayed queue as historical. An offline, paused or sleeping Mac can leave an old snapshot. Static articles remain readable without the feed. No builder or visitor needs GitHub credentials to read the public snapshot.
+
+Each card and article starts with a UTC date and time from the post's `published` field. Browsers show local time and the zone, with UTC available on hover. For automated reports the timestamp records the decision, which can precede the Pages deployment. The RSS feed retains its original absolute times.

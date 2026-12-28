@@ -5,7 +5,7 @@ import random
 import time
 import traceback
 
-from . import projects, providers, public, replay, trial
+from . import projects, providers, public, replay, status, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
@@ -70,6 +70,7 @@ class Coordinator:
         self.home, self.repo, self.invoke, self.check, self.guard = home, store, invoke, check, guard
         self.state_file = home / "state.json"
         self.build = build
+        self.reporter = None
 
     def checkpoint(self):
         self.state["updated"] = now()
@@ -338,6 +339,8 @@ class Coordinator:
                     self.checkpoint()
                 else:
                     self.begin(tip, policy)
+            if self.reporter is not None and self.reporter.thread.ident is None:
+                self.reporter.thread.start()
             if self.active["stage"] == "trial" and tip != self.active["base"]:
                 return self.finish("stale")
             try:
@@ -369,17 +372,20 @@ def continuous(runner, home):
         result = runner.tick()
         save(home / "heartbeat.json", {"time": now(), "result": result})
         if result in ("waiting-pages", "waiting-cache", "publication-needs-attention"):
-            return
+            return result
 
 
 def run(home=HOME):
     os.umask(0o077)
+    runner = None
     try:
         running_build = build_id()
-        gate(home, running_build)
+        policy = gate(home, running_build)
         runner = Coordinator(home, Store(home / "mirror", REMOTE), providers.invoke,
                              public.live, lambda: gate(home, running_build))
-        return continuous(runner, home)
+        if policy.get("live") is True:
+            runner.reporter = status.Reporter(home, REMOTE, runner.guard)
+        result = continuous(runner, home)
     except Busy:
         return
     except Paused:
@@ -390,3 +396,5 @@ def run(home=HOME):
         save(home / "failure.json", {"time": now(), "trace": traceback.format_exc()})
         result = "error"
     save(home / "heartbeat.json", {"time": now(), "result": result})
+    if runner and runner.reporter and runner.reporter.thread.ident is not None:
+        runner.reporter.finish(result)

@@ -51,6 +51,7 @@ article + article { border-top: 1px solid var(--line); }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 21px; }
 .tags a { display: inline-block; border-radius: 5px; background: #e7ece2; padding: 5px 8px; font: 500 .71rem/1.38 var(--mono); color: #26473e; }
 .tags a:first-child { background: var(--acid); }
+.tags a[href*="?game="]::before { content: "Game · "; }
 .tags a:hover { background: #123d34; color: white; text-decoration: none; }
 footer { border-top: 1px solid var(--ink); margin-top: 26px; padding: 24px 0 36px; }
 #empty { padding: 70px 0; }
@@ -99,4 +100,64 @@ blockquote { border-left: 5px solid #96c563; padding-left: 24px; margin: 30px 0;
   .brand { font-size: 1.18rem; gap: 6px; }
   .brand img { width: 28px; height: 28px; }
   nav { font-size: .8rem; gap: 12px; }
+}
+
+#live { background: #113b33; color: #fffef4; border-radius: 12px; margin-bottom: 30px; padding: 13px 27px 24px; }
+.live-head, .sync, .live-head h2, #refresh { display: flex; align-items: center; }
+.live-head { justify-content: space-between; gap: 10px; padding-bottom: 10px; }
+.live-head h2 { gap: 11px; font: 620 1rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing: -.015em; }
+.live-head h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #96ada6; box-shadow: 0 0 0 4px #ffffff13; }
+#live[data-state=live] h2::before { background: var(--acid); box-shadow: 0 0 0 4px #dcff8220; }
+#live[data-state=waiting] h2::before { background: #ffca73; }
+.sync { text-align: right; gap: 6px; font-size: .79rem; color: #c2d9ca; }
+#refresh { height: 38px; width: 38px; justify-content: center; color: inherit; margin-right: -9px; border-radius: 50%; }
+#refresh:hover { background: #ffffff17; color: white; }
+#live :focus-visible { outline-color: var(--acid); }
+#notice { font-size: .91rem; color: #ffda9c; margin-bottom: 12px; }
+#work { display: grid; grid-template-columns: 1fr 1fr 1.17fr; border-top: 1px solid #ffffff35; padding-top: 20px; }
+#work > div { min-width: 0; padding-inline: clamp(17px,2.4vw,32px); }
+#work > div:first-child { padding-left: 0; }
+#work > div:last-child { padding-right: 0; }
+#work > div + div { border-left: 1px solid #ffffff35; }
+#work h3 { margin: 0 0 8px; font: 600 .69rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .09em; color: var(--acid); }
+#total { margin-left: 3px; color: #113b33; background: #dcff82; border-radius: 10px; padding: 1px 6px; letter-spacing: 0; }
+.assignment { font: 500 clamp(1.5rem,2.5vw,2rem)/1.08 var(--serif); letter-spacing: -.032em; text-wrap: balance; }
+.task, .task time { font: inherit; color: #c2d9ca; letter-spacing: 0; text-transform: none; }
+.task { margin-top: 10px; font-size: .85rem; }
+.task time { display: block; }
+.backlog ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.backlog li { font-size: .8rem; }
+.backlog a { display: block; background: #ffffff12; border: 1px solid #ffffff2e; border-radius: 5px; padding: 4px 8px; }
+.backlog a:hover { background: #ffffff20; }
+.backlog a::after { content: " ↗"; color: #bfdbca; }
+#pending { margin-top: 14px; }
+.byline { flex-wrap: wrap; row-gap: 6px; }
+@media(max-width:900px) {
+  #work { grid-template-columns: 1fr 1fr; }
+  #work > div:nth-child(2) { padding-right: 0; }
+  #work > div.backlog { grid-column: 1/-1; padding: 16px 0 0; margin-top: 16px; border-top: 1px solid #ffffff35; border-left: 0; }
+}
+@media(max-width:600px) {
+  #live { padding: 9px 18px 19px; margin-bottom: 20px; }
+  .live-head { padding-bottom: 7px; }
+  .live-head h2 { font-size: .91rem; flex-shrink: 0; }
+  .sync { font-size: .72rem; gap: 1px; line-height: 1.3; }
+  #work { padding-top: 15px; }
+  #work > div { padding-inline: 12px; }
+  #work h3 { font-size: .63rem; }
+  .assignment { font-size: 1.32rem; overflow-wrap: anywhere; }
+  .task { font-size: .76rem; margin-top: 6px; }
+  .backlog li { font-size: .76rem; }
+  .byline span { padding: 0; border-left: 0; }
+}
+@media(max-width:390px) {
+  #work { display: block; }
+  #work > div, #work > div + div { padding: 0; border: 0; }
+  #work > div + div { margin-top: 17px; }
+  .assignment { font-size: 1.46rem; }
+  #work h3 { margin-bottom: 4px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #refresh[aria-busy=true] svg { animation: check 1.1s linear infinite; }
+  @keyframes check { to { transform: rotate(360deg); } }
 }

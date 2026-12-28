@@ -1,6 +1,6 @@
 """Build the ArcLoop journal from reviewed posts and their named assets."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
 import json
@@ -119,7 +119,8 @@ def shell(content, title, summary, slug='', cover='loop.svg'):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{root}assets/loop.svg">
 <link rel="alternate" type="application/rss+xml" title="ArcLoop dev log" href="{root}feed.xml">
-<link rel="stylesheet" href="{root}style.css"></head><body>
+<link rel="stylesheet" href="{root}style.css">
+<script defer src="{root}journal.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{root}"><img alt="" src="{root}assets/loop.svg" width="34" height="34">ArcLoop</a>
 <nav><a href="{root}start/">Start a project</a><a class="repo" href="{REPO}">GitHub ↗</a><a href="{root}feed.xml">RSS <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2" fill="currentColor"/><path d="M2 9q9 0 9 9M2 3q15 0 15 15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></nav></header>
@@ -138,8 +139,8 @@ def tag_links(post, root):
 
 
 def stamp(post):
-    date = post['date'].strftime('%d %b %Y')
-    return f'<time datetime="{post["published"]}">{date}</time>'
+    date = post['date'].astimezone(timezone.utc).strftime('%d %b %Y · %H:%M UTC')
+    return f'<time datetime="{post["published"]}" data-published>{date}</time>'
 
 
 def home(posts):
@@ -157,6 +158,19 @@ def home(posts):
 <div class="details">{stamp(post)}<h2><a href="{href}">{escape(post['title'])}</a></h2>
 <p>{escape(post['summary'])}</p>{tag_links(post, './')}</div></article>''')
     lead = f'''<div class="intro"><h1>Dev <em>log</em></h1><p>{summary}</p></div>
+<section id="live" aria-labelledby="live-title">
+<div class="live-head"><h2 id="live-title">Live status</h2>
+<div class="sync"><span id="checked"></span>
+<button hidden type="button" id="refresh" aria-label="Refresh status" title="Refresh status">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button></div></div>
+<noscript>Enable JavaScript to see the running experiment and repair queue.</noscript>
+<p id="notice" role="status" hidden></p>
+<div id="work" hidden>
+<div><h3 id="current-label">Working on</h3><p class="assignment" id="current"></p><p class="task" id="phase"></p></div>
+<div><h3>Up next</h3><p class="assignment" id="upcoming"></p><p class="task" id="task"></p></div>
+<div class="backlog"><h3>Waiting for repairs <span id="total"></span></h3><ul id="repairs"></ul>
+<div id="pending" hidden><h3>Verification pending</h3><ul></ul></div></div>
+</div></section>
 <form id="filters" hidden>{''.join(controls)}
 <div class="counts"><span id="status" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div></form>
 <p id="empty" hidden>No entries match these filters. Try a wider selection.</p>'''
@@ -200,7 +214,7 @@ def build(out):
         raise ValueError('No published posts')
     out.mkdir(parents=True, exist_ok=False)
     (out/'assets').mkdir()
-    for name in ('style.css', 'filters.js'):
+    for name in ('style.css', 'filters.js', 'journal.js'):
         shutil.copyfile(ROOT/name, out/name)
     (out/'index.html').write_text(home(posts), encoding='utf-8')
     (out/'feed.xml').write_bytes(feed(posts))

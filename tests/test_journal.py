@@ -33,6 +33,23 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    def test_live_home_and_publication_times(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            build.build(out)
+            index = (out / 'index.html').read_text()
+            self.assertIn('id="live"', index)
+            self.assertIn('Waiting for repairs', index)
+            self.assertIn('src="./journal.js"', index)
+            for path in (build.ROOT / 'posts').glob('*.md'):
+                post = build.read_post(path)
+                page = (out / post["slug"] / 'index.html').read_text()
+                self.assertIn('src="../journal.js"', page)
+                self.assertNotIn('id="live"', page)
+                for html in (index, page):
+                    self.assertIn(build.stamp(post), html)
+                self.assertRegex(build.stamp(post), r'\d{2}:\d{2} UTC</time>')
+
     def test_replay_disclosure(self):
         result = build.body(dict(blocks=["First", "## Replay the scores", "`a < b`"]))
         self.assertEqual(result, "<p>First</p>\n<details><summary>Replay the scores</summary>\n"
