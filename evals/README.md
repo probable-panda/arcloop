@@ -15,6 +15,8 @@ The first [inventory pilot](inventory/PILOT_001.md) exercised the portable workf
 
 The [second game evaluation](breakout/README.md) leaves aiming and game feel open. The [first pair](breakout/PAIR_001.md) compares Lumen Harbor and Tidekick. The [model comparison procedure](MODEL_COMPARISONS.md) describes how to preserve and compare playable games across releases.
 
+The [Platformer pilot](platformer/PILOT_001.md) used a one-frame change in jump timing to measure how Tidebell handles a near miss on macOS and the web. The [checks](platformer/README.md) leave the amount of jump forgiveness to each builder.
+
 Compare runs within the same task using identical starting files and checks. If testing providers, change the provider explicitly and hold the method fixed. If testing the method, keep the provider and model settings fixed. Report differences by task, including failed attempts. A first successful run establishes feasibility only.
 
 The [recursive trial](recursive/README.md) applies ArcLoop to its own workflow. Its first question is whether future builders detect unreliable verification before handoff. It includes a pinned workspace recipe and a route from pilot approval to unattended improvement.

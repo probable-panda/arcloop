@@ -15,3 +15,5 @@ Also check that the hazard is visible before contact, its stated effect occurs a
 ## Comparing feel
 
 Repeat a jump from the same approach. Vary the press just before and just after stepping off a ledge, then just before landing. Record the timing and what the game did. Compare consistency, readable feedback, time to retry, camera behavior and whether a second attempt felt informed. No timing window, specific technique or successful late jump is required. Assess the finish separately from the exit trigger.
+
+The [Tidebell pilot](PILOT_001.md) records one builder’s choices. Keep the report and playtest evidence outside future builder inputs.
