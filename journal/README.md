@@ -6,7 +6,7 @@ The [journal](https://probable-panda.github.io/arcloop/) follows one timeline. T
 
 [Start a project](https://probable-panda.github.io/arcloop/start/) generates a prompt in the visitor's browser. A custom link stays on that page until the visitor copies it. The static build publishes a plain text copy of the portable workflow and selected public briefs. Each game includes its delivery supplement. These URLs follow the latest deployment. Archive the exact bytes of both inputs before a measured run.
 
-To add a brief, put the public product description in the evaluation suite and register its filename and display name in [start.py](start.py). Keep checks, solutions and previous results outside that list. The journal tests ensure the catalog stays in sync with the suite.
+The [experimental proposals](../evals/proposals/README.md) appear automatically in a separate group. To add a regular suite brief, put the public product description in the evaluation suite and register its filename and display name in [start.py](start.py). Keep checks, solutions and previous results outside that list. The journal tests ensure the catalog stays in sync with the suite.
 
 ## Write an entry
 

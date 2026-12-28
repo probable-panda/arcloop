@@ -6,6 +6,8 @@ import subprocess
 from pathlib import Path
 from typing import Optional
 
+from journal import briefs
+
 _GITHUB = "https://github.com/probable-panda/arcloop"
 _MAIN = "refs/heads/main"
 _TRACKING = "refs/remotes/arcloop/main"
@@ -203,6 +205,15 @@ class Store:
 
     def _tree(self, base: str, changes: dict[str, str]) -> str:
         entries = self._entries(base)
+        proposed = [p for p in changes if p.startswith(briefs.DIRECTORY + "/")]
+        if proposed:
+            if (len(changes) != 2 or len(proposed) != 1
+                    or not any(_POST.fullmatch(p) for p in changes)):
+                raise RuntimeError("A new brief must accompany only its own dispatch")
+            try:
+                briefs.decode(proposed[0], changes[proposed[0]])
+            except (ValueError, RecursionError) as error:
+                raise RuntimeError("Invalid candidate brief") from error
         directories = set()
         updates = {}
         for name, value in changes.items():
@@ -210,7 +221,7 @@ class Store:
             if name in _DOCS:
                 mode = _regular(entries.get(path))
                 self._blob(entries[path])  # Rollback must be able to read the original.
-            elif _POST.fullmatch(name) and path not in entries:
+            elif (_POST.fullmatch(name) or name in proposed) and path not in entries:
                 mode = b"100644"
             else:
                 raise RuntimeError(f"Release cannot write {name}")

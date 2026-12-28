@@ -22,6 +22,12 @@
 6. Compare correctness, effort, reliability, and generalization.
 7. Promote, reject or defer with recorded evidence. Preserve failed experiments.
 
+## When the existing tasks miss a problem
+
+A new brief is a valid outer-loop proposal. Identify a gap from the evidence, including repeated ties where both versions pass every check. Design a useful product whose parts interact across milestones. Include a failure case, a recovery path and a near miss that should fail. Explain which change to the method might help, what to measure and how to check the effect on an unrelated product.
+
+Reflect in the author's session. Ask fresh reviewers to check novelty, feasibility, publication safety and how each outcome can be observed. Resolve contradictions before admitting the exact revision as an experiment. Keep the existing suite and scoring rules fixed. Give builders the product requirements alone. Record the hypothesis separately. A successful delivery supplies evidence for a future comparison. It cannot promote its own proposed method.
+
 ## Minimum friction record
 
 - ID, date, task/run ID, environment and methodology revision

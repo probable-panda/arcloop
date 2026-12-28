@@ -16,6 +16,12 @@ Give the reviewer the original task and clarifications, fixed criteria, a clean 
 
 > Review this revision independently. Run targeted checks and inspect the relevant source. Give separate verdicts for correctness and code quality. For correctness, cover required behavior, edge cases and regressions. For quality, look for concrete problems with maintainability, testability, build reliability and consistency between implementations. Verify any previously reported defects and inspect the rest of the change. For each blocking finding, include location, reproduction, expected and actual behavior, impact and the smallest useful correction. Separate optional suggestions. Return pass, changes required or blocked for each dimension and state what you could not verify. Leave the candidate untouched.
 
+## Before marking a check blocked
+
+Separate observable software behavior, physical properties and human preference. Try the shipped interface with automated input, an installed simulator or an offline browser. Include a failure control. Inspect what the product actually saved or displayed, including after reopening. Preserve the exact build identity, inputs, observed result and a way to repeat the check. Reject stale results and keep evidence from a different revision separate.
+
+If the runner lacks the necessary display or device, identify the smallest remaining check and a suitable authorized environment. Continue other work. A simulated gesture can exercise a drawing tool. Only measurements on hardware can establish physical stylus latency, and a person's preference still needs that person's input.
+
 ## Repeat until clean
 
 1. Record the reviewer session, candidate revision, checks and both verdicts. A pass requires both dimensions to pass on the same unchanged revision.

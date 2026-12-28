@@ -14,7 +14,8 @@ from .exercises import TOPICS
 LABELS = {"codex": "Codex (version unknown)", "claude": "Claude (version unknown)",
           "gemini": "Gemini 4 Neon High"}
 TOPIC_NAMES = {"platformer": "Platformer", "publish": "Recording publisher",
-               "inventory": "Inventory", "reservations": "Room reservations"}
+               "inventory": "Inventory", "reservations": "Room reservations",
+               "expedition": "Cargo recovery", "sync": "Offline sync"}
 STEPS = {"design": "brief refinement", "implementation": "implementation",
          "evidence": "evaluation"}
 TITLES = {"adopt": "A practice earned its place", "defer": "We kept the current method",
@@ -182,16 +183,24 @@ CASES = {
 def project_article(c, result):
     from .projects import NAMES
     name = c["name"]
-    title, labels = CASES[name]
-    project = NAMES[name]
+    item = c.get("experiment")
+    if item:
+        if start.briefs.identifier(item) != name:
+            raise ValueError("Mismatched experimental product")
+        project = item["title"]
+        title, labels = project + " · First build", item["requirements"]
+    else:
+        title, labels = CASES[name]
+        project = NAMES[name]
     decision = result["decision"]
     word = {"verified": "Passed independent review", "blocked": "Verification remains open",
             "repair": "Sent back for repairs"}[decision]
     total = len(result["verified"]) if result["checks"] else 0
     meta = dict(title=title if not c["previous"] else project + " · " + word,
                 summary=f"{project} · {word}. The independent reviewer verified {total} of 5 requirements.",
-                project=["ArcLoop", "Product builds", project],
-                game=project if name in start.GAMES else None, published=result["when"],
+                project=["ArcLoop", "Product builds", project] + (["Agent proposals"] if item else []),
+                game=project if name in start.GAMES or (item and item["kind"] == "game") else None,
+                published=result["when"],
                 cover="loop.svg", alt="The ArcLoop mark", workflow=c["base"][:10],
                 models=[LABELS["codex"]])
     body = [json.dumps(meta, indent=2, ensure_ascii=False),

@@ -5,7 +5,8 @@ import random
 import time
 import traceback
 
-from . import projects, providers, public, replay, status, trial
+from journal import briefs
+from . import projects, proposals, providers, public, replay, status, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
@@ -20,7 +21,7 @@ class Revoked(Exception):
 
 def build_id():
     here = Path(__file__).resolve().parent
-    files = list(here.glob("*.py")) + [here.parent / "journal" / f for f in ("build.py", "start.py")]
+    files = list(here.glob("*.py")) + [here.parent / "journal" / f for f in ("build.py", "start.py", "briefs.py")]
     files += [here.parent / f for f in projects.sources()]
     return key({str(p.relative_to(here.parent)): p.read_text() for p in files})
 
@@ -89,19 +90,32 @@ class Coordinator:
 
     @property
     def folder(self):
-        lane = "projects" if self.active.get("kind") == "project" else "cycles"
+        lane = {"project": "projects", "brief": "submissions"}.get(self.active.get("kind"), "cycles")
         return self.home / lane / self.active["id"]
 
     def begin(self, tip, policy):
+        self.state["submit_briefs"] = all(policy.get(k) is True for k in ("briefs", "adopt", "products"))
+        if proposals.due(self.state):
+            plan = proposals.freeze(self.state)
+            serial = self.state.get("brief_count", 0) + 1
+            ident = now().lower().translate(str.maketrans("", "", ":-")) + "-b" + str(serial)
+            self.state["active"] = dict(kind="brief", id=ident, base=tip, serial=serial, plan=key(plan),
+                                        order=PROVIDERS[:], started=now(), stage="trial")
+            save(self.folder / "plan.json", plan)
+            self.checkpoint()
+            return
         name = projects.choose(self.state) if policy.get("products") is True else None
         if name is None:
             self.start(tip)
             return
         old = self.state.get("products", {}).get(name)
         prior = old and old.get("last_review")
+        item = self.state.get("catalog", {}).get(name)
+        if item and self.repo.read(tip, briefs.path(item)) != briefs.encode(item):
+            raise Paused()
         self.state["active"] = projects.create(self.home, name, self.method(tip), tip,
                                               self.state.get("product_count", 0) + 1,
-                                              {"id": prior} if prior else None)
+                                              {"id": prior} if prior else None, item)
         self.checkpoint()
 
     def product(self, tip):
@@ -135,7 +149,7 @@ class Coordinator:
         c, state = self.active, self.state
         ledger = state.setdefault("products", {})
         previous = ledger.get(c["name"], {})
-        entry = dict(id=c["id"], name=c["name"], decision=decision, serial=c["serial"],
+        entry = dict(id=c["id"], name=c["name"], decision=decision, serial=c["serial"], plan=c["plan"],
                      finished=now(), base=c["base"], last_review=previous.get("last_review"),
                      submitted=previous.get("submitted", False) or (self.folder / "build.json").exists(),
                      published=published or previous.get("published", False))
@@ -162,6 +176,8 @@ class Coordinator:
         seed = random.SystemRandom().randrange(1 << 32)
         identifier = now().lower().translate(str.maketrans("", "", ":-")) + "-" + str(i+1)
         plan = trial.freeze(base, docs, topics, seed, state["history"])
+        if state.get("submit_briefs"):
+            plan["delivery"] = proposals.freeze(state)["products"]
         order = PROVIDERS[:]
         if i % 2:
             order[:2] = reversed(order[:2])
@@ -172,6 +188,19 @@ class Coordinator:
 
     def finish(self, decision, published=False):
         current = self.active
+        if current.get("kind") == "brief":
+            entry = dict(id=current["id"], decision=decision, finished=now(), published=published)
+            if published and decision == "admit":
+                item = current["result"]["item"]
+                name = briefs.identifier(item)
+                self.state.setdefault("catalog", {})[name] = item
+                entry.update(name=name, commit=current["commit"])
+                self.state["last_dispatch"] = entry["finished"]
+            save(self.folder / "decision.json", entry)
+            self.state.update(active=None, brief_at=self.state["cursor"], brief_count=current["serial"],
+                              last_brief=entry, next=0)
+            self.checkpoint()
+            return decision
         if current.get("kind") == "project":
             return self.finish_product(decision, published)
         result = current.get("result", {})
@@ -226,8 +255,30 @@ class Coordinator:
         c.update(result=outcome, stage="prepare")
         self.checkpoint()
 
+    def submission(self, replay=False):
+        c = self.active
+        plan = load(self.folder / "plan.json")
+        if not plan or key(plan) != c["plan"] or plan != proposals.freeze(self.state):
+            raise Refused("Proposal observations changed")
+        ctx = Conversations(self.home, self.folder, c["order"], self.guard, self.invoke, replay=replay)
+        outcome = proposals.evaluate(ctx, plan)
+        if replay:
+            if dict(outcome, when=c["result"]["when"]) != c["result"]:
+                raise Refused("Changed proposal or independent verdict")
+            return
+        c.update(result=dict(outcome, when=now()), stage="prepare")
+        self.checkpoint()
+
     def assemble(self):
         c = self.active
+        if c.get("kind") == "brief":
+            self.submission(replay=True)
+            changes = proposals.changes(c)
+            commit = self.repo.prepare(c["base"], changes, "Admit reviewed trial brief " + c["id"])
+            if (commit != c.get("commit", commit) or self.repo.changed(c["base"], commit) != sorted(changes)
+                    or any(self.repo.read(commit, p) != v for p, v in changes.items())):
+                raise Refused("Unexpected brief release")
+            return commit, proposals.pages(c, self.method(commit))
         if c.get("kind") == "project":
             verified = projects.reconcile(self.folder, c)
             post = public.project_article(c, verified)
@@ -283,6 +334,9 @@ class Coordinator:
                     raise Stale("Main advanced")
                 def before_send():
                     policy = self.guard()
+                    if c.get("kind") == "brief" and not all(
+                            policy.get(k) is True for k in ("briefs", "adopt", "products")):
+                        raise Revoked()
                     if c.get("kind") == "project" and policy.get("products") is not True:
                         raise Paused()
                     if ("bad" not in c and c["result"]["decision"] == "adopt"
@@ -299,10 +353,20 @@ class Coordinator:
             if not self.repo.contains(commit, tip):
                 raise Paused()
             if self.method(tip) != self.method(commit):
-                return self.finish("superseded", True)
+                if c.get("kind") not in ("brief", "project"):
+                    return self.finish("superseded", True)
         # Verify a fresh read of the remote and the actual deployed consumer.
         post_path = next(p for p in self.repo.changed(parent, commit) if p.startswith("journal/posts/"))
         remote_pages = public.render(self.method(tip), {post_path: self.repo.read(tip, post_path)})
+        if c.get("kind") == "brief":
+            item = c["result"]["item"]
+            if self.repo.read(tip, briefs.path(item)) != briefs.encode(item):
+                raise Paused()
+            remote_pages.update({"start/briefs/" + briefs.identifier(item) + ".txt":
+                                 public.start.experimental(item).encode()})
+        if tip != commit and c.get("kind") in ("brief", "project"):
+            # Keep the article and product pinned. Only the shared workflow can advance.
+            pages["start/workflow.txt"] = remote_pages["start/workflow.txt"]
         status = self.check(tip, pages) if pages == remote_pages else "failed"
         if status == "pass":
             return self.finish("rollback" if "bad" in c else c["result"]["decision"], True)
@@ -330,7 +394,7 @@ class Coordinator:
             anchor = self.state["anchor"]
             if anchor != policy["anchor"] or not self.repo.contains(anchor, tip):
                 raise Paused()
-            protected = [".github/workflows/journal.yml", "journal/build.py", "journal/start.py"]
+            protected = [".github/workflows/journal.yml", "journal/build.py", "journal/start.py", "journal/briefs.py"]
             if any(p in protected for p in self.repo.changed(anchor, tip)):
                 raise Paused()
             if not self.active:
@@ -346,6 +410,15 @@ class Coordinator:
             try:
                 if self.active.get("kind") == "project":
                     return self.product(tip)
+                if self.active.get("kind") == "brief":
+                    if self.active["stage"] == "trial":
+                        if not all(policy.get(k) is True for k in ("briefs", "adopt", "products")):
+                            return self.finish("hold")
+                        try:
+                            self.submission()
+                        except Retry:
+                            return self.finish("unavailable")
+                    return self.release()
                 if self.active["stage"] == "trial":
                     decision = self.proposal()
                     if decision:

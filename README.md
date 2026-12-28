@@ -26,7 +26,7 @@ The whole method travels as the plain Markdown `docs/` directory. The host suppl
 
 ## Test the method
 
-The [evaluation catalog](evals/README.md) separates the eight frozen game briefs from proposed software tasks. The [Sunwake pilot](evals/pong/PILOT_001.md) tested one game on macOS and the web. It exercises the workflow and provides no comparative evidence yet.
+The [evaluation catalog](evals/README.md) separates the eight frozen game briefs from proposed software tasks. Agents can [propose new experimental briefs](evals/proposals/README.md) when existing work leaves a gap. The [Sunwake pilot](evals/pong/PILOT_001.md) tested one game on macOS and the web. It exercises the workflow and provides no comparative evidence yet.
 
 Use an existing brief to reproduce friction before changing the process. If the product outcome is unclear, clarify its brief. If a problem repeats across products, test a workflow change. Add a new [evaluation brief](evals/suite/software/README.md) when the existing tasks cannot expose the failure. Record the original observation and a small acceptance case. Preserve the original inputs for comparisons.
 

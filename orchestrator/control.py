@@ -13,8 +13,11 @@ import tempfile
 from uuid import uuid4
 
 from . import host, projects
+from journal import briefs
 from .records import key, load, lock, now, save
 
+BRIEF_SCOPE = ("One new data-only experimental brief and its dispatch after two fresh reviews. "
+               "Existing tasks and evaluation rules stay pinned.")
 LABEL = "io.github.probable-panda.arcloop"
 DOMAIN = f"gui/{os.getuid()}"
 PLIST = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")
@@ -43,12 +46,13 @@ def qualify():
     version = host.build_id()
     cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v", "-p"]
     outputs = [subprocess.run(cmd + [name], cwd=ROOT, capture_output=True, check=False)
-               for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py")]
+               for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py", "test_proposals.py")]
     text = "".join(out.stderr.decode() for out in outputs)
     print(text, file=sys.stderr)
     names = ["recovery", "failover", "rollback"]
     if (any(out.returncode for out in outputs) or version != host.build_id() or
             "test_immediate_handoff_and_legacy_delay (" not in text or "test_isolated_feed (" not in text or
+            "test_admission_to_build (" not in text or
             not all(any(line.startswith("test_" + n + " (") and line.endswith("... ok")
                         for line in text.splitlines()) for n in names)):
         raise RuntimeError("Qualification failed")
@@ -63,7 +67,7 @@ def stage(home):
             dest = root / name
             dest.mkdir()
             sources = (ROOT / name).glob("*.py") if name == "orchestrator" else [
-                ROOT / name / "build.py", ROOT / name / "start.py"]
+                ROOT / name / "build.py", ROOT / name / "start.py", ROOT / name / "briefs.py"]
             for f in sources:
                 shutil.copyfile(f, dest / f.name)
         (root / "journal/assets").mkdir()
@@ -85,7 +89,18 @@ def bootstrap():
     subprocess.run(["launchctl", "bootstrap", DOMAIN, str(PLIST)], check=True)
 
 
-def install(approve, products=False, live=False):
+def sync_catalog(state, anchor, store):
+    """Register only entries from a reviewed checkout matching this exact release."""
+    items = briefs.catalog(ROOT)
+    if any(items.get(name) != item for name, item in state.get("catalog", {}).items()):
+        raise RuntimeError("An admitted brief was removed or changed")
+    for item in items.values():
+        if store.read(anchor, briefs.path(item)) != briefs.encode(item):
+            raise RuntimeError("Unpinned proposal")
+    state.update(catalog=items, submit_briefs=True)
+
+
+def install(approve, products=False, live=False, submissions=False):
     if not approve:
         raise RuntimeError("Explicit standing delegation is required")
     if HOME.exists() or HOME.is_symlink() or PLIST.exists() or PLIST.is_symlink():
@@ -105,8 +120,13 @@ def install(approve, products=False, live=False):
     store = host.Store(HOME / "mirror", host.REMOTE)
     if store.head() != anchor:
         raise RuntimeError("Installation checkout differs from main")
+    if submissions:
+        state = host.frozen(HOME, anchor)
+        sync_catalog(state, anchor, store)
+        save(HOME / "state.json", state)
     save(HOME / "grant.json", dict(when=now(), remote=host.REMOTE, anchor=anchor,
          run=True, adopt=True, products=products, live=live, qualification=key(proof),
+         briefs=submissions, brief_scope=BRIEF_SCOPE if submissions else None,
          scope="One independently improved field note and the associated public journal. "
                "No provider billing changes, new access, judge or supervisor changes."))
     PLIST.parent.mkdir(parents=True, exist_ok=True)
@@ -133,30 +153,37 @@ def migrate(state, anchor, resume=None, store=None):
             raise ValueError("Invalid handoff")
         root = HOME / "projects" / resume
         plan = load(root / "project.json")
-        if (not plan or plan["id"] != resume or plan["name"] not in projects.ORDER
+        if (not plan or plan["id"] != resume or plan["name"] not in projects.order(state)
                 or plan["serial"] != state.get("product_count", 0) + 1
                 or plan["previous"] != state.get("products", {}).get(plan["name"], {}).get("last_review")
                 or (root / "decision.json").exists()):
             raise ValueError("Unrecognized handoff")
+        item = state.get("catalog", {}).get(plan["name"])
+        if item != plan.get("experiment"):
+            raise ValueError("Unrecognized experimental product")
+        expected = projects.start.experimental(item) if item else projects.start.brief(plan["name"])
         inputs = root / "inputs"
         pages = {"docs/" + p for p in projects.start.PAGES}
         starter = inputs / "starter"
         if (not store or not store.contains(plan["base"], anchor)
                 or {p: (inputs / p).read_text(encoding="utf8") for p in pages}
                 != store.files(plan["base"], names=pages)
-                or (inputs / "brief.md").read_text(encoding="utf8") != projects.start.brief(plan["name"])
+                or (inputs / "brief.md").read_text(encoding="utf8") != expected
                 or starter.exists() != (plan["name"] == "triage")
                 or starter.exists() and projects.manifest(starter) != projects.manifest(ROOT / projects.STARTER)):
             raise ValueError("Handoff does not match the pinned workflow or catalog brief")
+    if "legacy_plans" not in state:
+        updated["legacy_plans"] = projects.archive_plans(HOME, state)
+    if resume:
         job = dict(plan, kind="project", stage="project", plan=key(plan))
-        job.update(result=projects.reconcile(root, job), stage="prepare", release_base=anchor)
+        job.update(result=projects.reconcile(root, job, updated["legacy_plans"]), stage="prepare", release_base=anchor)
         if active and active != job:
             raise ValueError("Handoff differs from sealed checkpoint")
         updated["active"] = job
     return updated
 
 
-def upgrade(enable_products, resume, live=None):
+def upgrade(enable_products, resume, live=None, submissions=None):
     """Replace only an idle runtime. Retain the grant, prior receipts, evidence and mirror."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
@@ -191,6 +218,11 @@ def upgrade(enable_products, resume, live=None):
                           products=enable_products or policy.get("products") is True)
             if live is not None:
                 policy["live"] = live
+            if submissions is not None:
+                policy["briefs"] = submissions
+                policy["brief_scope"] = BRIEF_SCOPE if submissions else None
+            if policy.get("briefs"):
+                sync_catalog(updated, anchor, store)
             if (HOME / "REVOKED").exists() or load(HOME / "grant.json").get("adopt") is not True:
                 policy["adopt"] = False
             if resume and not policy["products"]:
@@ -230,11 +262,12 @@ def main():
     parser.add_argument("--products", action="store_true")
     parser.add_argument("--resume-project")
     parser.add_argument("--live-status", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--briefs", action=argparse.BooleanOptionalAction, default=None)
     args = parser.parse_args()
     if args.action == "install":
-        install(args.standing_delegation, args.products, args.live_status is True)
+        install(args.standing_delegation, args.products, args.live_status is True, args.briefs is True)
     elif args.action == "upgrade":
-        upgrade(args.products, args.resume_project, args.live_status)
+        upgrade(args.products, args.resume_project, args.live_status, args.briefs)
     elif args.action == "qualify":
         print(json.dumps(qualify(), indent=2))
     elif args.action == "bootstrap":
@@ -259,7 +292,9 @@ def main():
                   role=phase.get("role") if active.get("stage") == "project" else None,
                   project_runs=state.get("product_count", 0),
                   projects={n:e["decision"] for n,e in ledger.items()},
-                  unsubmitted=[n for n in projects.ORDER if not ledger.get(n, {}).get("submitted")],
+                  brief_submissions=policy.get("briefs", False), last_brief=state.get("last_brief"),
+                  experimental={n: item["title"] for n,item in state.get("catalog", {}).items()},
+                  unsubmitted=[n for n in projects.order(state) if not ledger.get(n, {}).get("submitted")],
                   parked=(state.get("parked") or {}).get("name"),
                   heartbeat=beat, last_dispatch=state.get("last_dispatch",state.get("last"))), indent=2))
     elif args.action == "pause":

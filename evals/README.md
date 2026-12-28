@@ -8,6 +8,9 @@ See [first attempts across the catalog](COVERAGE.md) for prior deliveries, the q
 | --- | --- | --- |
 | [Game ladder](suite/README.md) | Eight v1 core briefs locked | Input, timing, simulation, agency and creative execution |
 | [Software proposals](suite/software/README.md) | Seven draft briefs | A command-line tool, a web service, an existing web app, a native desktop app, a phone app, an iPad creative tool and a recording publisher |
+| [Agent proposals](proposals/README.md) | Independently reviewed experiments | Gaps in the existing tasks, starting with 3D motion, persistent routes and recovery |
+
+The [Chromium replay harness](browser/README.md) tests three submitted games using keyboard input and pinned sources. The [iOS simulator procedure](mobile/README.md) checks state and saved files after relaunch. Both preserve remaining hardware and user experience questions.
 
 [Experiment 001](EXPERIMENT_001.md) compares delivery methods after the [single pilot](pong/PILOT_001.md). [Experiment 002](EXPERIMENT_002.md) compares a fresh start with a shared foundation. Neither experiment requires changing the game ladder to admit a new track.
 

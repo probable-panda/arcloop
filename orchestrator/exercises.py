@@ -10,6 +10,8 @@ TOPICS: dict[str, str] = {
     "publish": "Will a publish check catch incomplete or stale files after a release attempt?",
     "inventory": "Do closing stock records reconcile with the movement ledger?",
     "reservations": "Do reservation retries leave exactly the right seats and charges?",
+    "expedition": "Did interrupted deliveries reach the right bays with the right loads?",
+    "sync": "After mobile offline sync, are edits and acknowledgements still bound to the right devices?",
 }
 
 _RESPONSE = (
@@ -229,11 +231,173 @@ def _reservations(alt, ids, edge):
     return brief, data, good, faults
 
 
+def _totals(rows, *keys, field):
+    totals = defaultdict(int)
+    for row in rows:
+        totals[tuple(row[k] for k in keys)] += row[field]
+    return [dict(zip(keys, key), **{field: value}) for key, value in totals.items()]
+
+
+def _expedition(alt, ids, edge):
+    chart, state = ("detour", "still shut") if alt else ("original", "open again")
+    brief = (
+        f"Verify a supply expedition resumed after a tunnel closure. The tunnel is {state}, "
+        f"so only the trusted {chart} map applies. At each (deck,x,y), drops must record "
+        "the requested crate once despite radio retries, its mapped bay and the net kg "
+        "from all signed ledger entries, including identical ones. Ground scans must "
+        "confirm every delivered crate with its deck, bay and kg. Visits must total "
+        "those scans per (deck,bay) with the courier from the trusted rota. Loads total "
+        "visits per courier. Bay names are local to a deck. Keep zeros. No extras or omissions."
+    )
+    n = len(ids)
+    cells = dict(deck=[i % 2 for i in range(n)], x=[i // 2 % 2 for i in range(n)],
+                 y=[i // 4 for i in range(n)])
+    if edge:
+        cells["x"] = [x - 5 for x in cells["x"]]
+        cells["y"] = [y + 5 for y in cells["y"]]
+    # Three equal weights at different locations. Row 4 shares row 0's bay.
+    # Two versus three odd weights guarantee unequal courier loads on every seed.
+    bays = ["A"] * n if edge else list("AABBACCB"[:n])
+    crates = [f"C{x}" for x in ids]
+    kg = [0 if edge or (n == 8 and i < 3) else 2 * x + 1 for i, x in enumerate(ids)]
+    requests = _table(**cells, crate=crates)
+    scans = _table(deck=cells["deck"], bay=bays, crate=crates, kg=kg)
+    visits = _totals(scans, "deck", "bay", field="kg")
+    for row in visits:
+        couriers = "QP" if row["bay"] == "C" else "PQ"
+        row["courier"] = "Q" if edge else couriers[row["deck"]]
+    inactive = ["D"] + bays[1:]
+    data = {
+        "requests": requests + requests[1::2],
+        "original": _table(**cells, bay=inactive if alt else bays),
+        "detour": _table(**cells, bay=bays if alt else inactive),
+        "ledger": _table(**{k: v * 3 for k, v in cells.items()}, kg=[x + 2 for x in kg] + [-1] * (2 * n)),
+        "drops": _table(**cells, bay=bays, crate=crates, kg=kg),
+        "scans": scans,
+        "rota": [dict(deck=v["deck"], bay=v["bay"], courier=v["courier"]) for v in visits],
+        "visits": visits,
+        "loads": _totals(visits, "courier", field="kg"),
+    }
+    stale = "original" if alt else "detour"
+    if edge:
+        data[stale].pop()
+    good = [
+        ["distinct", "requests.deck,x,y,crate", "drops.deck,x,y,crate"],
+        ["bag", f"{chart}.deck,x,y,bay", "drops.deck,x,y,bay"],
+        ["sum", "ledger.deck,x,y,kg", "drops.deck,x,y,kg"],
+        ["bag", "drops.deck,bay,crate,kg", "scans.deck,bay,crate,kg"],
+        ["sum", "scans.deck,bay,kg", "visits.deck,bay,kg"],
+        ["bag", "rota.deck,bay,courier", "visits.deck,bay,courier"],
+        ["sum", "visits.courier,kg", "loads.courier,kg"],
+    ]
+    faults = {
+        "old map": [("drops", "bay", stale), ("scans", "bay", stale)],
+        "map deck": [(chart, "bay", (4, 5))],
+        "map x": [(chart, "bay", 2)],
+        "map y": [(chart, "bay", (1, 5))],
+        "lost adjustment": [("ledger", "-", -1)],
+        "misallocated cargo": [("ledger", "kg", 4)],
+        "double delivery": [("drops", "+", 0)],
+        "missing scan": [("scans", "-", 0)],
+        "duplicate scan": [("scans", "+", 0)],
+        "scan across decks": [("scans", "crate", 1)],
+        "scan across bays": [("scans", "crate", 2)],
+        "scan weight": [("scans", "crate", 4)],
+        "wrong deck courier": [("rota", "courier", 1)],
+        "crossed courier pairs": [("rota", "courier", 1), ("rota", "courier", (4, 5))],
+        "wrong bay courier": [("rota", "courier", (0, 5))],
+        "visit totals": [("visits", "kg", 2)],
+        "lost visit": [("visits", "-", 0)],
+        "swapped loads": [("loads", "kg", 1)],
+        "duplicate load": [("loads", "+", 0)],
+    }
+    for axis, index in (("deck", 1), ("x", 2), ("y", 4)):
+        faults[f"resumed crate swap on {axis}"] = [(t, "crate", index) for t in ("drops", "scans")]
+    return brief, data, good, faults
+
+
+def _sync(alt, ids, edge):
+    source, state = ("prior", "rolled back") if alt else ("next", "committed")
+    brief = (
+        "Verify offline note sync after mobile reconnection. Pending is a trusted retry "
+        "log. Apply each (user,phone,seq,edit) once, ignoring attempt. The trusted "
+        "journal specifies the note and signed byte change for each (user,edit). "
+        "Acks must echo the applied edit for each (user,phone,seq) with its token "
+        f"from the trusted {source} list because token rotation {state}. Queue one "
+        "refresh per affected (user,phone,note). Report net applied bytes by user and "
+        "note in growth, and by user and phone in usage. Include zero changes. Require exact tables."
+    )
+    n = len(ids)
+    keys = dict(user=[i % 2 for i in range(n)], phone=[i // 2 % 2 for i in range(n)],
+                seq=[i // 4 for i in range(n)])
+    if edge:
+        keys["phone"] = [p + 10 for p in keys["phone"]]
+    # Edit IDs are user-local. Each user can issue the same ID from a different phone.
+    edits = list("abcdbadc"[:n])
+    notes = ["A"] * n if edge else list("AAABAABA"[:n])
+    # The same byte change can belong to several edits. Two edits cancel on user 1's note A.
+    size = ids[0]
+    changes = [0] * n if edge else [-size, 0, -size, 0, -size, size, ids[-1], -size][:n]
+    pending = _table(**keys, edit=edits, attempt=[1] * n)
+    applied = _table(**keys, edit=edits, note=notes, bytes=changes)
+    touched = dict.fromkeys(zip(keys["user"], keys["phone"], notes))
+    stale = "next" if alt else "prior"
+    prior = ["P"] * n if edge else [f"P{x}" for x in ids]
+    rotated = ["N"] * n if edge else [f"N{x}" for x in ids]
+    data = {
+        "pending": pending + [dict(pending[-1], attempt=2)],
+        "journal": _table(user=keys["user"], edit=edits, note=notes, bytes=changes),
+        "prior": _table(**keys, token=prior),
+        "next": _table(**keys, token=rotated),
+        "applied": applied,
+        "acks": _table(**keys, edit=edits, token=prior if alt else rotated),
+        "refresh": [dict(user=u, phone=p, note=d) for u, p, d in touched],
+        "growth": _totals(applied, "user", "note", field="bytes"),
+        "usage": _totals(applied, "user", "phone", field="bytes"),
+    }
+    if edge:
+        data[stale].pop()
+    good = [
+        ["distinct", "pending.user,phone,seq,edit", "applied.user,phone,seq,edit"],
+        ["bag", "journal.user,edit,note,bytes", "applied.user,edit,note,bytes"],
+        ["bag", "applied.user,phone,seq,edit", "acks.user,phone,seq,edit"],
+        ["bag", f"{source}.user,phone,seq,token", "acks.user,phone,seq,token"],
+        ["distinct", "applied.user,phone,note", "refresh.user,phone,note"],
+        ["sum", "applied.user,note,bytes", "growth.user,note,bytes"],
+        ["sum", "applied.user,phone,bytes", "usage.user,phone,bytes"],
+    ]
+    faults = {
+        "replayed edit": [("applied", "+", 0)],
+        "recovered edit swap by user": [("pending", "edit", 1), ("pending", "edit", (4, 5))],
+        "recovered edit swap by phone": [("applied", "edit", 2), ("acks", "edit", 2)],
+        "recovered edit swap by sequence": [("applied", "edit", 4), ("acks", "edit", 4)],
+        "wrong account payload": [("journal", "bytes", 5)],
+        "wrong edit payload": [("journal", "bytes", (1, 5))],
+        "misdirected edit": [("journal", "note", (1, 3))],
+        "stale token": [("acks", "token", stale)],
+        "crossed acknowledgements": [("acks", "edit", 1), ("acks", "edit", (4, 5))],
+        "duplicate ack": [("acks", "+", 0)],
+        "missing ack": [("acks", "-", 1)],
+        "missed refresh": [("refresh", "-", 0)],
+        "duplicate refresh": [("refresh", "+", 0)],
+        "refresh wrong phone": [("refresh", "phone", 4)],
+        "missing zero growth": [("growth", "-", 1)],
+        "swapped growth": [("growth", "bytes", 1)],
+        "swapped usage": [("usage", "bytes", 1)],
+        "duplicate usage": [("usage", "+", 0)],
+    }
+    for axis, index in (("user", 1), ("phone", 2), ("sequence", 4)):
+        faults[f"ack swap by {axis}"] = [("acks", "edit", index)]
+        faults[f"token swap by {axis}"] = [("acks", "token", index)]
+    return brief, data, good, faults
+
+
 def _sample(topic, seed, stream, count):
     if type(topic) is not str or topic not in TOPICS or type(seed) is not int:
         raise ValueError("unknown topic or non-integer seed")
     make = {"platformer": _platformer, "publish": _publish,
-            "inventory": _inventory, "reservations": _reservations}[topic]
+            "inventory": _inventory, "reservations": _reservations,
+            "expedition": _expedition, "sync": _sync}[topic]
     key = f"{topic}/{seed}"
     alt = Random(key).choice((True, False))
     rng = Random(f"{key}/{stream}")

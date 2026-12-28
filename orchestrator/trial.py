@@ -45,6 +45,11 @@ def apply(docs, slot, advice):
 def choose(index, recent):
     # Cover the entire catalog, rotate transfer tasks and revisit problem areas.
     topics = list(dict.fromkeys(["platformer", "publish", *exercises.TOPICS]))
+    # Test harder cases after repeated ties. Leave the next three draws in rotation.
+    harder = ["expedition", "sync"]
+    if (sum(e.get("decision") == "defer" for e in recent[-6:]) >= 2 and
+            not any(e.get("topics") == harder for e in recent[-3:])):
+        return harder
     first = topics[index % len(topics)]
     options = [t for t in topics if t != first]
     failures = {t: 0 for t in options}
@@ -141,6 +146,7 @@ def experiment(ctx, plan, docs, blocked):
     questions = [exercises.TOPICS[c["topic"]] for c in plan["cases"]]
     author, = solve(ctx, "author", [("proposal", dict(
         boundary=PACKET, method=docs, observations=plan["history"], focus=questions,
+        **({"recent_product_evidence": plan["delivery"]} if plan.get("delivery") else {}),
         task=("Apply ArcLoop to improve one step in its own portable method. A passing test "
               "sometimes certified artifacts belonging to a different attempt. Propose one "
               "specific technique that would detect similar mistakes across unrelated products. "

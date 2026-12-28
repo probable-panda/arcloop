@@ -5,7 +5,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from . import projects, public, trial
+from . import projects, proposals, public, trial
 from .records import load, now, save, lock
 from .release import Store
 
@@ -14,7 +14,7 @@ CHECK_SECONDS = 15
 HEARTBEAT = 300
 PHASES = {"build": "Building", "review": "Independent review", "retrospective": "Retrospective",
           "prepare": "Preparing report", "push": "Publishing", "verify": "Checking publication",
-          "trial": "Testing the workflow"}
+          "trial": "Testing the workflow", "authoring": "Drafting and reviewing"}
 WAIT = {"waiting-pages": "Waiting for publication", "waiting-cache": "Checking publication",
         "waiting-provider": "Waiting for a provider", "error": "Recovering",
         "publication-needs-attention": "Publication needs attention", "paused": "Paused"}
@@ -24,10 +24,10 @@ def stamp(value):
     return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
-def product(name):
-    if name not in projects.ORDER:
+def product(state, name):
+    if name not in projects.order(state):
         raise ValueError("Unknown project")
-    return projects.NAMES[name]
+    return projects.label(state, name)
 
 
 def comparison(topics):
@@ -39,14 +39,21 @@ def following(state, active, enabled):
     if enabled:
         parked = state.get("parked")
         if parked and state.get("project_retry", 0) <= time.time():
-            return dict(name=product(parked["name"]), task="Resume build")
+            return dict(name=product(state, parked["name"]), task="Resume build")
+        if active.get("kind") == "brief":
+            return dict(name="New experiment", task="If accepted after review")
         ledger = dict(state.get("products", {}))
         if active.get("kind") == "project":
             ledger[active["name"]] = dict(decision="verified")
         kind = ("project" if active.get("kind") == "project" else "method") if active else state.get("last_kind")
-        choice = projects.choose(dict(state, products=ledger, last_kind=kind))
+        future = dict(state, products=ledger, last_kind=kind)
+        if active.get("topics"):
+            future["cursor"] += 1
+        if proposals.due(future):
+            return dict(name="Design a new brief", task="Coverage review")
+        choice = projects.choose(future)
         if choice:
-            return dict(name=product(choice), task="First build" if choice not in ledger else "Revisit")
+            return dict(name=product(state, choice), task="First build" if choice not in ledger else "Revisit")
     topics = None if active.get("topics") else trial.choose(state["cursor"], state["history"])
     return dict(name=comparison(topics), task="Workflow trial")
 
@@ -63,13 +70,17 @@ def snapshot(home, enabled, waiting=None):
         started = active["started"]
         stamp(started)
         if project:
-            name = product(active["name"])
+            name = product(state, active["name"])
             task = "Repair" if active["previous"] else "First build"
             if stage == "project":
                 if not re.fullmatch(r"[0-9]{8}t[0-9]{6}z-p[0-9]+", active["id"]):
                     raise ValueError("Invalid project")
                 phase = load(home / "projects" / active["id"] / "phase.json", {})
                 stage = phase.get("role", "build")
+        elif active.get("kind") == "brief":
+            name, task = "Design a new brief", "Coverage review"
+            if stage == "trial":
+                stage = "authoring"
         else:
             name, task = comparison(active["topics"]), "Workflow trial"
         current = dict(name=name, task=task, phase=PHASES[stage], started=started)
@@ -77,7 +88,7 @@ def snapshot(home, enabled, waiting=None):
     for key, entry in sorted(state.get("products", {}).items(), key=lambda pair: pair[1]["serial"]):
         if key == active.get("name") or entry["decision"] == "verified":
             continue
-        item = dict(name=product(key))
+        item = dict(name=product(state, key))
         if entry.get("published") and entry.get("commit") and re.fullmatch(
                 r"[0-9]{8}t[0-9]{6}z-p[0-9]+", entry["id"]):
             item["post"] = "loop-" + entry["id"]

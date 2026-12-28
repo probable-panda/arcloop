@@ -97,10 +97,16 @@ class Pipeline(unittest.TestCase):
         with self.assertRaises(records.Refused):
             self.submit(c, altered)
 
+    def save_decision(self, c):
+        result = self.submit(c)
+        records.save(self.home / "projects" / c["id"] / "decision.json",
+                     dict(id=c["id"], name=c["name"], serial=c["serial"], base=c["base"], plan=c["plan"], result=result))
+        return result
+
     def test_lost_receipt_and_repair(self):
         c = self.create()
         self.quality = "CHANGES"
-        c["result"] = self.submit(c)
+        c["result"] = self.save_decision(c)
         self.assertEqual(self.submit(c), c["result"])
         self.assertEqual(len(self.calls), 3)
         self.quality = "PASS"
@@ -116,7 +122,7 @@ class Pipeline(unittest.TestCase):
     def test_evidence_only_repair_and_missing_prior(self):
         c = self.create()
         self.quality = "BLOCKED"
-        self.assertEqual(self.submit(c)["decision"], "blocked")
+        self.assertEqual(self.save_decision(c)["decision"], "blocked")
         revision = projects.create(self.home, c["name"], self.fixture.docs, self.fixture.base, 2, c)
         prior = self.home / "projects" / c["id"] / "review.json"
         verdict = records.load(prior)
@@ -266,7 +272,7 @@ class Pipeline(unittest.TestCase):
             return out
         with self.assertRaises(records.Refused):
             self.submit(c, edit)
-        self.submit(c)
+        self.save_decision(c)
         old = self.calls[-1][1]
         revision = projects.create(self.home, c["name"], self.fixture.docs, self.fixture.base, 2, c)
         def reuse(work, prompt, sid, guard):

@@ -67,7 +67,7 @@ class JournalTests(unittest.TestCase):
             build.build(out)
             subprocess.run(['node', str(Path(__file__).with_name('start_controls.cjs')),
                             str(out / 'start'), build.SITE + 'start/',
-                            *start.SOFTWARE, *start.GAMES], check=True)
+                            *start.SOFTWARE, *start.GAMES, *start.briefs.catalog(start.ROOT)], check=True)
 
     def test_two_link_start(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -83,8 +83,14 @@ class JournalTests(unittest.TestCase):
             self.assertEqual({p.stem for p in (suite/"software").glob("*.md") if p.stem != "README"},
                              set(start.SOFTWARE))
             briefs = entry/"briefs"
+            extra = start.briefs.catalog(start.ROOT)
             self.assertEqual({p.name for p in briefs.iterdir()},
-                             {k+".txt" for k in (*start.GAMES, *start.SOFTWARE)})
+                             {k+".txt" for k in (*start.GAMES, *start.SOFTWARE, *extra)})
+            for key, item in extra.items():
+                packet = (briefs/(key+".txt")).read_text()
+                self.assertEqual(packet, start.brief(key))
+                self.assertIn(item["scenario"], packet)
+                self.assertNotIn(item["hypothesis"], packet)
             for key in start.SOFTWARE:
                 self.assertEqual((briefs/(key+".txt")).read_bytes(), (suite/"software"/(key+".md")).read_bytes())
             for key in start.GAMES:

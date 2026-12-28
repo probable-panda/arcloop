@@ -4,6 +4,11 @@ from pathlib import Path
 import re
 import shutil
 
+if __package__:
+    from . import briefs
+else:
+    import briefs
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PAGES = ("WORKFLOW.md", "OPERATING_CONTRACT.md", "BRIEF.md", "WORKSPACES.md",
@@ -52,6 +57,11 @@ def workflow():
 
 
 def brief(key):
+    if briefs.ID.fullmatch(key):
+        item = briefs.catalog(ROOT).get(key)
+        if not item:
+            raise ValueError("Unknown experimental brief")
+        return experimental(item)
     if key in SOFTWARE:
         return source(f"evals/suite/software/{key}.md")
     if key not in GAMES:
@@ -59,6 +69,10 @@ def brief(key):
     base = source(f"evals/suite/games/{key}.md")
     supplement = {"01-pong": "pong/CONTRACT.md", "02-breakout": "breakout/CONTRACT.md"}
     return base + "\n" + source("evals/" + supplement.get(key, "suite/GAME_DELIVERY.md"))
+
+
+def experimental(item):
+    return briefs.render(item, source("evals/suite/GAME_DELIVERY.md") if item["kind"] == "game" else "")
 
 
 def build(site, base_url, shell):
@@ -75,6 +89,12 @@ def build(site, base_url, shell):
             (out / "briefs" / (key + ".txt")).write_text(brief(key), encoding="utf-8")
             options.append(f'<option value="{key}">{escape(name)}</option>')
         groups.append(f'<optgroup label="{category}">{"".join(options)}</optgroup>')
+    options = []
+    for key, item in briefs.catalog(ROOT).items():
+        (out / "briefs" / (key + ".txt")).write_text(experimental(item), encoding="utf-8")
+        options.append(f'<option value="{key}">{escape(item["title"])}</option>')
+    if options:
+        groups.append(f'<optgroup label="Agent proposals · experimental">{"".join(options)}</optgroup>')
     base = base_url + "start/"
     content = f'''<div class="launch">
 <a class="back" href="../">← Dev log</a>
