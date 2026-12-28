@@ -3,7 +3,7 @@
   "current": {
     "name": "The House Goes Dark",
     "task": "First build",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-28T21:49:33Z"
   },
   "upcoming": {
@@ -38,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-28T21:56:19Z"
+  "checked": "2026-12-28T21:56:37Z"
 }
