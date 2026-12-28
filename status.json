@@ -3,7 +3,7 @@
   "current": {
     "name": "Tidekeepers",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T18:42:08Z"
   },
   "upcoming": {
@@ -29,5 +29,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T18:42:21Z"
+  "checked": "2026-12-28T18:43:55Z"
 }
