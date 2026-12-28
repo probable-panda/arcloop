@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T23:13:03Z"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T23:17:38Z"
   },
   "upcoming": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,7 +28,10 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-28T23:15:43Z"
+  "checked": "2026-12-28T23:17:47Z"
 }
