@@ -25,5 +25,52 @@ Determinism, exact state, undo
 - Any interpretation choices must be recorded before the run and held constant across comparisons.
 
 ## Agreed refinement
-Clear state and mistake feedback; open presentation.
-Apply the shared rubric in `docs/RUBRIC.md`. Finalize exact rules and fixtures before execution.
+
+Create an original crate-pushing game around the three layouts below. Teach the first push, then let the player discover why order matters. Make occupied targets, blocked moves, completion and the current puzzle unmistakable. Choose the setting, art, animation, sound and control scheme.
+
+Each directional action attempts one orthogonal step. A push moves one crate into a free floor or target square. A blocked attempt leaves the board and undo history unchanged. Undo one legal step at a time, including pushes. Empty history leaves the starting board intact.
+
+When the final crate lands, show the solved board before advancing on player request. Allow undo and reset on that board. Reset restores the current puzzle and clears its history. Starting another puzzle never brings a previous puzzle's moves with it. After the third solution, acknowledge completion of the set.
+
+## Fixed layouts
+
+Read rows from the top. Each character occupies one square. `#` is a wall, `-` is empty floor, `@` is the player, `$` is a crate and `.` is an empty target. Keep these logical positions, including walls, unchanged on both platforms.
+
+### 1 · Turn the corner
+
+```text
+#######
+#----.#
+#--$--#
+#--@--#
+#######
+```
+
+### 2 · Side by side
+
+```text
+########
+#--..--#
+#--#---#
+#--$$--#
+#--@---#
+#------#
+########
+```
+
+### 3 · The narrow crossing
+
+```text
+#########
+#---#---#
+#--.#.--#
+#-------#
+#--$$$--#
+#---#---#
+#-@---.-#
+#########
+```
+
+## Show it working
+
+For each puzzle, provide a sequence of normal moves that solves it from reset. Show a blocked push followed by undo, a reset after a mistake, and an undo of a winning push followed by solving it again.
