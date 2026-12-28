@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Tidekeepers",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-28T20:55:06Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T21:00:25Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -22,6 +22,9 @@
     },
     {
       "name": "Night Shift"
+    },
+    {
+      "name": "Tidekeepers"
     }
   ],
   "pending": [
@@ -38,5 +41,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T20:58:38Z"
+  "checked": "2026-12-28T21:00:27Z"
 }
