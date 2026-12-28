@@ -9,6 +9,7 @@ These are draft tasks. Their identifiers and acceptance checks are open to revis
 | [Issue triage](triage.md) | Existing web app with saved data | A keyboard user can reopen a saved view | Regressions, accessibility and data compatibility |
 | [Compare drafts](drafts.md) | Native desktop app | A selected change appears in a new document | File handling, undo and external edits |
 | [Field inspection](inspection.md) | Mobile app | An offline observation survives a relaunch | Camera permissions, interruption and unreliable connectivity |
+| [Frame-by-frame animation](animation.md) | iPad drawing app | An artist draws two poses and plays them in order | Pencil responsiveness, timing and preserving artwork |
 
 Start with the importer. Its expected totals are easy to check independently, so a discrepancy is easy to explain in a spoken report. For each subsequent task, exercise the product through its intended interface. Record the actual operating system, device or simulator and any substitutions. Keep the stack open within the product constraints.
 
