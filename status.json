@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T16:15:45Z"
+  },
+  "upcoming": {
+    "name": "Night Shift",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -29,5 +34,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:15:45Z"
+  "checked": "2026-12-28T16:16:04Z"
 }
