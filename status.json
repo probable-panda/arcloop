@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Flour Trail",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T21:05:21Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T21:17:53Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -41,5 +41,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-28T21:17:47Z"
+  "checked": "2026-12-28T21:18:05Z"
 }
