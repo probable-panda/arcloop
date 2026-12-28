@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T17:13:28Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Revisit"
@@ -33,5 +28,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-28T17:13:38Z"
+  "checked": "2026-12-28T17:16:13Z"
 }
