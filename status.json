@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Night Shift",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-28T14:35:52Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-28T14:50:35Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Crate puzzles",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -35,6 +35,10 @@
     {
       "name": "Frame-by-frame animation · iPad",
       "post": "loop-20261228t142508z-p8"
+    },
+    {
+      "name": "Night Shift",
+      "post": "loop-20261228t143552z-p9"
     }
   ],
   "pending": [
@@ -47,5 +51,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:49:54Z"
+  "checked": "2026-12-28T14:50:42Z"
 }
