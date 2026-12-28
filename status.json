@@ -3,7 +3,7 @@
   "current": {
     "name": "Compare drafts · macOS",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-28T23:28:37Z"
   },
   "upcoming": {
@@ -29,5 +29,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-28T23:28:38Z"
+  "checked": "2026-12-28T23:32:13Z"
 }
