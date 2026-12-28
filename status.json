@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T15:55:29Z"
+    "name": "Echo Vault",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T15:58:16Z"
   },
   "upcoming": {
-    "name": "Echo Vault",
-    "task": "Revisit"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Echo Vault",
-      "post": "loop-20261228t140933z-p7"
-    },
     {
       "name": "Frame-by-frame animation · iPad",
       "post": "loop-20261228t142508z-p8"
@@ -39,5 +35,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:55:40Z"
+  "checked": "2026-12-28T15:58:30Z"
 }
