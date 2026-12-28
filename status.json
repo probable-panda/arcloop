@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T15:27:28Z"
+    "name": "Tidekeepers",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T15:40:13Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
-    "task": "Revisit"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -30,10 +30,6 @@
   ],
   "pending": [
     {
-      "name": "Tidekeepers",
-      "post": "loop-20261228t134405z-p5"
-    },
-    {
       "name": "Field inspection · mobile",
       "post": "loop-20261228t135958z-p6"
     },
@@ -41,5 +37,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T15:37:48Z"
+  "checked": "2026-12-28T15:40:23Z"
 }
