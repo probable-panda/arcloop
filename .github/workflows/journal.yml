@@ -24,7 +24,7 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_journal.py' -v
       - name: Render public entries
         run: python3 journal/build.py "${{ runner.temp }}/site"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
 
@@ -40,4 +40,4 @@ jobs:
     steps:
       - name: Publish journal
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
