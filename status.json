@@ -1,21 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T18:08:14Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T18:11:16Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Inventory + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [],
   "pending": [
-    {
-      "name": "Frame-by-frame animation · iPad"
-    },
     {
       "name": "Tidekeepers"
     },
@@ -32,5 +29,5 @@
       "name": "Night Shift"
     }
   ],
-  "checked": "2026-12-28T18:08:19Z"
+  "checked": "2026-12-28T18:11:24Z"
 }
