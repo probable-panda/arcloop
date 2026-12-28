@@ -33,6 +33,11 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    def test_replay_disclosure(self):
+        result = build.body(dict(blocks=["First", "## Replay the scores", "`a < b`"]))
+        self.assertEqual(result, "<p>First</p>\n<details><summary>Replay the scores</summary>\n"
+                         "<p><code>a &lt; b</code></p>\n</details>")
+
     @unittest.skipUnless(shutil.which('node'), 'Node is required for the prompt controls')
     def test_start_controls(self):
         with tempfile.TemporaryDirectory() as tmp:

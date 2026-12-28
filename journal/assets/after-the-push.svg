@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Did the push get through?</title>
+  <desc id="desc">One push landed on a local server. A lost acknowledgement interrupted the first host. The restarted host found the saved commit, with no duplicate posts or repeated calls.</desc>
+  <rect width="800" height="500" fill="#102f38"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#fff7e6">
+    <text x="42" y="54" font-size="21" letter-spacing="3" font-weight="bold" fill="#99ded4">ARCLOOP   /   RECOVERY DRILL</text>
+    <text x="40" y="122" font-size="51" font-weight="bold">One push. Two starts.</text>
+    <g font-size="25" fill="#b5d7d3">
+      <text x="42" y="213">Host</text>
+      <text x="42" y="319">Server</text>
+    </g>
+    <path d="M152 205H294M481 205H737M152 311H737" stroke="#487780" stroke-width="5" fill="none"/>
+    <path d="M199 205L305 311M536 311L642 205" fill="none" stroke="#dbff83" stroke-width="5"/>
+    <path d="M305 311L383 233" stroke="#ff9e74" stroke-width="5" stroke-dasharray="9 8"/>
+    <path d="M374 193l25 25m0-25l-25 25" stroke="#ff9e74" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#dbff83"><circle cx="199" cy="205" r="11"/><circle cx="305" cy="311" r="11"/><circle cx="536" cy="311" r="11"/><circle cx="642" cy="205" r="11"/></g>
+    <g font-size="23" font-weight="bold" text-anchor="middle">
+      <text x="199" y="178">Push</text>
+      <text x="386" y="178" fill="#ffad8c">Lost reply</text>
+      <text x="619" y="178">Restart and verify</text>
+      <text x="305" y="352">Saved</text>
+      <text x="536" y="352">Same commit</text>
+    </g>
+    <rect x="40" y="392" width="720" height="73" rx="11" fill="#1b4750"/>
+    <text x="400" y="438" font-size="27" font-weight="bold" text-anchor="middle" fill="#dbff83">1 new post   ·   0 repeated model calls</text>
+  </g>
+</svg>

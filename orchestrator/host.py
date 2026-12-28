@@ -1,0 +1,289 @@
+"""Durable single-writer coordinator for the installed Mac service."""
+import os
+from pathlib import Path
+import random
+import time
+import traceback
+
+from . import providers, public, replay, trial
+from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
+from .release import Stale, Store
+
+REMOTE = "https://github.com/probable-panda/arcloop"
+HOME = Path.home() / "Library/Application Support/ArcLoop"
+PERIOD = 4 * 3600
+PROVIDERS = ["codex", "gemini", "claude"]
+
+
+class Revoked(Exception):
+    pass
+
+
+def build_id():
+    here = Path(__file__).resolve().parent
+    files = list(here.glob("*.py")) + [here.parent / "journal" / f for f in ("build.py", "start.py")]
+    return key({p.name: p.read_text() for p in files})
+
+
+def gate(home):
+    if (home / "PAUSE").exists():
+        raise Paused()
+    policy = load(home / "grant.json", {})
+    proof = load(home / "qualification.json", {})
+    if (policy.get("run") is not True or policy.get("remote") != REMOTE or
+            proof.get("passed") != ["recovery", "failover", "rollback"] or
+            proof.get("build") != build_id() or policy.get("qualification") != key(proof)):
+        raise Paused()
+    return policy
+
+
+def frozen(home, baseline):
+    return {"cursor": 0, "next": 0, "history": [], "pending": [], "blocked": [],
+            "last": None, "anchor": baseline, "active": None}
+
+
+def candidate(plan, docs, result, folder):
+    """Rebuild the candidate from a reviewed exact change. Never execute it."""
+    if key(docs) != plan["baseline"] or plan["rule"] != trial.RULE:
+        raise Refused("Method changed")
+    evidence = load(folder / "assessment.json")
+    if not evidence or key(evidence) != result["digest"] or key(plan) != evidence["plan"]:
+        raise Refused("Audit seal changed")
+    edit = evidence["change"]
+    predicted = trial.apply(docs, edit["slot"], edit["advice"])
+    if edit != result["change"] or key(predicted) != edit["after"] or key(docs) != edit["before"]:
+        raise Refused("Reviewed edit changed")
+    scores = trial.evaluate(plan, evidence["outputs"])
+    if (scores != result["rows"] or scores != evidence["rows"] or
+            trial.judge(scores) != evidence["outcome"] or
+            result["decision"] != evidence["outcome"] and
+            (result["decision"], evidence["outcome"]) != ("hold", "adopt")):
+        raise Refused("Stale score")
+    return predicted
+
+
+class Coordinator:
+    def __init__(self, home, store, invoke, check, guard):
+        self.home, self.repo, self.invoke, self.check, self.guard = home, store, invoke, check, guard
+        self.state_file = home / "state.json"
+
+    def checkpoint(self):
+        self.state["updated"] = now()
+        save(self.state_file, self.state)
+
+    def method(self, commit):
+        names = {"docs/" + name for name in public.start.PAGES}
+        docs = self.repo.files(commit, names=names)
+        if set(docs) != names:
+            raise Paused()
+        return docs
+
+    @property
+    def active(self):
+        return self.state["active"]
+
+    @property
+    def folder(self):
+        return self.home / "cycles" / self.active["id"]
+
+    def start(self, base):
+        state = self.state
+        i = state["cursor"]
+        topics = trial.choose(i, state["history"])
+        docs = self.method(base)
+        seed = random.SystemRandom().randrange(1 << 32)
+        identifier = now().lower().translate(str.maketrans("", "", ":-")) + "-" + str(i+1)
+        plan = trial.freeze(base, docs, topics, seed, state["history"])
+        order = PROVIDERS[:]
+        if i % 2:
+            order[:2] = reversed(order[:2])
+        state["active"] = dict(id=identifier, base=base, plan=key(plan), stage="trial",
+                               topics=topics, order=order, started=now(), runtime=state["anchor"])
+        save(self.folder / "plan.json", plan)
+        self.checkpoint()
+
+    def finish(self, decision, published=False):
+        current = self.active
+        result = current.get("result", {})
+        entry = dict(id=current["id"], decision=decision, finished=now(),
+                     base=current["base"], topics=current["topics"], published=published)
+        if result:
+            entry.update(digest=result["digest"], rows=result["rows"], advice=result["change"]["advice"])
+            if decision in ("rollback", "reject", "adopt"):
+                self.state["blocked"].append(key(entry["advice"]))
+        if published:
+            entry["commit"] = current["commit"]
+            self.state["last"] = entry["finished"]
+            self.state["pending"] = []
+        elif decision in ("defer", "reject", "veto"):
+            note = dict(id=current["id"], decision=decision)
+            if decision != "veto":
+                plan = load(self.folder / "plan.json")
+                evidence = load(self.folder / "assessment.json")
+                if key(evidence) != result["digest"] or key(plan) != current["plan"]:
+                    raise Refused("Summary evidence changed")
+                note.update(blocks=replay.blocks(plan, evidence["outputs"]),
+                            base=current["base"][:10], advice=result["change"]["advice"],
+                            delta=[b["caught"] - a["caught"] for a, b in
+                                   zip(result["rows"][::2], result["rows"][1::2])])
+            self.state["pending"].append(note)
+        save(self.folder / "decision.json", entry)
+        self.state["history"] = (self.state["history"] + [entry])[-12:]
+        self.state["next"] = time.time() + (600 if decision in ("stale", "veto") else PERIOD)
+        self.state["cursor"] += 1
+        self.state["active"] = None
+        self.checkpoint()
+        return decision
+
+    def proposal(self):
+        c = self.active
+        plan = load(self.folder / "plan.json")
+        if key(plan) != c["plan"] or plan["base"] != c["base"]:
+            raise Refused("Invalid plan")
+        docs = self.method(c["base"])
+        ctx = Conversations(self.home, self.folder, c["order"], self.guard, self.invoke)
+        outcome = trial.experiment(ctx, plan, docs, self.state["blocked"])
+        if outcome["decision"] == "adopt" and self.guard().get("adopt") is not True:
+            outcome["decision"] = "hold"
+        # Aggregate ordinary results into at most one dispatch per UTC day.
+        # A changed method or restoration always gets an immediate public record.
+        if (outcome["decision"] in ("defer", "reject") and self.state["last"]
+                and self.state["last"][:10] == now()[:10]):
+            c["result"] = outcome
+            return self.finish(outcome["decision"])
+        outcome["when"] = now()
+        c.update(result=outcome, stage="prepare")
+        self.checkpoint()
+
+    def assemble(self):
+        c = self.active
+        docs = self.method(c["base"])
+        plan = load(self.folder / "plan.json")
+        result = c["result"]
+        if key(plan) != c["plan"] or plan["base"] != c["base"]:
+            raise Refused("Changed plan on resume")
+        proposed = candidate(plan, docs, result, self.folder)
+        reverting = "bad" in c
+        actual = dict(result, decision="rollback", when=c["rollback_at"]) if reverting else result
+        post = public.article(c, actual, self.state["pending"], plan,
+                              load(self.folder / "assessment.json")["outputs"])
+        if reverting:
+            commit = self.repo.rollback(c["bad"], post, "Restore the verified ArcLoop method")
+        else:
+            # Re-read independent session receipts before publishing or recovering a push.
+            ctx = Conversations(self.home, self.folder, c["order"], self.guard, self.invoke, replay=True)
+            check = trial.experiment(ctx, plan, docs, self.state["blocked"])
+            if check["digest"] != result["digest"] or check["receipts"] != result["receipts"]:
+                raise Refused("Review no longer binds this proposal")
+            changes = post.copy()
+            if result["decision"] == "adopt":
+                changes.update({k: v for k, v in proposed.items() if v != docs[k]})
+                docs = proposed
+            commit = self.repo.prepare(c["base"], changes, "Record ArcLoop trial " + c["id"])
+        if c.get("commit", commit) != commit:
+            raise Refused("Prepared tree changed")
+        if self.method(commit) != docs or self.repo.read(commit, next(iter(post))) != next(iter(post.values())):
+            raise Refused("Unexpected contents of prepared release")
+        pages = public.render(docs, post)
+        return commit, pages
+
+    def release(self):
+        c = self.active
+        commit, pages = self.assemble()
+        parent = c.get("bad", c["base"])
+        if c["stage"] == "prepare":
+            c.update(stage="push", commit=commit)
+            self.checkpoint()
+        tip = self.repo.head()
+        if c["stage"] == "push":
+            if not self.repo.contains(commit, tip):
+                if tip != parent:
+                    raise Stale("Main advanced")
+                def before_send():
+                    policy = self.guard()
+                    if ("bad" not in c and c["result"]["decision"] == "adopt"
+                            and policy.get("adopt") is not True):
+                        raise Revoked()
+                try:
+                    self.repo.push(parent, commit, before_send)
+                except Revoked:
+                    return self.finish("hold")
+            c.update(stage="verify", published_at=now())
+            self.checkpoint()
+            tip = self.repo.head()
+        if tip != commit:
+            if not self.repo.contains(commit, tip):
+                raise Paused()
+            if self.method(tip) != self.method(commit):
+                return self.finish("superseded", True)
+        # Verify a fresh read of the remote and the actual deployed consumer.
+        post_path = next(p for p in self.repo.changed(parent, commit) if p.startswith("journal/posts/"))
+        remote_pages = public.render(self.method(tip), {post_path: self.repo.read(tip, post_path)})
+        status = self.check(tip, pages) if pages == remote_pages else "failed"
+        if status == "pass":
+            return self.finish("rollback" if "bad" in c else c["result"]["decision"], True)
+        if status == "pending":
+            return "waiting-pages"
+        c["mismatches"] = c.get("mismatches", 0) + 1
+        self.checkpoint()
+        if status == "different" and c["mismatches"] < 3:
+            return "waiting-cache"
+        if "bad" in c or c["result"]["decision"] != "adopt" or tip != commit:
+            # The next tick verifies again. Never revert somebody else's work.
+            return "publication-needs-attention"
+        c.update(bad=commit, stage="prepare", rollback_at=now(), mismatches=0)
+        del c["commit"]
+        self.checkpoint()
+        return self.release()
+
+    def tick(self):
+        with lock(self.home):
+            policy = self.guard()
+            self.state = load(self.state_file, frozen(self.home, policy["anchor"]))
+            if not self.active and time.time() < self.state["next"]:
+                return "idle"
+            tip = self.repo.head()
+            anchor = self.state["anchor"]
+            if anchor != policy["anchor"] or not self.repo.contains(anchor, tip):
+                raise Paused()
+            protected = [".github/workflows/journal.yml", "journal/build.py", "journal/start.py"]
+            if any(p in protected for p in self.repo.changed(anchor, tip)):
+                raise Paused()
+            if not self.active:
+                self.start(tip)
+            if self.active["stage"] == "trial" and tip != self.active["base"]:
+                return self.finish("stale")
+            try:
+                if self.active["stage"] == "trial":
+                    decision = self.proposal()
+                    if decision:
+                        return decision
+                return self.release()
+            except Stale:
+                if "bad" in self.active:
+                    raise Paused()
+                return self.finish("stale")
+            except Refused as error:
+                if self.active["stage"] != "trial":
+                    raise
+                save(self.folder / "withheld.json", {"reason": str(error), "when": now()})
+                return self.finish("veto")
+
+
+def run(home=HOME):
+    os.umask(0o077)
+    try:
+        gate(home)
+        runner = Coordinator(home, Store(home / "mirror", REMOTE), providers.invoke,
+                             public.live, lambda: gate(home))
+        result = runner.tick()
+    except Busy:
+        return
+    except Paused:
+        result = "paused"
+    except Retry:
+        result = "waiting-provider"
+    except Exception:
+        save(home / "failure.json", {"time": now(), "trace": traceback.format_exc()})
+        result = "error"
+    save(home / "heartbeat.json", {"time": now(), "result": result})

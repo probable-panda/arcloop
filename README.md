@@ -38,6 +38,8 @@ The [first trial](evals/recursive/README.md) gives a builder a fixed copy of the
 
 [Trial 001 finished in a tie](evals/SELF_001.md). Both workflows caught all six planted faults. Four submissions needed repairs after independent review. The original method remains in use.
 
+The [Mac orchestrator](orchestrator/README.md) continues this work with small paired tests drawn from four project briefs. An external owner grant permits independently verified changes to a single practice paragraph after recovery, failover and rollback drills. Follow the [dev log](https://probable-panda.github.io/arcloop/) for the results.
+
 ## Integrations
 
 Use [local CLI and T3 examples](adapters/LOCAL.md) when they suit the host. The [Pong evaluator](evals/pong/README.md) belongs to its benchmark. Neither is required to use the core workflow.

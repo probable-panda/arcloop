@@ -41,6 +41,11 @@ article { display: grid; grid-template-columns: 37% minmax(0,1fr); align-items: 
 article + article { border-top: 1px solid var(--line); }
 .cover, figure { display: block; overflow: hidden; border-radius: 10px; background: #102c36; }
 .cover img, figure img { display: block; width: 100%; height: auto; }
+.cover img[src$="/loop.svg"], .story figure img[src$="/loop.svg"] {
+  aspect-ratio: 8 / 5; object-fit: contain; padding: 12%;
+  background: repeating-radial-gradient(ellipse at 50% 115%, #24544e 0 1px, transparent 2px 24px), #102f38;
+}
+.story figure img[src$="/loop.svg"] { aspect-ratio: 4 / 1; padding: 4%; }
 .details h2 { margin: 11px 0 12px; font-size: clamp(1.9rem,3.6vw,3rem); line-height: 1.04; letter-spacing: -.045em; }
 .details p, .dek { color: var(--soft); max-width: 54ch; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 21px; }
@@ -62,6 +67,10 @@ figcaption { font-size: .85rem; margin-top: 11px; color: var(--soft); }
 figcaption a { text-decoration: underline; white-space: nowrap; }
 .body, .revision { display: block; max-width: 665px; margin: 40px auto; }
 .body p { margin: 0 0 1.35em; font-size: 1.12rem; line-height: 1.73; }
+.body details { border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.body summary { padding: 18px 0; cursor: pointer; font-weight: 600; }
+.body details p { font-size: .94rem; }
+.body details code { font: .83rem/1.5 var(--mono); color: var(--soft); }
 .body h2 { margin: 1.45em 0 .62em; letter-spacing: -.04em; font-size: 2.05rem; line-height: 1.12; }
 blockquote { border-left: 5px solid #96c563; padding-left: 24px; margin: 30px 0; font-size: 1.55rem; line-height: 1.34; font-style: italic; }
 @media(max-width:850px) {

@@ -4,6 +4,8 @@ Use this page as the coordinator. Keep it out of builder inputs. The product is 
 
 ## Recover before starting
 
+On the designated Mac, check the [installed coordinator](../orchestrator/README.md) with `python3 -B -m orchestrator.control status` first. Its separate owner grant covers only its reviewed protocol. Leave the active writer in charge of those trials. A copy of this repository conveys no authority.
+
 Read current owner instructions, explicit stops, the latest [evaluation record](../evals/README.md) and [dev log](../journal/README.md). Find the host's private run record and separately saved input digest. Preserve an active run. If another host holds it, use its handoff to retrieve the evidence. Absence of private files in a public clone tells you nothing about whether a run finished.
 
 For the [first local trial](../evals/recursive/README.md#run-the-pilot-with-a-local-host), use the recorded host and a full checkout containing the pinned method and evaluator. The optional reader checks the seal and host, reports counts and names the next action. It never starts a model session, writes a decision or adopts a change.

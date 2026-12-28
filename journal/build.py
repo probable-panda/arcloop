@@ -68,7 +68,12 @@ def picture(name, alt, prefix):
 
 def body(post):
     html = []
+    replay = False
     for block in post['blocks']:
+        if block == '## Replay the scores' and not replay:
+            replay = True
+            html.append('<details><summary>Replay the scores</summary>')
+            continue
         clip = re.fullmatch(r'!video\[([^\]]+)\]\(([a-z0-9-]+\.(?:webm|mp4)) ([a-z0-9-]+\.(?:png|jpg|webp))\)', block)
         if clip:
             caption, name, poster = clip.groups()
@@ -94,6 +99,8 @@ def body(post):
                 break
         content = re.sub(r'\x60([^\x60]+)\x60', r'<code>\1</code>', escape(block))
         html.append(f'<{tag}>{content}</{tag}>')
+    if replay:
+        html.append('</details>')
     return '\n'.join(html)
 
 
