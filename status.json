@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-28T16:15:45Z"
+    "name": "Night Shift",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-28T16:17:48Z"
   },
   "upcoming": {
-    "name": "Night Shift",
-    "task": "Revisit"
+    "name": "Inventory + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Night Shift",
-      "post": "loop-20261228t143552z-p9"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -34,5 +30,5 @@
       "name": "Crate puzzles"
     }
   ],
-  "checked": "2026-12-28T16:16:04Z"
+  "checked": "2026-12-28T16:17:53Z"
 }
