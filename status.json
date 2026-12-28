@@ -3,7 +3,7 @@
   "current": {
     "name": "Crate puzzles",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-28T14:52:34Z"
   },
   "upcoming": {
@@ -47,5 +47,5 @@
       "post": "loop-20261228t135958z-p6"
     }
   ],
-  "checked": "2026-12-28T14:58:11Z"
+  "checked": "2026-12-28T14:58:29Z"
 }
