@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T09:01:35Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T09:23:12Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -20,6 +20,10 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Copper Grade",
+      "post": "loop-20261229t090135z-p89"
     }
   ],
   "pending": [
@@ -36,5 +40,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T09:23:04Z"
+  "checked": "2026-12-29T09:23:22Z"
 }
