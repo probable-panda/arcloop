@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T15:14:00Z"
+    "name": "Copper Grade",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T15:15:27Z"
   },
   "upcoming": {
-    "name": "Copper Grade",
-    "task": "Revisit"
+    "name": "Cargo recovery + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -35,9 +35,6 @@
   ],
   "pending": [
     {
-      "name": "Copper Grade"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -53,5 +50,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T15:14:10Z"
+  "checked": "2026-12-29T15:15:29Z"
 }
