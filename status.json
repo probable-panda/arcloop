@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Under the Varnish",
-    "task": "Repair",
-    "phase": "Checking publication",
-    "started": "2026-12-29T16:07:41Z"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T16:12:49Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -49,5 +49,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T16:12:09Z"
+  "checked": "2026-12-29T16:12:57Z"
 }
