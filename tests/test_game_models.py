@@ -2,13 +2,15 @@
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
 from journal import briefs
-from orchestrator import builder, game_models as games, projects, providers, records, status
+from orchestrator import builder, game_models as games, opus, projects, providers, records, status
 import test_continuous
 
 
@@ -25,6 +27,96 @@ class AssignmentTests(unittest.TestCase):
     def invoke(self, work, prompt, sid, guard, **kwargs):
         self.calls.append((prompt, sid, kwargs.get("model")))
         return self.pipe.invoke(work, prompt, sid, guard, **kwargs)
+
+    def test_equal_first_choices_and_distinct_fallbacks(self):
+        turn = 0
+        for gpt in games.CODEX:
+            for expected in [games.NEON, gpt, games.OPUS]:
+                choices = games.order(turn)
+                self.assertEqual(choices[0], expected)
+                self.assertEqual(len(choices), len(set(choices)))
+                self.assertEqual(set(choices), {games.OPUS, games.NEON, *games.CODEX})
+                for selected in choices:
+                    after = games.advance(turn, selected)
+                    self.assertNotEqual(games.order(after)[0], selected)
+                turn = games.advance(turn, expected)
+        self.assertEqual(turn, 0)
+        self.assertEqual(games.order(games.advance(2, games.NEON))[0], games.CODEX[1])
+        self.assertFalse(games.valid_order(list(reversed(games.LEGACY))))
+
+    def test_opus_repair_and_reflection(self):
+        self.agent.state = test_continuous.host.frozen(self.home, self.pipe.fixture.base)
+        self.agent.state["game_turn"] = 2
+        self.agent.checkpoint()
+        self.pipe.quality = "CHANGES"
+        self.assertEqual(self.agent.tick(), "repair")
+        self.assertEqual(self.agent.state["game_turn"], 3)
+        old = self.agent.state["products"][projects.ORDER[0]]
+        self.assertEqual(old["result"]["model"], games.OPUS)
+        post = next(iter(self.agent.repo.files(self.agent.repo.head(), "journal/posts").values()))
+        self.assertIn("The client confirmed Claude Opus 5.6", post)
+        repair = projects.create(self.home, projects.ORDER[0], self.pipe.fixture.docs,
+                                 self.pipe.fixture.base, 2, old)
+        self.pipe.submit(repair, self.invoke)
+        self.assertEqual([call[2] for call in self.calls], [games.OPUS, games.OPUS, None]*2)
+        self.assertEqual(self.calls[1][1], self.calls[3][1])
+        prior = self.home / "projects" / old["id"]
+        decision = records.load(prior / "decision.json")
+        for edit in [dict(plan="incorrect"), dict(result=dict(decision["result"], model=games.NEON)),
+                     dict(result=dict(decision["result"], digest="0"*64))]:
+            records.save(prior / "decision.json", dict(decision, **edit))
+            with self.assertRaises(records.Refused):
+                projects.prior_submission(self.home / "projects" / repair["id"], repair,
+                                          legacy={old["id"]: old["plan"]})
+        records.save(prior / "decision.json", decision)
+
+    def test_opus_reflection_retry_at_original_path(self):
+        calls = []
+        def local(work, prompt, sid, guard, **kwargs):
+            if kwargs.get("model") == games.OPUS:
+                calls.append(work)
+                if prompt == projects.RETRO:
+                    self.assertEqual(list(work.iterdir()), [])
+                    if len(calls) == 2:
+                        raise InterruptedError()
+                    self.assertEqual(work, calls[0])
+            return self.invoke(work, prompt, sid, guard, **kwargs)
+        c = projects.create(self.home, projects.ORDER[0], self.pipe.fixture.docs,
+                            self.pipe.fixture.base, 1, game_turn=2)
+        with self.assertRaises(InterruptedError):
+            self.pipe.submit(c, local)
+        root = self.home / "projects" / c["id"]
+        build = records.load(root / "build.json")
+        before = projects.manifest(root / build["work"])
+        self.assertEqual(self.pipe.submit(c, local)["model"], games.OPUS)
+        self.assertEqual(calls, [calls[0]]*3)
+        self.assertEqual(before, projects.manifest(root / build["work"]))
+
+    def test_opus_outage_goes_to_neon(self):
+        def unavailable(work, prompt, session, guard, **kwargs):
+            if kwargs.get("model") == games.OPUS:
+                (work / "product/partial").touch()
+                raise providers.Unavailable()
+            self.assertFalse((work / "product/partial").exists())
+            return self.invoke(work, prompt, session, guard, **kwargs)
+        c = projects.create(self.home, projects.ORDER[0], self.pipe.fixture.docs,
+                            self.pipe.fixture.base, 1, game_turn=2)
+        self.assertEqual(self.pipe.submit(c, unavailable)["model"], games.NEON)
+
+    def test_old_neon_high_plan_and_repair(self):
+        c = projects.create(self.home, projects.ORDER[0], self.pipe.fixture.docs,
+                            self.pipe.fixture.base, 1)
+        root = self.home / "projects" / c["id"]
+        plan = dict(records.load(root / "project.json"), builders=list(games.LEGACY))
+        records.save(root / "project.json", plan)
+        c.update(builders=plan["builders"], plan=records.key(plan))
+        self.pipe.quality = "CHANGES"
+        result = self.pipe.submit(c, self.invoke)
+        self.assertEqual(result["model"], games.NEON_HIGH)
+        records.save(root / "decision.json", dict(id=c["id"], name=c["name"], plan=c["plan"], result=result))
+        repair = projects.create(self.home, c["name"], self.pipe.fixture.docs, self.pipe.fixture.base, 2, c)
+        self.assertEqual(self.pipe.submit(repair, self.invoke)["model"], games.NEON_HIGH)
+        self.assertEqual([call[2] for call in self.calls], [games.NEON_HIGH, games.NEON_HIGH, None]*2)
 
     def test_game_rotation_and_failover(self):
         def unavailable(work, prompt, sid, guard, **kwargs):
@@ -359,7 +451,7 @@ class AssignmentTests(unittest.TestCase):
                                 10 if kind == "game" else 11, item=item, game_turn=len(games.ROTATION))
             self.assertEqual("builders" in c, kind == "game")
             if kind == "game":
-                self.assertEqual(c["builders"], list(games.ROTATION))
+                self.assertEqual(c["builders"], list(games.order(0)))
                 self.assertEqual(self.pipe.submit(c, self.invoke)["model"], games.NEON)
             else:
                 self.assertNotIn("model", self.pipe.submit(c, self.invoke))
@@ -377,6 +469,87 @@ class AssignmentTests(unittest.TestCase):
 
 
 class ClientTests(unittest.TestCase):
+    def test_claude_local_command_and_reflection(self):
+        sid = str(uuid4())
+        for reflect in (True, False):
+            work = Path("/tmp/local example/game-workspaces/one")
+            args = opus.command(work, sid, reflect)
+            for option in ("--restricted", "--strict-mcp-config", "--safe-mode", "--no-chrome"):
+                self.assertIn(option, args)
+            self.assertEqual(args[args.index("--model")+1], games.OPUS)
+            self.assertEqual(args[args.index("--resume")+1], sid)
+            self.assertEqual(args[args.index("--tools")+1], "" if reflect else ",".join(opus.TOOLS))
+            sandbox = json.loads(args[args.index("--settings")+1])["sandbox"]
+            self.assertTrue(sandbox["enabled"] and sandbox["failIfUnavailable"])
+            self.assertFalse(sandbox["allowUnsandboxedCommands"])
+            self.assertEqual(sandbox["network"]["allowedDomains"], [])
+            self.assertIn(str(work.resolve().parent.parent), sandbox["filesystem"]["denyRead"])
+            self.assertIn(str(Path.home().resolve()), sandbox["filesystem"]["denyRead"])
+            self.assertEqual(sandbox["filesystem"]["allowRead"], [str(work.resolve())])
+
+    def test_pipe_while_sending_large_prompt(self):
+        child = ('import sys; sys.stdout.buffer.write(b"x"*1000000); sys.stdout.flush(); '
+                 'print(len(sys.stdin.buffer.read()))')
+        with tempfile.TemporaryFile() as f, subprocess.Popen(
+                [sys.executable, "-c", child], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+            builder._drain(proc, b"y"*80000, f, lambda: None)
+            self.assertEqual(proc.returncode, 0)
+            self.assertEqual(f.tell(), 1000006)
+            f.seek(1000000)
+            self.assertEqual(f.read(), b"80000\n")
+
+    def test_opus_event_stream(self):
+        sid = str(uuid4())
+        def event(kind, **kwargs):
+            return dict(type=kind, session_id=sid, **kwargs)
+        def assistant(block, model=games.OPUS):
+            return event("assistant", message=dict(model=model, content=[block]))
+        init = event("system", subtype="init", cwd=str(Path.cwd()), sandbox_enabled=True, model=games.OPUS,
+                     tools=list(opus.TOOLS), mcp_servers=[], permissionMode="dontAsk")
+        cmd = dict(type="tool_use", name="Bash", id="one", input=dict(command="echo ready"))
+        use = assistant(cmd)
+        ok = event("user", message=dict(content=[dict(type="tool_result", tool_use_id="one", is_error=False)]),
+                   tool_use_result=dict(interrupted=False, stdout="ready", stderr=""))
+        text = dict(type="text", text="done")
+        answer = assistant(text)
+        end = event("result", subtype="success", stop_reason="end_turn", is_error=False, result="done")
+        def parse(*events, reflect=False):
+            data = io.StringIO("\n".join(map(json.dumps, events)))
+            return opus.extract(data, Path.cwd(), sid, reflect)
+        out = parse(event("system", subtype="ui_invalidate"), init, use, ok,
+                    event("system", subtype="thinking_tokens"), answer, end)
+        self.assertEqual((out["commands"], out["succeeded"], out["tools"]), (1, 1, 1))
+        interrupted = dict(ok, tool_use_result=dict(ok["tool_use_result"], interrupted=True))
+        self.assertEqual(parse(init, use, interrupted, answer, end)["succeeded"], 0)
+        denied = dict(tool_name="Bash", tool_use_id="one")
+        notice = event("system", subtype="permission_denied", **denied)
+        failed = event("user", message=dict(content=[dict(type="tool_result", tool_use_id="one", is_error=True)]))
+        self.assertEqual(parse(init, use, notice, failed, answer, dict(end, permission_denials=[denied]))["succeeded"], 0)
+        for events in [(use, notice, ok), (use, notice, failed),
+                       (use, dict(ok, tool_use_result=dict(ok["tool_use_result"], exitCode=False))),
+                       (use, dict(ok, tool_use_result=dict(interrupted=False))),
+                       (assistant(dict(cmd, input={})), ok), (dict(use, parent_tool_use_id="child"), ok),
+                       (use, assistant(dict(cmd, id="two")), dict(ok, message=dict(content=[
+                           ok["message"]["content"][0], dict(ok["message"]["content"][0], tool_use_id="two")])))]:
+            with self.assertRaises(providers.Unavailable):
+                parse(init, *events, answer, end)
+        quiet = dict(init, tools=[])
+        self.assertEqual(parse(quiet, answer, end, reflect=True)["tools"], 0)
+        with self.assertRaises(providers.Unavailable):
+            parse(quiet, use, ok, answer, end, reflect=True)
+        for change in (dict(model="other"), dict(cwd="/"), dict(sandbox_enabled=False),
+                       dict(session_id=str(uuid4())), dict(mcp_servers=["other"]), dict(tools=["Bash"])):
+            with self.assertRaises(providers.Unavailable):
+                parse(dict(init, **change), answer, end)
+        for invalid in [(use,), (ok,), (use, ok, ok), (use, use), (assistant(text, "other"),),
+                        (assistant(dict(cmd, input=dict(run_in_background=True))), ok),
+                        (assistant(dict(cmd, name="Agent")), ok), (end,), (dict(answer, session_id=str(uuid4())),)]:
+            with self.assertRaises(providers.Unavailable):
+                parse(init, *invalid, answer, end)
+        for change in [dict(is_error=True), dict(subtype="error"), dict(permission_denials=["error"])]:
+            with self.assertRaises(providers.Unavailable):
+                parse(init, answer, dict(end, **change))
+
     def test_reject_other_codex_model_on_first_and_resume(self):
         sid = str(uuid4())
         events = [dict(type="thread.started", thread_id=sid), dict(type="turn.started"),
@@ -409,7 +582,7 @@ class ClientTests(unittest.TestCase):
 
     def test_pin_codex_on_resume(self):
         with tempfile.TemporaryDirectory() as root:
-            for model in games.ROTATION[1:]:
+            for model in games.CODEX:
                 for session in (None, str(uuid4())):
                     with patch.object(builder, "_run", return_value={}) as child:
                         out = builder.invoke(Path(root), "build", session, lambda: None, model=model)
@@ -437,6 +610,24 @@ class ClientTests(unittest.TestCase):
                 stream = io.BytesIO(b"".join(json.dumps(r).encode()+b"\n" for r in rows))
                 return games.neon_extract(stream, work, resume, reflect)
             self.assertEqual(parse(init, step, final)["succeeded"], 1)
+            def read(state, path=work.resolve() / 'scratch/verify.mjs', error="file does not exist"):
+                info = dict(name='read_file', parameters=dict(Path=str(path)))
+                if state == 'ERROR':
+                    info['error'] = dict(type='TOOL_ERROR', message=error)
+                return dict(step, step_update=dict(tool, state=state, step_index=2,
+                                                   tool_name='read_file', tool_info=info))
+            active, missing = read('ACTIVE'), read('ERROR')
+            result = parse(init, active, missing, step, final, resume=sid)
+            self.assertEqual((result['succeeded'], result['commands'], result['tools']), (1, 1, 2))
+            self.assertEqual(parse(init, active, missing, final)['succeeded'], 0)
+            for rows in [(missing,), (active, missing, missing), (active, read('ERROR', work / 'other')),
+                         (active, read('ERROR', error='permission denied')),
+                         (read('ACTIVE', '/outside'), read('ERROR', '/outside')),
+                         (dict(step, step_update=dict(tool, state='ERROR')),)]:
+                with self.assertRaises(providers.Unavailable):
+                    parse(init, *rows, final)
+            with self.assertRaises(providers.Unavailable):
+                parse(init, active, missing, final, resume=sid, reflect=True)
             timed = dict(step, step_update=dict(tool, tool_info=dict(
                 output="Duration: 20s\nCommand exited with code 0.\n\nCommand output:\nok")))
             def task(name="manage_task", **params):

@@ -7,15 +7,38 @@ import tempfile
 
 from . import providers
 
-NEON = 'gemini-4-neon-high'
-LABELS = {NEON: 'Gemini 4 Neon High', 'gpt-6.2-sol': 'GPT-6.2 Sol',
+NEON_HIGH = 'gemini-4-neon-high'
+NEON = 'gemini-4-neon-xhigh'
+OPUS = 'claude-opus-5-6'
+CODEX = ('gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6.3-astra')
+GEMINI = (NEON, NEON_HIGH)
+LABELS = {NEON_HIGH: 'Gemini 4 Neon High', NEON: 'Gemini 4 Neon XHigh',
+          OPUS: 'Claude Opus 5.6', 'gpt-6.2-sol': 'GPT-6.2 Sol',
           'gpt-6.1-terra': 'GPT-6.1 Terra', 'gpt-6.3-astra': 'GPT-6.3 Astra'}
-ROTATION = tuple(LABELS)
+# One first choice per provider each round. Only Codex changes models between rounds.
+ROTATION = tuple(model for gpt in CODEX for model in (NEON, gpt, OPUS))
+LEGACY = (NEON_HIGH, *CODEX)
 
 
 def order(turn):
     first = turn % len(ROTATION)
-    return ROTATION[first:] + ROTATION[:first]
+    return tuple(dict.fromkeys(ROTATION[first:] + ROTATION[:first]))
+
+
+def valid_order(choices):
+    """Earlier signed plans remain verifiable, including their exact failover order."""
+    return (any(choices == list(order(i)) for i in range(len(ROTATION)))
+            or any(choices == list(LEGACY[i:] + LEGACY[:i]) for i in range(len(LEGACY))))
+
+
+def advance(turn, model):
+    """Advance from the actual occurrence of the builder, including after failover."""
+    if model == NEON_HIGH:
+        model = NEON
+    for i in range(turn, turn + len(ROTATION)):
+        if ROTATION[i % len(ROTATION)] == model:
+            return (i + 1) % len(ROTATION)
+    raise ValueError('Unknown game builder')
 
 
 DIRECTION = """
@@ -48,7 +71,7 @@ Use synchronous run_command for builds and tests. Do not leave background jobs.
 """
 
 
-def neon_command(work, session, reflect):
+def neon_command(work, session, reflect, model=NEON):
     """Use a private new directory for every turn, including a tool-free reflection."""
     agent = work / '.agents/agents/arcloop-game'
     agent.mkdir(parents=True, mode=0o700)
@@ -59,14 +82,14 @@ def neon_command(work, session, reflect):
         (work / '.agents/hooks.json').write_text(json.dumps(providers._HOOK))
     args = ['agy', '--no-server', '--disable-memory', '--sandbox',
             '--mode', 'plan' if reflect else 'auto', '--settings', json.dumps(settings),
-            '--model', NEON, '--output-format', 'stream-json', '--input-format', 'stream-json']
+            '--model', model, '--output-format', 'stream-json', '--input-format', 'stream-json']
     if not reflect:
         args.append('--disable-slash-commands')
     args += ['--conversation', providers._session(session)] if session else ['--agent', 'arcloop-game']
     return args + ['-p', '']
 
 
-def neon_extract(stream, work, session, reflect):
+def neon_extract(stream, work, session, reflect, model=NEON):
     require = providers._require
     sid = text = None
     commands = succeeded = tools = 0
@@ -82,20 +105,35 @@ def neon_extract(stream, work, session, reflect):
             require(event['event'] == 'init')
             sid = providers._session(event['conversation_id'])
             info = event['init']
-            require((session is None or sid == session) and info['model'] == NEON
+            require((session is None or sid == session) and info['model'] == model
                     and Path(info['cwd']).resolve() == work.resolve()
                     and info.get('agent', 'arcloop-game' if session else None) == 'arcloop-game'
                     and info['permission_mode'] == 'request-review')
         elif event['event'] == 'step_update':
             step = event['step_update']
-            require(step['conversation_id'] == sid and step['state'] in ('ACTIVE', 'DONE'))
+            require(step['conversation_id'] == sid)
             if step['step_type'] in ('user_input', 'system_message', 'agent_response'):
+                require(step['state'] in ('ACTIVE', 'DONE'))
                 continue
             require(not reflect and step['step_type'] == 'tool')
             name = step.get('tool_name')
             index = step['step_index']
-            require(name in _EVENTS and index not in done and pending.get(index, name) == name)
-            if step['state'] == 'DONE':
+            require(name in _EVENTS and index not in done and (index not in pending or pending[index][0] == name))
+            if step['state'] == 'ERROR':
+                # A resumed session can look for a scratch file from its previous turn.
+                # Count the failed read only as tool use. Command evidence is separate.
+                info = step.get('tool_info')
+                require(name == 'read_file' and isinstance(info, dict) and info.get('name') == name
+                        and info.get('error') == {'type': 'TOOL_ERROR', 'message': 'file does not exist'})
+                params = info.get('parameters')
+                require(isinstance(params, dict) and isinstance(params.get('Path'), str)
+                        and pending.get(index) == (name, params))
+                path = Path(params['Path'])
+                require(path.is_absolute() and '..' not in path.parts and work.resolve() in path.parents)
+                del pending[index]
+                done.add(index)
+                tools += 1
+            elif step['state'] == 'DONE':
                 pending.pop(index, None)
                 done.add(index)
                 tools += 1
@@ -119,7 +157,8 @@ def neon_extract(stream, work, session, reflect):
                                 (set(params) == {'Action', 'TaskId'} and params['Action'] in ('status', 'kill')
                                  and params['TaskId'] in local_commands))
             else:
-                pending[index] = name
+                require(step['state'] == 'ACTIVE')
+                pending[index] = (name, step.get('tool_info', {}).get('parameters'))
         else:
             require(event['event'] == 'result')
             result = event['result']
@@ -131,7 +170,7 @@ def neon_extract(stream, work, session, reflect):
     return dict(session=sid, text=text, commands=commands, succeeded=succeeded, tools=tools)
 
 
-def neon(work, prompt, session, guard, reflect, run):
+def neon(work, prompt, session, guard, reflect, run, model):
     with ExitStack() as stack:
         try:
             client = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='game-client-', dir=work.parent)))
@@ -143,9 +182,9 @@ def neon(work, prompt, session, guard, reflect, run):
             providers._require(store.is_dir() and not store.is_symlink())
             (private / '.gemini').mkdir(parents=True)
             (private / '.gemini/antigravity-cli').symlink_to(store, target_is_directory=True)
-            args = neon_command(work, session, reflect)
+            args = neon_command(work, session, reflect, model)
         except OSError as exc:
             raise providers.Unavailable("Game client setup failed") from exc
         data = json.dumps({'event': 'user', 'message': {'content': prompt}}) + '\n'
         return run(work, args, data.encode(), client, {'HOME': str(private)}, guard,
-                   lambda stream: neon_extract(stream, work, session, reflect))
+                   lambda stream: neon_extract(stream, work, session, reflect, model))

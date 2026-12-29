@@ -33,6 +33,14 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    def test_model_roles_share_the_filter(self):
+        for project, role in [("Agent proposals", "Brief &amp; review"), ("Product builds", "Builder")]:
+            tags = dict(project=["ArcLoop", project, "Demo"], model=["Claude Opus 5.6"])
+            links = build.tag_links(dict(tags=tags), "./")
+            self.assertIn(f'aria-label="{role} · Claude Opus 5.6. Filter by model"', links)
+            self.assertIn(f'>{role} · Claude Opus 5.6</a>', links)
+            self.assertIn("?model=Claude+Opus+5.6", links)
+
     def test_proposals_link_to_a_later_build_only(self):
         proposal = dict(tags={"project": ["ArcLoop", "Agent proposals", "Demo"]},
                         cover="loop.svg", date=2, slug="demo", assets={"loop.svg"})

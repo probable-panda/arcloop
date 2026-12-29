@@ -225,7 +225,7 @@ def project_article(c, result):
             "## What the reviewer could verify"]
     if result.get("model"):
         selected = result["model"]
-        verb = "The client confirmed" if selected == game_models.NEON else "The coordinator requested"
+        verb = "The coordinator requested" if selected in game_models.CODEX else "The client confirmed"
         note = f"{verb} {game_models.LABELS[selected]} for implementation."
         if c.get("builders") and selected != c["builders"][0]:
             note += " An earlier client was unavailable. This game started in a fresh workspace."

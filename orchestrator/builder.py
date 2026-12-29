@@ -2,12 +2,14 @@
 import json
 import os
 from pathlib import Path
+import select
+import selectors
 import signal
 import subprocess
 import tempfile
 import time
 
-from . import media, game_models
+from . import media, game_models, opus
 from .providers import Unavailable, _session
 
 REFLECTION = """In this same implementation session reflect on this revision without tools or edits.
@@ -98,14 +100,17 @@ def extract(stream, session, model=None):
 
 
 def invoke(work, prompt, session, guard, *, screenshot=None, model=None):
-    """Guard the process while it works. Keep its temporary home outside the deliverable."""
+    """Guard the process while it works. Keep client state outside the deliverable."""
     guard()
     if model is not None:
         if model not in game_models.LABELS or screenshot is not None:
             raise ValueError("Unexpected game builder")
-        if model == game_models.NEON:
+        if model == game_models.OPUS:
+            return dict(opus.invoke(work, BOUNDARY + "\n" + prompt, session, guard,
+                                    prompt == REFLECTION, _run), model=model)
+        if model in game_models.GEMINI:
             return dict(game_models.neon(work, BOUNDARY + "\n" + prompt, session, guard,
-                                         prompt == REFLECTION, _run), model=model)
+                                         prompt == REFLECTION, _run, model), model=model)
     with tempfile.TemporaryDirectory(prefix="project-home-", dir=work.parent) as client:
         env = {"HOME": client, "CODEX_HOME": str(Path.home() / ".codex"), "PATH": os.environ["PATH"],
                "TMPDIR": str(work / "scratch")}
@@ -131,17 +136,52 @@ def invoke(work, prompt, session, guard, *, screenshot=None, model=None):
         return result
 
 
+def _drain(proc, data, stream, guard):
+    """Drain Claude's pipe to disk, including while sending a long prompt."""
+    check = activity = time.monotonic()
+    with proc.stdin, proc.stdout, selectors.DefaultSelector() as poll:
+        poll.register(proc.stdout, selectors.EVENT_READ)
+        poll.register(proc.stdin, selectors.EVENT_WRITE)
+        while poll.get_map():
+            for ready, _ in poll.select(1):
+                if ready.fileobj is proc.stdin:
+                    count = os.write(ready.fd, data[:select.PIPE_BUF])
+                    data = data[count:]
+                    if not data:
+                        poll.unregister(ready.fd)
+                        proc.stdin.close()
+                else:
+                    chunk = os.read(ready.fd, 65536)
+                    if not chunk:
+                        poll.unregister(ready.fd)
+                        continue
+                    stream.write(chunk)
+                    activity = time.monotonic()
+            now = time.monotonic()
+            if now - check >= 15:
+                guard()
+                check = now
+            if now - activity > 900:
+                raise Unavailable("Unresponsive project client")
+    proc.wait(timeout=15)
+
+
 def _run(work, args, data, client, env, guard, parse):
     """One supervised client process. Never inherit login environment or API keys."""
     env = dict(env, PATH=os.environ["PATH"])
     started = time.monotonic()
     with tempfile.TemporaryFile(dir=client) as stream:
         try:
+            # Claude Code's streaming client can stall before init with file-backed stdout.
+            piped = args[0] == "claude"
             proc = subprocess.Popen(args, cwd=work, env=env, start_new_session=True,
-                                    stdin=subprocess.PIPE, stdout=stream, stderr=subprocess.DEVNULL)
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE if piped else stream,
+                                    stderr=subprocess.DEVNULL)
             try:
                 size, last_event = 0, started
-                while True:
+                if piped:
+                    _drain(proc, data, stream, guard)
+                while not piped:
                     try:
                         proc.communicate(data, timeout=15)
                         break

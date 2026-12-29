@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import stat
+import tempfile
 import time
 from uuid import uuid4
 
@@ -109,7 +110,7 @@ def assignment(c, plan):
         raise Refused("Changed builder assignment")
     if order is not None:
         if (c["previous"] or not is_game(c["name"], c.get("experiment")) or
-                not any(order == list(game_models.order(i)) for i in range(len(game_models.ROTATION)))):
+                not game_models.valid_order(order)):
             raise Refused("Unrecognized game builder order")
         return order
     return [None]
@@ -205,11 +206,17 @@ def snapshot_build(root, built):
     return snapshot
 
 
-def reflect(root, built, invoke, guard):
+def reflect(root, name, built, invoke, guard):
     """An invalid fresh reply is retryable. An altered submission or sealed receipt is not."""
     work = root / built["work"]
     selected = {"model": built["model"]} if "model" in built else {}
-    reply = invoke(work, RETRO, built["session"], guard, **selected)
+    if built.get("model") == game_models.OPUS:
+        # Resume at the same path, but never move the sealed builder's work during reflection.
+        with tempfile.TemporaryDirectory(dir=root) as empty:
+            with game_workspace(root.parent.parent, name, Path(empty), game_models.OPUS) as current:
+                reply = invoke(current, RETRO, built["session"], guard, **selected)
+    else:
+        reply = invoke(work, RETRO, built["session"], guard, **selected)
     check_inputs(work, root / "inputs")
     if key(manifest(work / "product")) != built["digest"]:
         raise Refused("Retrospective altered the implementation")
@@ -373,12 +380,12 @@ def workspace(parent, inputs, source):
 
 @contextmanager
 def game_workspace(home, name, work, model):
-    """Give a resumed Gemini terminal its original path with only the new turn's files.
+    """Give a resumed Gemini or Claude terminal its original path with only the new turn's files.
 
     The coordinator owns the writer lock. No submitted files, receipts, or reviews
     live in this directory. All moves stay on the same volume.
     """
-    if model != game_models.NEON:
+    if model is None or model in game_models.CODEX:
         yield work
         return
     slots = home / "game-workspaces"
@@ -471,6 +478,9 @@ def prior_submission(root, c, reviewer=None, legacy=None):
                 or not last or not findings or findings.get("digest") != last["digest"]
                 or decision.get("id") != current or decision.get("name") != c["name"]
                 or legacy.get(current, decision.get("plan")) != key(plan)
+                or decision.get("plan", key(plan)) != key(plan)
+                or decision["result"].get("model") != last.get("model")
+                or decision["result"].get("digest") != last["digest"]
                 or len(responses) != 1):
             raise Refused("Missing or mismatched prior submission")
         raw = client_receipt(responses[0])
@@ -525,8 +535,8 @@ def submit(home, c, guard, invoke=builder.invoke):
         if is_game(c["name"], c.get("experiment")):
             prompt += game_models.DIRECTION
         if c["previous"]:
-            if last.get("model") == game_models.NEON and last.get("terminal") != key(c["name"]):
-                raise Refused("Earlier Gemini session used a different terminal directory")
+            if last.get("model") and last["model"] not in game_models.CODEX and last.get("terminal") != key(c["name"]):
+                raise Refused("Earlier builder session used a different terminal directory")
             source = root.parent / c["previous"] / last["snapshot"]
             resume = last["session"]
             choices = [last.get("model")]
@@ -573,7 +583,7 @@ def submit(home, c, guard, invoke=builder.invoke):
         built = dict(reply, digest=key(files), work=str(work.relative_to(root)),
                      snapshot=str(snapshot.relative_to(root)), files=len(files), when=now())
         if model:
-            if model == game_models.NEON:
+            if model not in game_models.CODEX:
                 built["terminal"] = key(c["name"])
             built["unavailable"] = skipped
             save(work.parent / "assignment.json", dict(plan=c["plan"], build=key(built), submission=built,
@@ -588,7 +598,7 @@ def submit(home, c, guard, invoke=builder.invoke):
     if retro is None:
         guard()
         save(root / "phase.json", dict(role="retrospective", when=now(), model=built.get("model")))
-        reflect(root, built, invoke, guard)
+        reflect(root, c["name"], built, invoke, guard)
     if review is None:
         guard()
         replies = list((root / "reviewer").glob("*/response.json"))

@@ -170,7 +170,7 @@ class Coordinator:
         if c.get("builders") and c.get("result"):
             # Advance once per original game, from the builder that actually returned a submission.
             selected = c["result"]["model"]
-            state["game_turn"] = (game_models.ROTATION.index(selected) + 1) % len(game_models.ROTATION)
+            state["game_turn"] = game_models.advance(state.get("game_turn", 0), selected)
         save(self.folder / "decision.json", entry)
         ledger[c["name"]] = entry
         state.update(active=None, last_kind="project", product_count=c["serial"], next=0)

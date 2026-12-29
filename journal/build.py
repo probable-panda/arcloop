@@ -135,9 +135,16 @@ def tag_links(post, root):
     for key, values in post['tags'].items():
         for value in values:
             text = ('ArcLoop ' if key == 'workflow' else '') + value
-            if key == 'model' and post['tags']['project'][:2] == ['ArcLoop', 'Product builds']:
-                text = 'Builder · ' + value
-            links.append(f'<a href="{root}?{urlencode({key: value})}" aria-label="Filter by {FIELDS[key]} {escape(value)}">{escape(text)}</a>')
+            label = f'Filter by {FIELDS[key]} {value}'
+            if key == 'model':
+                group = post['tags']['project'][:2]
+                if group == ['ArcLoop', 'Product builds']:
+                    text = 'Builder · ' + value
+                elif group == ['ArcLoop', 'Agent proposals']:
+                    text = 'Brief & review · ' + value
+                if text != value:
+                    label = f'{text}. Filter by model'
+            links.append(f'<a href="{root}?{urlencode({key: value})}" aria-label="{escape(label)}">{escape(text)}</a>')
     return '<div class="tags">' + ''.join(links) + '</div>'
 
 
