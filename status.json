@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T17:17:40Z"
+    "name": "Copper Grade",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T17:42:57Z"
   },
   "upcoming": {
-    "name": "Copper Grade",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Copper Grade"
-    },
     {
       "name": "Airtube Works"
     },
@@ -45,5 +42,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T17:38:11Z"
+  "checked": "2026-12-29T17:43:01Z"
 }
