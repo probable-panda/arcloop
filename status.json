@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Edition Room",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T18:51:39Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T18:58:50Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -20,6 +20,10 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "The Edition Room",
+      "post": "loop-20261229t185139z-p129"
     }
   ],
   "pending": [
@@ -42,5 +46,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T18:58:06Z"
+  "checked": "2026-12-29T18:58:55Z"
 }
