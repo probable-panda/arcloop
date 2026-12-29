@@ -3,7 +3,7 @@
   "current": {
     "name": "Design a new brief",
     "task": "Coverage review",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2026-12-29T18:48:36Z"
   },
   "upcoming": {
@@ -42,5 +42,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T18:50:48Z"
+  "checked": "2026-12-29T18:51:06Z"
 }
