@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Turn Gallery",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T23:07:53Z"
+    "name": "Platformer + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T23:17:05Z"
   },
   "upcoming": {
-    "name": "Platformer + Offline sync",
-    "task": "Workflow trial"
+    "name": "Copper Grade",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -24,6 +24,10 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "The Turn Gallery",
+      "post": "loop-20261229t230753z-p149"
     }
   ],
   "pending": [
@@ -49,5 +53,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T23:16:25Z"
+  "checked": "2026-12-29T23:17:13Z"
 }
