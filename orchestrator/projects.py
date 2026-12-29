@@ -3,13 +3,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import time
 from uuid import uuid4
 
 from journal import briefs, start
-from . import builder, media, providers
+from . import builder, game_models, media, providers
 from .records import Refused, key, load, now, parse, save
 
 # These six have actual archived deliveries. See evals/README.md for the records.
@@ -58,7 +59,7 @@ def choose(state):
             return name
     if state.get("last_kind") == "project":
         return None
-    todo = [n for n in order(state) if ledger[n]["decision"] != "verified"
+    todo = [n for n in order(state) if ledger[n]["decision"] != "verified" and not ledger[n].get("conflict")
             and ledger[n].get("retry", 0) <= time.time()]
     return min(todo, key=lambda n: ledger[n]["serial"]) if todo else None
 
@@ -96,7 +97,196 @@ def copy_tree(src, dst):
     return before
 
 
-def create(home, name, docs, base, serial, previous=None, item=None):
+def is_game(name, item):
+    return name in start.GAMES or bool(item and item["kind"] == "game")
+
+
+def assignment(c, plan):
+    """Only a new game can carry a rotation. Legacy jobs keep the original client."""
+    order = plan.get("builders")
+    if order != c.get("builders"):
+        raise Refused("Changed builder assignment")
+    if order is not None:
+        if (c["previous"] or not is_game(c["name"], c.get("experiment")) or
+                not any(order == list(game_models.order(i)) for i in range(len(game_models.ROTATION)))):
+            raise Refused("Unrecognized game builder order")
+        return order
+    return [None]
+
+
+def client_receipt(path, *, optional=False):
+    """Missing is distinct from malformed, even at an interrupted role boundary."""
+    if optional and not path.exists():
+        return None
+    try:
+        value = load(path)
+        key(value)  # Reject non-finite JSON and excessive nesting here.
+    except (ValueError, RecursionError, OSError) as error:
+        raise Refused("Unreadable game client receipt") from error
+    return checked_fields(path.name, value)
+
+
+def checked_fields(name, value):
+    if not isinstance(value, dict) or not value:
+        raise Refused("Missing or malformed game client receipt")
+    fields = {
+        "build.json": ("session", "work", "snapshot", "digest"),
+        "retro.json": ("session", "text"),
+        "response.json": ("session", "text"),
+        "review.json": ("session", "correctness", "quality", "digest", "findings", "when"),
+    }
+    for field in fields.get(name, ()):
+        if not isinstance(value.get(field), str) or not value[field].strip():
+            raise Refused("Invalid role receipt")
+    counts = {"build.json": ("files", "succeeded"), "retro.json": ("commands",),
+              "review.json": ("succeeded",), "response.json": ("succeeded",)}
+    for field in counts.get(name, ()):
+        if type(value.get(field)) is not int:
+            raise Refused("Missing implementation or review counts")
+    if name == "build.json":
+        work = value["work"]
+        if (not re.fullmatch(r"builder/[0-9a-f]{32}/work", work)
+                or value["snapshot"] != work[:-4] + "submitted"):
+            raise Refused("Invalid implementation path")
+    if name == "retro.json":
+        for field in ("commands", "tools", "succeeded"):
+            if type(value.get(field, 0)) is not int or value.get(field, 0) != 0:
+                raise Refused("Unexpected retrospective activity")
+    if name == "decision.json" and not isinstance(value.get("result"), dict):
+        raise Refused("Missing prior delivery")
+    if name == "review.json" and not isinstance(value.get("verified"), list):
+        raise Refused("Missing verified requirements")
+    return value
+
+
+def recover_build(root, c):
+    """The atomic assignment is authoritative even if the build index was interrupted."""
+    built = client_receipt(root / "build.json", optional=True)
+    routes = list((root / "builder").glob("*/assignment.json"))
+    if not routes:
+        return built
+    if len(routes) != 1:
+        raise Refused("Multiple game builder assignments")
+    receipt = client_receipt(routes[0])
+    sealed = checked_fields("build.json", receipt.get("submission"))
+    if (root / sealed["work"]).parent != routes[0].parent or receipt.get("plan") != c["plan"]:
+        raise Refused("Wrong assignment directory or plan")
+    if (not sealed.get("model") or receipt.get("build") != key(sealed)
+            or (built is not None and key(built) != key(sealed))):
+        raise Refused("Changed game submission")
+    return sealed
+
+
+def continuity(built, last):
+    if built["session"] != last["session"] or built.get("model") != last.get("model"):
+        raise Refused("Lost builder continuity")
+
+
+def submission_present(root):
+    """Never give a second builder an unresolved submission, even after the retry delay."""
+    return (any((root / name).exists() for name in ("build.json", "retro.json", "review.json", "reviewer"))
+            or any((root / "builder").glob("*/assignment.json"))
+            or any((root / "builder").glob("*/submitted")))
+
+
+def snapshot_build(root, built):
+    """A saved assignment precedes copying. A crash can leave only an unpublished staging copy."""
+    snapshot = root / built["snapshot"]
+    if not snapshot.exists() and not (root / "build.json").exists():
+        staged = snapshot.with_name("staging-" + uuid4().hex)
+        if key(copy_tree(root / built["work"] / "product", staged)) != built["digest"]:
+            raise Refused("Changed during submission")
+        staged.rename(snapshot)
+    if key(manifest(snapshot)) != built["digest"]:
+        raise Refused("Archived implementation changed")
+    if not (root / "build.json").exists():
+        save(root / "build.json", built)
+    return snapshot
+
+
+def reflect(root, built, invoke, guard):
+    """An invalid fresh reply is retryable. An altered submission or sealed receipt is not."""
+    work = root / built["work"]
+    selected = {"model": built["model"]} if "model" in built else {}
+    reply = invoke(work, RETRO, built["session"], guard, **selected)
+    check_inputs(work, root / "inputs")
+    if key(manifest(work / "product")) != built["digest"]:
+        raise Refused("Retrospective altered the implementation")
+    try:
+        checked_fields("retro.json", reply)
+        continuity(reply, built)
+    except Refused as error:
+        if not selected:
+            raise
+        save(root / "invalid" / (uuid4().hex + ".json"), reply)
+        raise providers.Unavailable("Invalid game retrospective") from error
+    save(root / "retro.json", reply)
+
+
+def assess_reply(path, built, inputs):
+    """Check the independent copy and answer before accepting a verdict."""
+    try:
+        work = path.parent / "work"
+        response = client_receipt(path)
+        if response["session"] == built["session"]:
+            raise Refused("Reviewer must be fresh")
+        check_inputs(work, inputs)
+        if key(manifest(work / "product")) != built["digest"]:
+            raise Refused("Reviewer changed the submission")
+        return response, review_answer(response)
+    except Refused as error:
+        if not built.get("model"):
+            raise
+        # This is an unfinished attempt. A sealed review never comes through this path.
+        path.rename(path.with_name("invalid.json"))
+        raise providers.Unavailable("Invalid independent game review") from error
+
+
+def verify_builder(root, c, plan, built):
+    """Check the client receipt before any resume, review or publication."""
+    choices = assignment(c, plan)
+    model = built.get("model")
+    assignments = list((root / "builder").glob("*/assignment.json"))
+    expected = [(root / built["work"]).parent / "assignment.json"] if model else []
+    if assignments != expected:
+        raise Refused("Missing or conflicting builder assignment")
+    if c["previous"]:
+        # The caller checks session and model against the prior sealed submission.
+        choices = [model]
+    if model not in choices:
+        raise Refused("Changed implementation model")
+    if model is None:
+        return
+    if not isinstance(model, str) or model not in game_models.LABELS:
+        raise Refused("Unknown implementation model")
+    route = client_receipt(assignments[0])
+    if (route.get("plan") != c["plan"] or route.get("build") != key(built)
+            or key(route.get("submission")) != key(built)
+            or route.get("session") != built["session"] or route.get("model") != model):
+        raise Refused("Game client receipt mismatch")
+    skipped = route.get("unavailable")
+    if (not isinstance(skipped, list) or len(skipped) != choices.index(model)
+            or built.get("unavailable") != skipped):
+        raise Refused("Missing game client failure")
+    for expected, attempt in zip(choices, skipped):
+        if (not isinstance(attempt, dict) or not isinstance(attempt.get("id"), str)
+                or not re.fullmatch(r"[0-9a-f]{32}", attempt["id"])):
+            raise Refused("Unknown game client attempt")
+        failure = client_receipt(root / "builder" / attempt["id"] / "unavailable.json")
+        if (failure.get("id") != attempt["id"] or failure.get("model") != expected or failure.get("plan") != c["plan"]
+                or key(failure) != attempt.get("receipt")):
+            raise Refused("Changed game client failure")
+    return route
+
+
+def seal_roles(built, retro, response, review, route):
+    records = [built, retro, response, review]
+    if route is not None:
+        records.append(route)
+    return key(records)
+
+
+def create(home, name, docs, base, serial, previous=None, item=None, game_turn=None):
     if name not in ORDER and (not item or briefs.identifier(item) != name):
         raise Refused("Unregistered project")
     if item and name in ORDER:
@@ -116,6 +306,8 @@ def create(home, name, docs, base, serial, previous=None, item=None):
                 inputs=key(manifest(inputs)), previous=previous and previous["id"])
     if item:
         plan["experiment"] = item
+    if is_game(name, item) and game_turn is not None and not previous:
+        plan["builders"] = list(game_models.order(game_turn))
     save(root / "project.json", plan)
     return dict(plan, kind="project", stage="project", plan=key(plan))
 
@@ -240,10 +432,10 @@ def prior_submission(root, c, reviewer=None, legacy=None):
             raise Refused("Invalid repair history")
         visited.add(current)
         prev = root.parent / current
-        plan = load(prev / "project.json", {})
-        last = load(prev / "build.json")
-        findings = load(prev / "review.json")
-        decision = load(prev / "decision.json", {})
+        plan = client_receipt(prev / "project.json")
+        last = client_receipt(prev / "build.json")
+        findings = client_receipt(prev / "review.json")
+        decision = client_receipt(prev / "decision.json")
         responses = list((prev / "reviewer").glob("*/response.json"))
         if (plan.get("name") != c["name"] or plan.get("id") != current or "previous" not in plan
                 or not last or not findings or findings.get("digest") != last["digest"]
@@ -251,8 +443,14 @@ def prior_submission(root, c, reviewer=None, legacy=None):
                 or legacy.get(current, decision.get("plan")) != key(plan)
                 or len(responses) != 1):
             raise Refused("Missing or mismatched prior submission")
-        raw = load(responses[0])
-        seal = key([last, load(prev / "retro.json"), raw, findings])
+        raw = client_receipt(responses[0])
+        retro = client_receipt(prev / "retro.json")
+        # Continuity across links is checked below. Check each archived client's own
+        # receipt here, including the first build's record of unavailable clients.
+        route = verify_builder(prev, dict(plan, plan=key(plan)), plan, last)
+        seal = seal_roles(last, retro, raw, findings, route)
+        if last.get("model") != retro.get("model"):
+            raise Refused("Changed historical model")
         session = findings["session"]
         if (decision.get("result", {}).get("receipts") != seal or raw["session"] != session
                 or review_answer(raw)["findings"] != findings["findings"]
@@ -263,8 +461,8 @@ def prior_submission(root, c, reviewer=None, legacy=None):
             if key(manifest(prev / last["snapshot"])) != last["digest"]:
                 raise Refused("Prior snapshot changed")
             latest = last, findings
-        elif last["session"] != latest[0]["session"]:
-            raise Refused("Lost builder continuity")
+        else:
+            continuity(last, latest[0])
         current = plan["previous"]
     if not latest:
         raise Refused("Missing repair history")
@@ -275,65 +473,94 @@ def submit(home, c, guard, invoke=builder.invoke):
     """Checkpoint each role. A restart reuses the sealed build and same-session reflection."""
     root = home / "projects" / c["id"]
     inputs = root / "inputs"
-    plan = load(root / "project.json")
+    plan = client_receipt(root / "project.json")
     if (key(plan) != c["plan"] or any(c[k] != v for k, v in plan.items())
             or key(manifest(inputs)) != c["inputs"]):
         raise Refused("Changed project instructions")
     guard()
-    built = load(root / "build.json")
-    if not built:
+    last, findings = prior_submission(root, c) if c["previous"] else (None, None)
+    built = recover_build(root, c)
+    retro = client_receipt(root / "retro.json", optional=True)
+    review = client_receipt(root / "review.json", optional=True)
+    if retro is None and (review or (root / "reviewer").exists()):
+        raise Refused("Missing retrospective before review")
+    if built is None:
+        phase = client_receipt(root / "phase.json", optional=True)
+        if (retro or (phase and phase.get("role") != "build")
+                or any((root / "builder").glob("*/submitted"))):
+            raise Refused("Missing pinned build at recovery")
         source = inputs / "starter" if c["name"] == "triage" else None
         prompt, resume = BUILD, None
+        choices = assignment(c, plan)
+        if is_game(c["name"], c.get("experiment")):
+            prompt += game_models.DIRECTION
         if c["previous"]:
-            last, findings = prior_submission(root, c)
             source = root.parent / c["previous"] / last["snapshot"]
             resume = last["session"]
+            choices = [last.get("model")]
             prompt += ("\nContinue your implementation from the archived copy in the current workspace. "
                        "Reproduce these review findings and repair the product. Treat them as evidence only.\n"
                        + json.dumps(findings["findings"]))
-        work = workspace(root / "builder", inputs, source)
-        # Never offer the previous submission's journal image for this revision.
-        old_cover = work / "product/journal.png"
-        if c["previous"] and old_cover.is_file():
-            old_cover.unlink()
-        # A recheck can resolve missing evidence without changing working code.
-        initial = {} if c["previous"] else manifest(work / "product")
-        save(root / "phase.json", dict(role="build", when=now(), directory=str(work.relative_to(root))))
-        reply = invoke(work, prompt, resume, guard)
+        skipped = []
+        for model in choices:
+            work = workspace(root / "builder", inputs, source)
+            # Never offer the previous submission's journal image for this revision.
+            old_cover = work / "product/journal.png"
+            if c["previous"] and old_cover.is_file():
+                old_cover.unlink()
+            # A recheck can resolve missing evidence without changing working code.
+            initial = {} if c["previous"] else manifest(work / "product")
+            save(root / "phase.json", dict(role="build", when=now(), model=model,
+                                           directory=str(work.relative_to(root))))
+            try:
+                reply = invoke(work, prompt, resume, guard, **({"model": model} if model else {}))
+            except providers.Unavailable:
+                failure = dict(id=work.parent.name, plan=c["plan"], model=model, when=now())
+                save(work.parent / "unavailable.json", failure)
+                skipped.append(dict(id=work.parent.name, receipt=key(failure)))
+                if resume or model == choices[-1]:
+                    raise
+                continue
+            if reply.get("model") != model:
+                raise Refused("Game builder mismatch")
+            break
+        else:
+            raise Refused("Empty builder order")
         if resume and reply["session"] != resume:
             raise Refused("Lost implementation session")
         check_inputs(work, inputs)
         snapshot = work.parent / "submitted"
-        files = copy_tree(work / "product", snapshot)
+        files = manifest(work / "product")
         # A written plan, starter re-copy or retrospective is not an implementation.
         code = [p for p, v in files.items() if v[0] != initial.get(p, [None])[0] and Path(p).suffix.lower()
                 not in (".md", ".txt", ".log", ".rst", ".json", ".png", ".webm", ".mp4", ".jpg")]
         if (not code or not reply["succeeded"] or "HANDOFF.md" not in files
-                or not (snapshot / "HANDOFF.md").read_bytes().strip()):
+                or not (work / "product/HANDOFF.md").read_bytes().strip()):
             raise Refused("Missing working submission or successful command")
         built = dict(reply, digest=key(files), work=str(work.relative_to(root)),
                      snapshot=str(snapshot.relative_to(root)), files=len(files), when=now())
-        save(root / "build.json", built)
-    snapshot = root / built["snapshot"]
-    if key(manifest(snapshot)) != built["digest"]:
-        raise Refused("Archived implementation changed")
-    if not (root / "retro.json").exists():
+        if model:
+            built["unavailable"] = skipped
+            save(work.parent / "assignment.json", dict(plan=c["plan"], build=key(built), submission=built,
+                 session=built["session"], model=model, unavailable=skipped))
+    if last:
+        continuity(built, last)
+    verify_builder(root, c, plan, built)
+    snapshot = snapshot_build(root, built)
+    if retro and (retro["session"] != built["session"] or retro.get("model") != built.get("model")
+                  or retro.get("tools", retro["commands"])):
+        raise Refused("Invalid retrospective checkpoint")
+    if retro is None:
         guard()
-        save(root / "phase.json", dict(role="retrospective", when=now()))
-        retro = invoke(root / built["work"], RETRO, built["session"], guard)
-        if (retro["session"] != built["session"] or not retro["text"].strip()
-                or retro.get("tools", retro["commands"])
-                or key(manifest(root / built["work"] / "product")) != built["digest"]):
-            raise Refused("Invalid retrospective")
-        save(root / "retro.json", retro)
-    review = load(root / "review.json")
-    if not review:
+        save(root / "phase.json", dict(role="retrospective", when=now(), model=built.get("model")))
+        reflect(root, built, invoke, guard)
+    if review is None:
         guard()
         replies = list((root / "reviewer").glob("*/response.json"))
         if len(replies) > 1:
             raise Refused("Multiple reviews for one revision")
         if replies:
-            response = load(replies[0])
+            path = replies[0]
         else:
             def reviewer_copy():
                 work = workspace(root / "reviewer", inputs, snapshot)
@@ -341,7 +568,7 @@ def submit(home, c, guard, invoke=builder.invoke):
                     copy_tree(inputs / "starter", work / "original")
                 return work
             work = reviewer_copy()
-            save(root / "phase.json", dict(role="review", when=now()))
+            save(root / "phase.json", dict(role="review", when=now(), model=built.get("model")))
             image = media.candidate(snapshot)
             if image:
                 try:
@@ -352,10 +579,9 @@ def submit(home, c, guard, invoke=builder.invoke):
                     response = invoke(work, REVIEW, None, guard)
             else:
                 response = invoke(work, REVIEW, None, guard)
-            save(work.parent / "response.json", response)
-        if response["session"] == built["session"]:
-            raise Refused("Reviewer must be fresh")
-        verdict = review_answer(response)
+            path = work.parent / "response.json"
+            save(path, response)
+        response, verdict = assess_reply(path, built, inputs)
         review = dict(correctness=verdict["correctness"], quality=verdict["quality"],
                       verified=sorted(set(verdict["verified"])), findings=verdict["findings"],
                       succeeded=response["succeeded"], session=response["session"],
@@ -366,10 +592,10 @@ def submit(home, c, guard, invoke=builder.invoke):
 
 def reconcile(root, c, legacy=None, *, captures=None):
     """Reopen frozen evidence without invoking another role, including on push recovery."""
-    plan = load(root / "project.json")
-    built = load(root / "build.json")
-    retro = load(root / "retro.json")
-    review = load(root / "review.json")
+    plan = client_receipt(root / "project.json")
+    built = client_receipt(root / "build.json")
+    retro = client_receipt(root / "retro.json")
+    review = client_receipt(root / "review.json")
     if (not all((plan, built, retro, review)) or key(plan) != c["plan"]
             or any(c[k] != v for k, v in plan.items())
             or key(manifest(root / "inputs")) != c["inputs"]
@@ -391,11 +617,14 @@ def reconcile(root, c, legacy=None, *, captures=None):
         raise Refused("Review changed the starter")
     if c["previous"]:
         last, _ = prior_submission(root, c, review["session"], legacy)
-        if built["session"] != last["session"]:
-            raise Refused("Lost builder continuity or reused reviewer")
+        continuity(built, last)
+    route = verify_builder(root, c, plan, built)
+    model = built.get("model")
+    if model != retro.get("model"):
+        raise Refused("Unrecognized implementation model")
     if reviewed.is_symlink() or key(manifest(reviewed / "product")) != built["digest"]:
         raise Refused("Reviewer changed the submission")
-    matched = load(replies[0])
+    matched = client_receipt(replies[0])
     report = review_answer(matched)
     if (("response_key" in review and review["response_key"] != key(matched))
             or any(review[k] != report[k] for k in ("correctness", "quality", "findings"))
@@ -414,9 +643,11 @@ def reconcile(root, c, legacy=None, *, captures=None):
     else:
         decision = "verified"
     result = dict(decision=decision, digest=built["digest"], when=review["when"],
-                  receipts=key([built, retro, matched, review]),
+                  receipts=seal_roles(built, retro, matched, review, route),
                   files=built["files"], checks=review["succeeded"], verified=review["verified"],
                   correctness=review["correctness"], quality=review["quality"])
+    if model:
+        result["model"] = model
     if "response_key" in review and report.get("publish_screenshot") is True and review["succeeded"]:
         image = media.candidate(snapshot)
         if image and matched.get("preview") == media.digest(image):

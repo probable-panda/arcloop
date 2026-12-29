@@ -73,9 +73,9 @@ class PublishTests(unittest.TestCase):
         self.preview = media.digest(png())
         self.agent.build = self.invoke
 
-    def invoke(self, work, prompt, session, guard, *, screenshot=None):
-        response = self.pipe.invoke(work, prompt, session, guard)
-        if prompt == projects.BUILD:
+    def invoke(self, work, prompt, session, guard, *, screenshot=None, model=None):
+        response = self.pipe.invoke(work, prompt, session, guard, model=model)
+        if prompt.startswith(projects.BUILD):
             (work/"product/journal.png").write_bytes(self.input)
         if prompt == projects.REVIEW:
             if screenshot:
@@ -126,7 +126,7 @@ class PublishTests(unittest.TestCase):
                 raise providers.Unavailable("No vision")
             if args[1] == projects.REVIEW:
                 self.assertFalse(marker.exists())
-            return self.invoke(*args)
+            return self.invoke(*args, **kwargs)
         self.agent.build = retry
         self.assertEqual(self.agent.tick(), "verified")
         self.assertEqual(len(self.agent.repo.changed(self.pipe.fixture.base, self.agent.repo.head())), 1)
@@ -163,9 +163,9 @@ class PublishTests(unittest.TestCase):
         self.pipe.quality = "PASS"
         fixture = self.pipe.fixture
         revision = projects.create(self.pipe.home, projects.ORDER[0], fixture.docs, fixture.base, 2, old)
-        def repair(work, prompt, session, guard):
+        def repair(work, prompt, session, guard, **kwargs):
             self.assertFalse((work / "product/journal.png").exists())
-            return self.pipe.invoke(work, prompt, session, guard)
+            return self.pipe.invoke(work, prompt, session, guard, **kwargs)
         result = projects.submit(self.pipe.home, revision, self.agent.guard, repair)
         self.assertNotIn("screenshot", result)
         self.assertEqual(saved.read_bytes(), self.input)

@@ -8,7 +8,7 @@ from urllib import request, error
 from xml.etree import ElementTree
 
 from journal import build, start
-from . import media, replay
+from . import game_models, media, replay
 from .exercises import TOPICS
 
 LABELS = {"codex": "Codex (version unknown)", "claude": "Claude (version unknown)",
@@ -214,6 +214,8 @@ def project_article(c, result):
                 published=result["when"],
                 cover="loop.svg", alt="The ArcLoop mark", workflow=c["base"][:10],
                 models=[LABELS["codex"]])
+    if result.get("model"):
+        meta["models"] = [game_models.LABELS[result["model"]]]
     if result.get("screenshot"):
         meta.update(cover="loop-" + c["id"] + ".png", alt=f"{project} running in the reviewed build")
     body = [json.dumps(meta, indent=2, ensure_ascii=False),
@@ -221,6 +223,13 @@ def project_article(c, result):
             f"We saved {result['files']} files, asked the builder to reflect in the same session "
             "and gave a new reviewer a clean copy.",
             "## What the reviewer could verify"]
+    if result.get("model"):
+        selected = result["model"]
+        verb = "The client confirmed" if selected == game_models.NEON else "The coordinator requested"
+        note = f"{verb} {game_models.LABELS[selected]} for implementation."
+        if c.get("builders") and selected != c["builders"][0]:
+            note += " An earlier client was unavailable. This game started in a fresh workspace."
+        body.insert(1, note)
     for i in range(1, 6):
         label = labels[i-1] if labels else f"Requirement {i}"
         status = "Verified" if result["checks"] and i in result["verified"] else "Still open"

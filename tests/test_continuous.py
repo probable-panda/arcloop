@@ -24,7 +24,7 @@ class Pipeline(unittest.TestCase):
         self.agent.build = self.invoke
         self.home = self.fixture.home
 
-    def invoke(self, work, prompt, sid, guard):
+    def invoke(self, work, prompt, sid, guard, *, model=None):
         guard()
         name = "review" if prompt == projects.REVIEW else "retro" if prompt == projects.RETRO else "build"
         result = sid or str(uuid4())
@@ -40,7 +40,7 @@ class Pipeline(unittest.TestCase):
             text = json.dumps(dict(correctness="PASS", quality=self.quality,
                                    verified=[1, 2, 3, 4, 5], findings="private findings"))
         n = int(name != "retro")
-        return dict(session=result, text=text, succeeded=n, commands=n, seconds=2)
+        return dict(session=result, text=text, succeeded=n, commands=n, seconds=2, **({"model": model} if model else {}))
 
     def create(self):
         return projects.create(self.home, projects.ORDER[0], self.fixture.docs, self.fixture.base, 1)
@@ -156,7 +156,7 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(self.fixture.store.head(), tip)
 
     def test_provider_delay_preserves_project_and_other_work(self):
-        self.agent.build = lambda *a: (_ for _ in ()).throw(providers.Unavailable())
+        self.agent.build = lambda *a, **kwargs: (_ for _ in ()).throw(providers.Unavailable())
         self.assertEqual(self.agent.tick(), "provider-delay")
         parked = self.agent.state["parked"]
         self.fixture.tie = True
@@ -171,7 +171,7 @@ class Pipeline(unittest.TestCase):
         c = self.create()
         def missing(work, prompt, session, guard):
             out = self.invoke(work, prompt, session, guard)
-            if prompt == projects.BUILD:
+            if prompt.startswith(projects.BUILD):
                 (work / "product/core.py").unlink()
             return out
         with self.assertRaises(records.Refused):

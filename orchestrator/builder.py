@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import time
 
-from . import media
+from . import media, game_models
 from .providers import Unavailable, _session
 
 REFLECTION = """In this same implementation session reflect on this revision without tools or edits.
@@ -44,7 +44,7 @@ def command(session, reflect=False):
     return args + ["-"]
 
 
-def extract(stream, session):
+def extract(stream, session, model=None):
     sid = message = None
     success = commands = tools = 0
     started = completed = False
@@ -55,6 +55,8 @@ def extract(stream, session):
             continue
         event = json.loads(line)
         kind = event["type"]
+        if model is not None and event.get("model") not in (None, model):
+            raise Unavailable("Unexpected implementation model")
         if completed or event.get("error") or event.get("is_error") or kind in ("error", "turn.failed"):
             raise Unavailable("Unexpected event or failed turn")
         if kind == "thread.started":
@@ -95,13 +97,21 @@ def extract(stream, session):
     return dict(session=sid, text=message, commands=commands, tools=tools, succeeded=success)
 
 
-def invoke(work, prompt, session, guard, *, screenshot=None):
+def invoke(work, prompt, session, guard, *, screenshot=None, model=None):
     """Guard the process while it works. Keep its temporary home outside the deliverable."""
     guard()
+    if model is not None:
+        if model not in game_models.LABELS or screenshot is not None:
+            raise ValueError("Unexpected game builder")
+        if model == game_models.NEON:
+            return dict(game_models.neon(work, BOUNDARY + "\n" + prompt, session, guard,
+                                         prompt == REFLECTION, _run), model=model)
     with tempfile.TemporaryDirectory(prefix="project-home-", dir=work.parent) as client:
         env = {"HOME": client, "CODEX_HOME": str(Path.home() / ".codex"), "PATH": os.environ["PATH"],
                "TMPDIR": str(work / "scratch")}
         args = command(session, prompt == REFLECTION)
+        if model:
+            args[2:2] = ["--model", model]
         if screenshot is not None:
             preview = Path(client) / "review.png"
             preview.write_bytes(screenshot)
@@ -112,38 +122,46 @@ def invoke(work, prompt, session, guard, *, screenshot=None):
         values = ", ".join(k+"="+json.dumps(v) for k, v in shell.items())
         # Resume otherwise restores the session's original cwd over the process cwd.
         args[2:2] = ["--cd", str(work.resolve()), "-c", "shell_environment_policy.set={" + values + "}"]
-        started = time.monotonic()
-        with tempfile.TemporaryFile(dir=client) as stream:
+        result = _run(work, args, (BOUNDARY + "\n" + prompt).encode(), client,
+                      env, guard, lambda stream: extract(stream, session, model))
+        if screenshot is not None:
+            result["preview"] = media.digest(screenshot)
+        if model:
+            result["model"] = model
+        return result
+
+
+def _run(work, args, data, client, env, guard, parse):
+    """One supervised client process. Never inherit login environment or API keys."""
+    env = dict(env, PATH=os.environ["PATH"])
+    started = time.monotonic()
+    with tempfile.TemporaryFile(dir=client) as stream:
+        try:
+            proc = subprocess.Popen(args, cwd=work, env=env, start_new_session=True,
+                                    stdin=subprocess.PIPE, stdout=stream, stderr=subprocess.DEVNULL)
             try:
-                proc = subprocess.Popen(args, cwd=work, env=env, start_new_session=True,
-                                        stdin=subprocess.PIPE, stdout=stream, stderr=subprocess.DEVNULL)
-                try:
-                    data = (BOUNDARY + "\n" + prompt).encode()
-                    size, last_event = 0, started
-                    while True:
-                        try:
-                            proc.communicate(data, timeout=15)
-                            break
-                        except subprocess.TimeoutExpired:
-                            data = None
-                            guard()
-                            current = os.fstat(stream.fileno()).st_size
-                            if current != size:
-                                size, last_event = current, time.monotonic()
-                            if time.monotonic() - last_event > 900:
-                                raise Unavailable("Unresponsive project client")
-                    if proc.returncode:
-                        raise Unavailable("Project client unavailable")
-                finally:
+                size, last_event = 0, started
+                while True:
                     try:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
-                    proc.wait(timeout=5)
-                stream.seek(0)
-                result = extract(stream, session)
-                if screenshot is not None:
-                    result["preview"] = media.digest(screenshot)
-                return dict(result, seconds=round(time.monotonic()-started, 1))
-            except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
-                raise Unavailable("Project client error") from exc
+                        proc.communicate(data, timeout=15)
+                        break
+                    except subprocess.TimeoutExpired:
+                        data = None
+                        guard()
+                        current = os.fstat(stream.fileno()).st_size
+                        if current != size:
+                            size, last_event = current, time.monotonic()
+                        if time.monotonic() - last_event > 900:
+                            raise Unavailable("Unresponsive project client")
+                if proc.returncode:
+                    raise Unavailable("Project client unavailable")
+            finally:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait(timeout=5)
+            stream.seek(0)
+            return dict(parse(stream), seconds=round(time.monotonic()-started, 1))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.TimeoutExpired) as exc:
+            raise Unavailable("Project client error") from exc

@@ -45,5 +45,10 @@ async function test() {
   await ids.refresh.click();
   assert.equal(ids.live.dataset.state, 'live');
   assert(ids.notice.hidden);
+  primary = sample(-1);
+  primary.current.task = 'Repair';
+  primary.current.builder = 'Gemini 4 Neon High';
+  await ids.refresh.click();
+  assert.equal(ids.phase.textContent, 'Repairing · Builder Gemini 4 Neon High');
 }
 test().catch(error => { console.error(error); process.exitCode = 1; });

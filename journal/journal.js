@@ -29,7 +29,8 @@
         (label(value.post) && /^loop-\d{8}t\d{6}z-p\d+$/.test(value.post))));
     return data && data.version === 1 && date(data.checked) &&
       (data.waiting === null || label(data.waiting)) && item(data.upcoming) &&
-      (data.current === null || (item(data.current) && label(data.current.phase) && date(data.current.started))) &&
+      (data.current === null || (item(data.current) && label(data.current.phase) && date(data.current.started) &&
+        (data.current.builder === undefined || label(data.current.builder)))) &&
       list(data.repairs) && list(data.pending);
   }
 
@@ -54,7 +55,8 @@
     el('current').textContent = subject;
     let action = current?.phase;
     if (action === 'Building') action = current.task === 'Repair' ? 'Repairing' : 'Building first version';
-    el('phase').textContent = [action, platform].filter(Boolean).join(' · ');
+    const builder = current?.builder && 'Builder ' + current.builder;
+    el('phase').textContent = [action, platform, builder].filter(Boolean).join(' · ');
     start = current && document.createElement('time');
     if (start) {
       start.dateTime = current.started;

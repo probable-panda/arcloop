@@ -6,7 +6,7 @@ import time
 import traceback
 
 from journal import briefs
-from . import projects, proposals, providers, public, replay, status, trial
+from . import game_models, projects, proposals, providers, public, replay, status, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
@@ -115,7 +115,8 @@ class Coordinator:
             raise Paused()
         self.state["active"] = projects.create(self.home, name, self.method(tip), tip,
                                               self.state.get("product_count", 0) + 1,
-                                              {"id": prior} if prior else None, item)
+                                              {"id": prior} if prior else None, item,
+                                              game_turn=self.state.get("game_turn", 0))
         self.checkpoint()
 
     def product(self, tip):
@@ -159,9 +160,17 @@ class Coordinator:
         if decision in ("blocked", "incomplete"):
             # Retry a missing platform or an invalid delivery later. Other work continues now.
             entry["retry"] = time.time() + 3600
+        if (decision == "incomplete" and projects.is_game(c["name"], c.get("experiment"))
+                and projects.submission_present(self.folder)):
+            # Keep disputed evidence visible for inspection. Other briefs can still run.
+            entry.update(conflict=True, submitted=True)
         if c.get("result"):
             entry["result"] = c["result"]
             entry["last_review"] = c["id"]
+        if c.get("builders") and c.get("result"):
+            # Advance once per original game, from the builder that actually returned a submission.
+            selected = c["result"]["model"]
+            state["game_turn"] = (game_models.ROTATION.index(selected) + 1) % len(game_models.ROTATION)
         save(self.folder / "decision.json", entry)
         ledger[c["name"]] = entry
         state.update(active=None, last_kind="project", product_count=c["serial"], next=0)

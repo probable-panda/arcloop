@@ -5,7 +5,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from . import projects, proposals, public, trial
+from . import game_models, projects, proposals, public, trial
 from .records import load, now, save, lock
 from .release import Store
 
@@ -66,6 +66,7 @@ def snapshot(home, enabled, waiting=None):
     project = active.get("kind") == "project"
     stage = active.get("stage")
     current = None
+    model = None
     if active:
         started = active["started"]
         stamp(started)
@@ -77,6 +78,9 @@ def snapshot(home, enabled, waiting=None):
                     raise ValueError("Invalid project")
                 phase = load(home / "projects" / active["id"] / "phase.json", {})
                 stage = phase.get("role", "build")
+                model = phase.get("model")
+            else:
+                model = active.get("result", {}).get("model")
         elif active.get("kind") == "brief":
             name, task = "Design a new brief", "Coverage review"
             if stage == "trial":
@@ -84,6 +88,8 @@ def snapshot(home, enabled, waiting=None):
         else:
             name, task = comparison(active["topics"]), "Workflow trial"
         current = dict(name=name, task=task, phase=PHASES[stage], started=started)
+        if isinstance(model, str) and model in game_models.LABELS:
+            current["builder"] = game_models.LABELS[model]
     repairs, open_checks = [], []
     for key, entry in sorted(state.get("products", {}).items(), key=lambda pair: pair[1]["serial"]):
         if key == active.get("name") or entry["decision"] == "verified":
