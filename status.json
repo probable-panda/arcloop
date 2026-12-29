@@ -1,14 +1,15 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Checking publication",
-    "started": "2026-12-29T21:06:01Z"
+    "name": "Camber Span",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-29T21:11:15Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -46,5 +47,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T21:10:31Z"
+  "checked": "2026-12-29T21:11:19Z"
 }
