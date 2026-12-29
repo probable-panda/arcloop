@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Inventory + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T19:32:47Z"
+    "name": "A systems language for agents",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T19:35:32Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -35,9 +35,6 @@
   ],
   "pending": [
     {
-      "name": "A systems language for agents"
-    },
-    {
       "name": "Copper Grade"
     },
     {
@@ -50,5 +47,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T19:33:05Z"
+  "checked": "2026-12-29T19:35:40Z"
 }
