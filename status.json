@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Drafting and reviewing",
-    "started": "2026-12-29T20:10:26Z"
+    "name": "Copper Grade",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T20:11:04Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Platformer + Cargo recovery",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -32,9 +32,6 @@
   ],
   "pending": [
     {
-      "name": "Copper Grade"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -50,5 +47,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T20:10:40Z"
+  "checked": "2026-12-29T20:11:13Z"
 }
