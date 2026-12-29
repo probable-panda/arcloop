@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T17:12:44Z"
+    "name": "Cargo recovery + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T17:17:40Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Copper Grade",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -23,6 +23,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
   "pending": [
@@ -42,5 +45,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T17:15:44Z"
+  "checked": "2026-12-29T17:17:48Z"
 }
