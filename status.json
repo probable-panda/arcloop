@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T13:22:09Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T13:26:30Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Apogee Tether",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -46,7 +46,10 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T13:24:29Z"
+  "checked": "2026-12-29T13:26:33Z"
 }
