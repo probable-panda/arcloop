@@ -3,7 +3,7 @@
   "current": {
     "name": "Design a new brief",
     "task": "Coverage review",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2026-12-29T10:27:38Z"
   },
   "upcoming": {
@@ -40,5 +40,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:31:46Z"
+  "checked": "2026-12-29T10:32:04Z"
 }
