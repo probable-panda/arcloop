@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T22:38:30Z",
-    "builder": "Gemini 4 Neon High"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T22:44:41Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -22,6 +21,9 @@
     },
     {
       "name": "The Public Copy"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -47,5 +49,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T22:41:57Z"
+  "checked": "2026-12-29T22:44:47Z"
 }
