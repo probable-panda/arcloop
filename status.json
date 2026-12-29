@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T14:19:53Z"
+    "name": "A systems language for agents",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T14:22:10Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -32,9 +32,6 @@
   ],
   "pending": [
     {
-      "name": "A systems language for agents"
-    },
-    {
       "name": "Compare drafts · macOS"
     },
     {
@@ -50,5 +47,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T14:20:02Z"
+  "checked": "2026-12-29T14:22:21Z"
 }
