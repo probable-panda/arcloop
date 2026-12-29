@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Checking publication",
-    "started": "2026-12-29T11:17:25Z"
+    "name": "The Last Echo",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-29T11:20:08Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -44,5 +44,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T11:19:36Z"
+  "checked": "2026-12-29T11:20:09Z"
 }
