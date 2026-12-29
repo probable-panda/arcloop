@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T03:42:38Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T03:48:57Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -18,6 +18,9 @@
     },
     {
       "name": "The Second Copy"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -37,5 +40,5 @@
       "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-29T03:46:15Z"
+  "checked": "2026-12-29T03:49:05Z"
 }
