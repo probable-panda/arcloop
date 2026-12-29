@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T06:31:18Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T06:33:24Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -24,9 +24,6 @@
   ],
   "pending": [
     {
-      "name": "Frame-by-frame animation · iPad"
-    },
-    {
       "name": "Field inspection · mobile"
     },
     {
@@ -36,5 +33,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T06:31:31Z"
+  "checked": "2026-12-29T06:33:35Z"
 }
