@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Drafting and reviewing",
-    "started": "2026-12-29T05:08:57Z"
+    "name": "Under the Varnish",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T05:09:47Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Under the Varnish",
-      "post": "loop-20261229t030832z-p69"
-    },
     {
       "name": "The Second Copy"
     },
@@ -40,5 +36,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T05:08:59Z"
+  "checked": "2026-12-29T05:09:48Z"
 }
