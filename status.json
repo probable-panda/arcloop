@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T15:08:38Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T15:14:00Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Copper Grade",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -48,7 +48,10 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T15:11:21Z"
+  "checked": "2026-12-29T15:14:10Z"
 }
