@@ -1,0 +1,16 @@
+{
+  "gap": "Tidekeepers and Reeds of the Drowned Light reached all five checks yet remained blocked. The record leaves open whether a decision survives every explanation of incomplete evidence. A plausible reconstruction can hide a rare dangerous alternative, and contradictory readings can make an empty set of possibilities look safe.",
+  "goal": "Give a foundry technician a local Mac workbench for locating hidden voids in synthetic castings from line scans. Decide where a bore can safely pass, choose the next scan to resolve uncertainty and recover when a faulty reading makes the evidence impossible.",
+  "hypothesis": "Keeping all feasible explanations through each decision will prevent false clearance when evidence is incomplete or contradictory. Measure the number of unsafe or impossible cases cleared, safe cases blocked and scan group counts that disagree with exhaustive enumeration on small castings.",
+  "kind": "software",
+  "requirements": [
+    "Open a synthetic casting with a square grid of up to six cells per side. Each cell is solid or contains one void. Enter exact void counts for rows, columns and either diagonal direction. Keep the simulated interior concealed until the inspection closes.",
+    "Show the exact number of distinct interiors consistent with all readings and the number containing a void at each cell. For any proposed bore through a sequence of cells, report how many interiors put at least one void in its path. Allow drilling only when that number is zero and at least one interior remains.",
+    "Rank unused scan lines by the size of the largest group of interiors that could survive any one reading, smallest first. Show every possible reading and its group size. Taking a scan reveals the concealed count and updates the ranking, map and bore decision together.",
+    "When readings conflict, suspend drilling and identify every single reading whose withdrawal would restore consistency. Show the resulting interior count for each choice. Retain withdrawn readings in the inspection history and allow a fresh scan of the same line.",
+    "Close an inspection with a local report containing the readings in order, withdrawals, candidate counts, bore decisions and concealed interior. Reopening the report must reproduce each decision from the evidence available at that step and show whether the chosen bore struck a void."
+  ],
+  "scenario": "Use a four by four casting with voids at row and column pairs (1,2), (2,1), (3,3) and (4,4). Every row and column reads one. The main diagonal reads two, leaving six interiors. As a negative control, propose a bore at (1,2). Exactly one interior makes it unsafe, so drilling stays blocked. Enter four for the opposite full diagonal. No interior survives. Withdraw that reading and rescan it. The true count of zero leaves four interiors. A bore at (1,4) is now safe.",
+  "title": "Inside the Casting",
+  "transfer": "Check the same hypothesis in a local railway incident reconstruction tool. Given partial track occupancy logs and travel times, count feasible train movements and compare route clearances against every compatible history, including a case with one conflicting timestamp."
+}
