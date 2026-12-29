@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T17:42:57Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T17:47:55Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -40,7 +40,10 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-29T17:45:54Z"
+  "checked": "2026-12-29T17:47:58Z"
 }
