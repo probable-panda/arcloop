@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T03:20:24Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T03:25:00Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "The Second Copy",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -36,7 +36,10 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-29T03:23:21Z"
+  "checked": "2026-12-29T03:25:10Z"
 }
