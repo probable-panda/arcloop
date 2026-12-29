@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-29T13:22:09Z"
   },
   "upcoming": {
@@ -48,5 +48,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T13:22:22Z"
+  "checked": "2026-12-29T13:24:11Z"
 }
