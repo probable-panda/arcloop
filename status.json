@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T15:15:27Z"
+    "name": "Cargo recovery + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T15:21:26Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -31,6 +31,9 @@
     {
       "name": "Brass Meridian",
       "post": "loop-20261229t144131z-p109"
+    },
+    {
+      "name": "Copper Grade"
     }
   ],
   "pending": [
@@ -50,5 +53,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T15:19:19Z"
+  "checked": "2026-12-29T15:21:38Z"
 }
