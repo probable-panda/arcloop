@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T01:43:02Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T01:48:22Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -36,7 +36,10 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T01:46:04Z"
+  "checked": "2026-12-29T01:48:23Z"
 }
