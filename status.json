@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T01:39:32Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T01:43:02Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -26,9 +26,6 @@
   ],
   "pending": [
     {
-      "name": "Frame-by-frame animation · iPad"
-    },
-    {
       "name": "Tidekeepers"
     },
     {
@@ -41,5 +38,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T01:39:36Z"
+  "checked": "2026-12-29T01:43:11Z"
 }
