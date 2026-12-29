@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "The Public Copy",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T19:22:42Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Inventory + Recording publisher",
     "task": "Workflow trial"
@@ -27,6 +22,10 @@
     },
     {
       "name": "Reeds of the Drowned Light"
+    },
+    {
+      "name": "The Public Copy",
+      "post": "loop-20261229t192242z-p133"
     }
   ],
   "pending": [
@@ -46,5 +45,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T19:32:13Z"
+  "checked": "2026-12-29T19:32:46Z"
 }
