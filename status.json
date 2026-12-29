@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T16:29:42Z"
+    "name": "The Last Echo",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T16:31:53Z"
   },
   "upcoming": {
-    "name": "The Last Echo",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Last Echo"
-    },
     {
       "name": "Brass Meridian",
       "post": "loop-20261229t144131z-p109"
@@ -49,5 +46,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T16:29:45Z"
+  "checked": "2026-12-29T16:32:04Z"
 }
