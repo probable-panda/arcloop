@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T19:41:44Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T19:44:10Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -50,5 +48,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T19:41:53Z"
+  "checked": "2026-12-29T19:44:12Z"
 }
