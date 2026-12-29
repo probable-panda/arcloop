@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Airtube Works",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T12:48:01Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T13:04:15Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Tidekeepers",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -25,6 +25,10 @@
     {
       "name": "The Last Echo",
       "post": "loop-20261229t112008z-p97"
+    },
+    {
+      "name": "Airtube Works",
+      "post": "loop-20261229t124801z-p101"
     }
   ],
   "pending": [
@@ -47,5 +51,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T13:03:19Z"
+  "checked": "2026-12-29T13:04:22Z"
 }
