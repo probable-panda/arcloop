@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Under the Varnish",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T05:09:47Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -20,6 +15,9 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Under the Varnish"
     }
   ],
   "pending": [
@@ -36,5 +34,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T05:12:40Z"
+  "checked": "2026-12-29T05:13:59Z"
 }
