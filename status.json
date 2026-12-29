@@ -10,7 +10,7 @@
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
   },
-  "waiting": null,
+  "waiting": "Waiting for publication",
   "repairs": [
     {
       "name": "Tidekeepers"
@@ -36,5 +36,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T09:16:53Z"
+  "checked": "2026-12-29T09:17:59Z"
 }
