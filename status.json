@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Last Echo",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T11:20:08Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T11:31:36Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -25,6 +25,10 @@
     },
     {
       "name": "Under the Varnish"
+    },
+    {
+      "name": "The Last Echo",
+      "post": "loop-20261229t112008z-p97"
     }
   ],
   "pending": [
@@ -44,5 +48,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T11:31:01Z"
+  "checked": "2026-12-29T11:31:49Z"
 }
