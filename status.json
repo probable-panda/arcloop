@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Apogee Tether",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T13:30:31Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T13:34:48Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -22,6 +22,9 @@
     {
       "name": "Airtube Works",
       "post": "loop-20261229t124801z-p101"
+    },
+    {
+      "name": "Apogee Tether"
     }
   ],
   "pending": [
@@ -47,5 +50,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T13:33:00Z"
+  "checked": "2026-12-29T13:34:48Z"
 }
