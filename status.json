@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Under the Varnish",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T13:46:37Z"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T13:50:12Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -22,6 +22,9 @@
     },
     {
       "name": "Apogee Tether"
+    },
+    {
+      "name": "Under the Varnish"
     }
   ],
   "pending": [
@@ -47,5 +50,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T13:48:51Z"
+  "checked": "2026-12-29T13:50:24Z"
 }
