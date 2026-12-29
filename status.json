@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Drafting and reviewing",
-    "started": "2026-12-29T16:06:56Z"
+    "name": "Under the Varnish",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T16:07:41Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Under the Varnish"
-    },
     {
       "name": "Reeds of the Drowned Light"
     },
@@ -52,5 +49,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T16:07:09Z"
+  "checked": "2026-12-29T16:07:42Z"
 }
