@@ -3,7 +3,7 @@
   "current": {
     "name": "Copper Grade",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-29T17:42:57Z"
   },
   "upcoming": {
@@ -42,5 +42,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T17:45:36Z"
+  "checked": "2026-12-29T17:45:54Z"
 }
