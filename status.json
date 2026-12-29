@@ -3,7 +3,7 @@
   "current": {
     "name": "The Last Echo",
     "task": "Repair",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-29T16:31:53Z"
   },
   "upcoming": {
@@ -46,5 +46,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T16:34:39Z"
+  "checked": "2026-12-29T16:37:29Z"
 }
