@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T01:48:22Z"
+    "name": "Design a new brief",
+    "task": "Coverage review",
+    "phase": "Drafting and reviewing",
+    "started": "2026-12-29T01:50:24Z"
   },
   "upcoming": {
-    "name": "Design a new brief",
-    "task": "Coverage review"
+    "name": "New experiment",
+    "task": "If accepted after review"
   },
   "waiting": null,
   "repairs": [
@@ -41,5 +41,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T01:48:23Z"
+  "checked": "2026-12-29T01:50:27Z"
 }
