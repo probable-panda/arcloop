@@ -3,7 +3,7 @@
   "current": {
     "name": "Apogee Tether",
     "task": "First build",
-    "phase": "Independent review",
+    "phase": "Preparing report",
     "started": "2026-12-29T10:32:26Z"
   },
   "upcoming": {
@@ -40,5 +40,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:43:40Z"
+  "checked": "2026-12-29T10:44:59Z"
 }
