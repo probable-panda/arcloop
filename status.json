@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T11:14:37Z"
+    "name": "Design a new brief",
+    "task": "Coverage review",
+    "phase": "Drafting and reviewing",
+    "started": "2026-12-29T11:17:25Z"
   },
   "upcoming": {
-    "name": "Design a new brief",
-    "task": "Coverage review"
+    "name": "New experiment",
+    "task": "If accepted after review"
   },
   "waiting": null,
   "repairs": [
@@ -44,5 +44,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T11:14:43Z"
+  "checked": "2026-12-29T11:17:32Z"
 }
