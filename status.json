@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T15:50:53Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T15:52:57Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Inventory + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -37,9 +37,6 @@
   ],
   "pending": [
     {
-      "name": "Field inspection · mobile"
-    },
-    {
       "name": "A systems language for agents"
     },
     {
@@ -52,5 +49,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T15:51:04Z"
+  "checked": "2026-12-29T15:53:08Z"
 }
