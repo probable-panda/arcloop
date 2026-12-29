@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Checking publication",
-    "started": "2026-12-29T10:27:38Z"
+    "name": "Apogee Tether",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-29T10:32:26Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -40,5 +40,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:32:04Z"
+  "checked": "2026-12-29T10:32:37Z"
 }
