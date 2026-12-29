@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T23:21:07Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T23:25:23Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
     {
       "name": "The Turn Gallery",
       "post": "loop-20261229t230753z-p149"
+    },
+    {
+      "name": "Copper Grade"
     }
   ],
   "pending": [
@@ -50,5 +53,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T23:23:26Z"
+  "checked": "2026-12-29T23:25:30Z"
 }
