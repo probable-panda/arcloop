@@ -3,7 +3,7 @@
   "current": {
     "name": "Under the Varnish",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-29T13:46:37Z"
   },
   "upcoming": {
@@ -47,5 +47,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T13:46:44Z"
+  "checked": "2026-12-29T13:48:33Z"
 }
