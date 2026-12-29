@@ -3,7 +3,7 @@
   "current": {
     "name": "Copper Grade",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-29T20:11:04Z"
   },
   "upcoming": {
@@ -47,5 +47,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T20:13:32Z"
+  "checked": "2026-12-29T20:13:50Z"
 }
