@@ -50,5 +50,9 @@ async function test() {
   primary.current.builder = 'Gemini 4 Neon High';
   await ids.refresh.click();
   assert.equal(ids.phase.textContent, 'Repairing · Builder Gemini 4 Neon High');
+  primary = sample(-2);
+  primary.current.task = 'A scanner written in Fern';
+  await ids.refresh.click();
+  assert.equal(ids.phase.textContent, 'Building · A scanner written in Fern');
 }
 test().catch(error => { console.error(error); process.exitCode = 1; });

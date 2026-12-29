@@ -54,9 +54,10 @@
     const [subject, platform] = current ? label(current) : ['Between runs'];
     el('current').textContent = subject;
     let action = current?.phase;
-    if (action === 'Building') action = current.task === 'Repair' ? 'Repairing' : 'Building first version';
+    const milestone = current && !['Repair', 'First build', 'Coverage review', 'Workflow trial'].includes(current.task);
+    if (action === 'Building' && !milestone) action = current.task === 'Repair' ? 'Repairing' : 'Building first version';
     const builder = current?.builder && 'Builder ' + current.builder;
-    el('phase').textContent = [action, platform, builder].filter(Boolean).join(' · ');
+    el('phase').textContent = [action, milestone && current.task, platform, builder].filter(Boolean).join(' · ');
     start = current && document.createElement('time');
     if (start) {
       start.dateTime = current.started;

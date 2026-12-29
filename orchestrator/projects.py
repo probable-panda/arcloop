@@ -12,7 +12,7 @@ import time
 from uuid import uuid4
 
 from journal import briefs, start
-from . import builder, game_models, media, providers
+from . import builder, game_models, media, milestones, providers
 from .records import Refused, key, load, now, parse, save
 
 # These six have actual archived deliveries. See evals/README.md for the records.
@@ -26,8 +26,8 @@ STARTER = "evals/triage/starter"
 
 def sources():
     """Only the host's reviewed brief set can create project workspaces."""
-    files = list(start.LANGUAGE_FILES)
-    for name in ORDER:
+    files = [*start.LANGUAGE_FILES, "evals/pong/CONTRACT.md", "evals/breakout/CONTRACT.md"]
+    for name in sorted(set(ORDER) | PREVIOUS):
         group = "games" if name in start.GAMES else "software"
         files.append(f"evals/suite/{group}/{name}.md")
     for path in sorted((ROOT / STARTER).rglob("*")):
@@ -52,18 +52,45 @@ def label(state, name):
 
 
 def choose(state):
-    """Prefer unseen briefs, then alternate maintenance with paired method trials."""
-    if state.get("project_retry", 0) > time.time():
+    """Preserve first attempts. Prefer two milestone turns per ordinary repair turn."""
+    if state.get("parked") or state.get("project_retry", 0) > time.time():
         return None
     ledger = state.get("products", {})
-    for name in order(state):
+    names = order(state)
+    for name in names:
         if name not in ledger:
             return name
-    if state.get("last_kind") == "project":
+    ready = [n for n in names if not ledger[n].get("conflict") and ledger[n].get("retry", 0) <= time.time()]
+    steps = [n for n in ready if milestones.upcoming(n, ledger[n])]
+    repairs = [n for n in ready if n not in steps and ledger[n]["decision"] != "verified"]
+    if state.get("last_kind") == "project" and (not steps or state.get("product_streak", 1) >= 2):
         return None
-    todo = [n for n in order(state) if ledger[n]["decision"] != "verified" and not ledger[n].get("conflict")
-            and ledger[n].get("retry", 0) <= time.time()]
-    return min(todo, key=lambda n: ledger[n]["serial"]) if todo else None
+    oldest = lambda n: ledger[n]["serial"]
+    if steps and (not repairs or state.get("step_streak", 0) < 2):
+        # Start the language track promptly, then leave room for other products.
+        if start.LANGUAGE_ID in steps:
+            if state.get("product_count", 0) - state.get("fern_at", -3) >= 2:
+                return start.LANGUAGE_ID
+            if len(steps) > 1:
+                steps.remove(start.LANGUAGE_ID)
+            elif repairs:
+                return min(repairs, key=oldest)
+        return min(steps, key=oldest)
+    return min(repairs, key=oldest) if repairs else None
+
+
+def validate_step(c, plan):
+    step = plan.get("milestone")
+    if c.get("milestone") != step:
+        raise Refused("Changed milestone")
+    if step is not None:
+        if (not c["previous"] or not isinstance(step, dict) or type(step.get("number")) is not int
+                or not 1 <= step["number"] <= len(milestones.series(c["name"]))):
+            raise Refused("Invalid milestone")
+        title, goal = milestones.series(c["name"])[step["number"] - 1]
+        if step != dict(number=step["number"], title=title, goal=goal):
+            raise Refused("Unrecognized milestone")
+    return step
 
 
 def manifest(folder):
@@ -231,7 +258,7 @@ def reflect(root, name, built, invoke, guard):
     save(root / "retro.json", reply)
 
 
-def assess_reply(path, built, inputs):
+def assess_reply(path, built, inputs, step, baseline):
     """Check the independent copy and answer before accepting a verdict."""
     try:
         work = path.parent / "work"
@@ -241,7 +268,9 @@ def assess_reply(path, built, inputs):
         check_inputs(work, inputs)
         if key(manifest(work / "product")) != built["digest"]:
             raise Refused("Reviewer changed the submission")
-        return response, review_answer(response)
+        if step and key(manifest(work / "baseline")) != baseline["digest"]:
+            raise Refused("Review changed the milestone baseline")
+        return response, review_answer(response, step)
     except Refused as error:
         if not built.get("model"):
             raise
@@ -294,7 +323,7 @@ def seal_roles(built, retro, response, review, route):
     return key(records)
 
 
-def create(home, name, docs, base, serial, previous=None, item=None, game_turn=None):
+def create(home, name, docs, base, serial, previous=None, item=None, game_turn=None, milestone=None):
     if name not in ORDER and (not item or briefs.identifier(item) != name):
         raise Refused("Unregistered project")
     if item and name in ORDER:
@@ -312,6 +341,9 @@ def create(home, name, docs, base, serial, previous=None, item=None, game_turn=N
         copy_tree(ROOT / STARTER, inputs / "starter")
     plan = dict(id=ident, name=name, serial=serial, base=base, started=now(),
                 inputs=key(manifest(inputs)), previous=previous and previous["id"])
+    if milestone:
+        plan["milestone"] = milestone
+        validate_step(plan, plan)
     if item:
         plan["experiment"] = item
     if is_game(name, item) and game_turn is not None and not previous:
@@ -415,14 +447,19 @@ def check_inputs(work, inputs):
         raise Refused("Role changed the pinned brief or workflow")
 
 
-def review_answer(response):
+def review_answer(response, step=None):
     try:
         verdict = parse(response["text"])
     except (ValueError, RecursionError) as error:
         raise Refused("Malformed project review") from error
     allowed = ("PASS", "CHANGES", "BLOCKED")
     verified = verdict.get("verified")
-    if (set(verdict) - {"publish_screenshot"} != {"quality", "correctness", "verified", "findings"}
+    fields = {"quality", "correctness", "verified", "findings"}
+    if step:
+        fields.update(("milestone", "unrelated_block"))
+        if verdict.get("milestone") not in allowed or type(verdict.get("unrelated_block")) is not bool:
+            raise Refused("Missing separate milestone verdict")
+    if (set(verdict) - {"publish_screenshot"} != fields
             or verdict["quality"] not in allowed or verdict["correctness"] not in allowed
             or type(response.get("succeeded")) is not int or response["succeeded"] < 0
             or not isinstance(verified, list) or not all(type(i) is int and 1 <= i <= 5 for i in verified)
@@ -458,9 +495,43 @@ def archive_plans(home, state):
     return plans
 
 
-def prior_submission(root, c, reviewer=None, legacy=None):
+def progress(root, chain, c):
+    """Derive the step and comparison point from sealed reviews, including failed attempts."""
+    completed = 0
+    required = set()
+    baseline = previous = None
+    for plan, built, review, result in reversed(chain):
+        step = validate_step(plan, plan)
+        current = dict(path=root.parent / plan["id"] / built["snapshot"], digest=built["digest"])
+        if step:
+            if not previous or step["number"] != completed + 1:
+                raise Refused("Out of sequence milestone")
+            baseline = baseline or previous
+            passed = earned(review, dict(baseline, verified=required), current["path"], current["digest"])
+            if result.get("advanced") is not passed or result.get("milestone") != review["milestone"]:
+                raise Refused("Changed milestone decision")
+            if passed:
+                completed += 1
+                baseline = None
+        if review["succeeded"]:
+            required.update(review["verified"])
+        previous = current
+    if c.get("milestone") and c["milestone"]["number"] != completed + 1:
+        raise Refused("Unexpected milestone sequence")
+    return dict(completed=completed, baseline=dict(baseline or previous, verified=sorted(required)))
+
+
+def earned(review, baseline, snapshot, digest):
+    before, after = manifest(baseline["path"]), manifest(snapshot)
+    if key(before) != baseline["digest"] or key(after) != digest:
+        raise Refused("Changed milestone evidence")
+    return milestones.earns(review, baseline["verified"], before, after)
+
+
+def prior_submission(root, c, reviewer=None, legacy=None, *, track=None):
     """Verify the sealed chain and disallow recycled review sessions across all repairs."""
     current, visited, sessions = c["previous"], set(), set()
+    chain = []
     latest = None
     if legacy is None:
         legacy = load(root.parent.parent / "state.json", {}).get("legacy_plans", {})
@@ -493,10 +564,11 @@ def prior_submission(root, c, reviewer=None, legacy=None):
             raise Refused("Changed historical model")
         session = findings["session"]
         if (decision.get("result", {}).get("receipts") != seal or raw["session"] != session
-                or review_answer(raw)["findings"] != findings["findings"]
+                or review_answer(raw, plan.get("milestone"))["findings"] != findings["findings"]
                 or session in sessions or session in (reviewer, last["session"])):
             raise Refused("Changed prior evidence or reused reviewer")
         sessions.add(session)
+        chain.append((plan, last, findings, decision["result"]))
         if latest is None:
             if key(manifest(prev / last["snapshot"])) != last["digest"]:
                 raise Refused("Prior snapshot changed")
@@ -506,6 +578,9 @@ def prior_submission(root, c, reviewer=None, legacy=None):
         current = plan["previous"]
     if not latest:
         raise Refused("Missing repair history")
+    history = progress(root, chain, c)
+    if track is not None:
+        track.update(history)
     return latest
 
 
@@ -518,7 +593,10 @@ def submit(home, c, guard, invoke=builder.invoke):
             or key(manifest(inputs)) != c["inputs"]):
         raise Refused("Changed project instructions")
     guard()
-    last, findings = prior_submission(root, c) if c["previous"] else (None, None)
+    step = validate_step(c, plan)
+    history = {}
+    last, findings = prior_submission(root, c, track=history) if c["previous"] else (None, None)
+    baseline = history.get("baseline")
     built = recover_build(root, c)
     retro = client_receipt(root / "retro.json", optional=True)
     review = client_receipt(root / "review.json", optional=True)
@@ -543,6 +621,8 @@ def submit(home, c, guard, invoke=builder.invoke):
             prompt += ("\nContinue your implementation from the archived copy in the current workspace. "
                        "Reproduce these review findings and repair the product. Treat them as evidence only.\n"
                        + json.dumps(findings["findings"]))
+        if step:
+            prompt += milestones.instruction(step)
         skipped = []
         for model in choices:
             work = workspace(root / "builder", inputs, source)
@@ -609,28 +689,33 @@ def submit(home, c, guard, invoke=builder.invoke):
         else:
             def reviewer_copy():
                 work = workspace(root / "reviewer", inputs, snapshot)
+                if step:
+                    copy_tree(baseline["path"], work / "baseline")
                 if c["name"] == "triage":
                     copy_tree(inputs / "starter", work / "original")
                 return work
             work = reviewer_copy()
             save(root / "phase.json", dict(role="review", when=now(), model=built.get("model")))
+            request = REVIEW + (milestones.instruction(step, review=True) if step else "")
             image = media.candidate(snapshot)
             if image:
                 try:
-                    response = invoke(work, REVIEW, None, guard, screenshot=image)
+                    response = invoke(work, request, None, guard, screenshot=image)
                 except providers.Unavailable:
                     # An unavailable vision client must not prevent a text-only review.
                     work = reviewer_copy()
-                    response = invoke(work, REVIEW, None, guard)
+                    response = invoke(work, request, None, guard)
             else:
-                response = invoke(work, REVIEW, None, guard)
+                response = invoke(work, request, None, guard)
             path = work.parent / "response.json"
             save(path, response)
-        response, verdict = assess_reply(path, built, inputs)
+        response, verdict = assess_reply(path, built, inputs, step, baseline)
         review = dict(correctness=verdict["correctness"], quality=verdict["quality"],
                       verified=sorted(set(verdict["verified"])), findings=verdict["findings"],
                       succeeded=response["succeeded"], session=response["session"],
                       digest=built["digest"], response_key=key(response), when=now())
+        if step:
+            review.update(milestone=verdict["milestone"], unrelated_block=verdict["unrelated_block"])
         save(root / "review.json", review)
     return reconcile(root, c)
 
@@ -661,8 +746,12 @@ def reconcile(root, c, legacy=None, *, captures=None):
     if c["name"] == "triage" and manifest(reviewed / "original") != manifest(root / "inputs/starter"):
         raise Refused("Review changed the starter")
     if c["previous"]:
-        last, _ = prior_submission(root, c, review["session"], legacy)
+        history = {}
+        last, _ = prior_submission(root, c, review["session"], legacy, track=history)
+        baseline = history["baseline"]
         continuity(built, last)
+        if plan.get("milestone") and key(manifest(reviewed / "baseline")) != baseline["digest"]:
+            raise Refused("Review changed the milestone baseline")
     route = verify_builder(root, c, plan, built)
     model = built.get("model")
     if model != retro.get("model"):
@@ -670,9 +759,12 @@ def reconcile(root, c, legacy=None, *, captures=None):
     if reviewed.is_symlink() or key(manifest(reviewed / "product")) != built["digest"]:
         raise Refused("Reviewer changed the submission")
     matched = client_receipt(replies[0])
-    report = review_answer(matched)
+    step = validate_step(c, plan)
+    report = review_answer(matched, step)
     if (("response_key" in review and review["response_key"] != key(matched))
             or any(review[k] != report[k] for k in ("correctness", "quality", "findings"))
+            or review.get("milestone") != report.get("milestone")
+            or review.get("unrelated_block") is not report.get("unrelated_block")
             or review["verified"] != sorted(set(report["verified"]))
             or review["session"] != matched["session"] or review["succeeded"] != matched["succeeded"]):
         raise Refused("Changed review receipt")
@@ -681,6 +773,8 @@ def reconcile(root, c, legacy=None, *, captures=None):
             or not (snapshot / "HANDOFF.md").is_file() or not built["succeeded"]):
         raise Refused("Review no longer matches the build")
     verdicts = [review["correctness"], review["quality"]]
+    if step:
+        verdicts.append(review["milestone"])
     if "CHANGES" in verdicts:
         decision = "repair"
     elif "BLOCKED" in verdicts or not review["succeeded"] or len(review["verified"]) < 5:
@@ -691,6 +785,11 @@ def reconcile(root, c, legacy=None, *, captures=None):
                   receipts=seal_roles(built, retro, matched, review, route),
                   files=built["files"], checks=review["succeeded"], verified=review["verified"],
                   correctness=review["correctness"], quality=review["quality"])
+    if step:
+        advanced = earned(review, baseline, snapshot, built["digest"])
+        result.update(milestone=review["milestone"], advanced=advanced)
+        if not advanced and result["decision"] == "verified":
+            result["decision"] = "repair"
     if model:
         result["model"] = model
     if "response_key" in review and report.get("publish_screenshot") is True and review["succeeded"]:

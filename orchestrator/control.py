@@ -47,12 +47,13 @@ def qualify():
     cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v", "-p"]
     outputs = [subprocess.run(cmd + [name], cwd=ROOT, capture_output=True, check=False)
                for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py",
-                            "test_proposals.py", "test_journal_media.py", "test_game_models.py")]
+                            "test_proposals.py", "test_journal_media.py", "test_game_models.py", "test_milestones.py")]
     text = "".join(out.stderr.decode() for out in outputs)
     print(text, file=sys.stderr)
     names = ["recovery", "failover", "rollback"]
     if (any(out.returncode for out in outputs) or version != host.build_id() or
             "test_immediate_handoff_and_legacy_delay (" not in text or "test_isolated_feed (" not in text or
+            "test_milestone_recovery (" not in text or
             "test_admission_to_build (" not in text or
             "test_game_rotation_and_failover (" not in text or
             "test_publish_recover_and_verify_again (" not in text or

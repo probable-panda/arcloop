@@ -158,7 +158,7 @@ def link_build_covers(posts):
     reports = {}
     for post in sorted(posts, key=lambda p: (p["date"], p["slug"])):
         tags = post['tags']['project']
-        if (len(tags) == 4 and tags[:2] == ['ArcLoop', 'Product builds']
+        if (len(tags) >= 4 and tags[:2] == ['ArcLoop', 'Product builds']
                 and tags[3] == 'Agent proposals' and post['cover'] != 'loop.svg'):
             reports.setdefault(tags[2], post)
     for post in posts:

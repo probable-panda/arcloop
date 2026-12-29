@@ -5,7 +5,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from . import game_models, projects, proposals, public, trial
+from . import game_models, milestones, projects, proposals, public, trial
 from .records import load, now, save, lock
 from .release import Store
 
@@ -43,17 +43,30 @@ def following(state, active, enabled):
         if active.get("kind") == "brief":
             return dict(name="New experiment", task="If accepted after review")
         ledger = dict(state.get("products", {}))
+        future = dict(state, products=ledger)
         if active.get("kind") == "project":
-            ledger[active["name"]] = dict(decision="verified")
-        kind = ("project" if active.get("kind") == "project" else "method") if active else state.get("last_kind")
-        future = dict(state, products=ledger, last_kind=kind)
+            name = active["name"]
+            previous = ledger.get(name, {})
+            serial = state.get("product_count", 0) + 1
+            result = active.get("result", {})
+            entry = dict(serial=serial, decision=result.get("decision", "incomplete"),
+                         result=result, last_review=active["id"])
+            milestones.record(future, dict(active, serial=serial), previous, entry)
+            ledger[name] = entry
+            future.update(product_count=serial, last_kind="project")
         if active.get("topics"):
             future["cursor"] += 1
+            future["last_kind"] = "method"
+            decision = active.get("result", {}).get("decision")
+            if decision:
+                future["history"] = (state["history"] + [dict(decision=decision, topics=active["topics"])])[-12:]
         if proposals.due(future):
-            return dict(name="Design a new brief", task="Coverage review")
+            return dict(name="Check for uncovered gaps", task="Coverage review")
         choice = projects.choose(future)
         if choice:
-            return dict(name=product(state, choice), task="First build" if choice not in ledger else "Revisit")
+            step = milestones.upcoming(choice, ledger.get(choice, {}))
+            task = step["title"] if step else "First build" if choice not in ledger else "Revisit"
+            return dict(name=product(state, choice), task=task)
     topics = None if active.get("topics") else trial.choose(state["cursor"], state["history"])
     return dict(name=comparison(topics), task="Workflow trial")
 
@@ -72,7 +85,10 @@ def snapshot(home, enabled, waiting=None):
         stamp(started)
         if project:
             name = product(state, active["name"])
-            task = "Repair" if active["previous"] else "First build"
+            step = milestones.upcoming(active["name"], state.get("products", {}).get(active["name"], {}))
+            if active.get("milestone") and active["milestone"] != step:
+                raise ValueError("Unrecognized milestone")
+            task = step["title"] if active.get("milestone") else "Repair" if active["previous"] else "First build"
             if stage == "project":
                 if not re.fullmatch(r"[0-9]{8}t[0-9]{6}z-p[0-9]+", active["id"]):
                     raise ValueError("Invalid project")
@@ -82,7 +98,7 @@ def snapshot(home, enabled, waiting=None):
             else:
                 model = active.get("result", {}).get("model")
         elif active.get("kind") == "brief":
-            name, task = "Design a new brief", "Coverage review"
+            name, task = "Check for uncovered gaps", "Coverage review"
             if stage == "trial":
                 stage = "authoring"
         else:

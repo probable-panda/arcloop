@@ -1,6 +1,7 @@
 """Prove admission through the real coordinator, Git publication and subsequent build."""
 import json
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
 from journal import briefs, start
@@ -10,7 +11,7 @@ import test_continuous
 
 def example():
     return dict(title="Freight line", kind="software",
-                gap="The previous imports never had to recover a manifest after a local clock change.",
+                gap="Inventory import has no local clock or reservation order to restore after a clock change.",
                 hypothesis="Comparing two replay orders at each milestone should reduce duplicate reservations.",
                 goal="A dispatcher needs a local view of a busy train platform after a power cut.",
                 requirements=[
@@ -34,10 +35,23 @@ class Submission(unittest.TestCase):
         self.session = str(uuid4())
         self.calls = []
         self.agent.invoke = self.invoke
-        ledger = {n: dict(serial=i, decision="blocked", submitted=True)
+        ledger = {n: dict(serial=i, decision="verified", submitted=True, completed_steps=2,
+                          last_review="fixture-"+n)
                   for i, n in enumerate(projects.ORDER, 1)}
+        # Only the nine pre-existing histories are synthetic. Exercise the real
+        # archive for every submission made in this test.
+        prior = projects.prior_submission
+        def seeded_history(root, c, *args, **kwargs):
+            if root.name == "coverage" and c["previous"] == "fixture-"+c["name"]:
+                kwargs["track"].update(completed=2)
+                return
+            return prior(root, c, *args, **kwargs)
+        histories = patch.object(projects, "prior_submission", seeded_history)
+        histories.start()
+        self.addCleanup(histories.stop)
         self.seed = dict(host.frozen(pipeline.home, self.fixture.base), cursor=4,
-                         product_count=len(ledger), last_kind="project", products=ledger)
+                         product_count=len(ledger), last_kind="project", products=ledger,
+                         history=[dict(topics=["inventory","platformer"],decision="defer")] * 2)
         records.save(self.agent.state_file, self.seed)
 
     def invoke(self, provider, text, directory, session=None):
@@ -46,7 +60,15 @@ class Submission(unittest.TestCase):
         if role == "brief":
             return dict(provider=provider, session=self.session, model="test", seconds=1,
                         text=json.dumps(self.item))
-        return self.fixture.invoke(provider, text, directory, session)
+        response = self.fixture.invoke(provider, text, directory, session)
+        if role in ("technical", "audit"):
+            answer = json.loads(response["text"])
+            answer.update(coverage="UNCOVERED", closest="Inventory import",
+                          reason="A manifest has no reservations or time based conflict after restarting.")
+            if role == getattr(self, "withhold", None):
+                answer.update(coverage="REUSE")
+            response["text"] = json.dumps(answer)
+        return response
 
     def test_admission_to_build(self):
         pages = {}
@@ -212,6 +234,21 @@ class Submission(unittest.TestCase):
         self.assertEqual(self.agent.repo.head(), self.fixture.base)
         self.assertNotIn("catalog", self.agent.state)
 
+    def test_can_reuse_existing_brief(self):
+        self.withhold = "audit"
+        self.assertEqual(self.agent.tick(), "veto")
+        self.assertEqual(self.agent.repo.head(), self.fixture.base)
+
+    def test_missing_comparison(self):
+        self.item["gap"] = "A timing gap could be challenging for software with overlapping users."
+        self.assertEqual(self.agent.tick(), "veto")
+        self.assertEqual(len(self.calls), 2)
+
+    def test_author_found_no_gap(self):
+        self.item = {"reuse": True}
+        self.assertEqual(self.agent.tick(), "veto")
+        self.assertEqual(len(self.calls), 2)
+
     def test_bad_review(self):
         self.fixture.veto = True
         self.assertEqual(self.agent.tick(), "veto")
@@ -229,6 +266,37 @@ class Submission(unittest.TestCase):
         self.item["title"] = "Platformer"
         self.assertEqual(self.agent.tick(), "veto")
         self.assertEqual(len(self.calls), 2)
+
+    def test_recheck_eligibility_and_archive_before_publication(self):
+        def interrupt(*args):
+            raise InterruptedError()
+        self.agent.repo.push = interrupt
+        with self.assertRaises(InterruptedError):
+            self.agent.tick()
+        head = self.agent.state["products"]["drafts"]
+        for change in (dict(pending_step=True), dict(last_review="missing")):
+            head.pop("pending_step", None)
+            head.update(change)
+            self.agent.checkpoint()
+            reboot = self.fixture.coordinator()
+            reboot.invoke = self.invoke
+            with self.assertRaises(records.Refused):
+                reboot.tick()
+            self.assertEqual(reboot.repo.head(), self.fixture.base)
+        self.assertEqual(len(self.calls), 4)
+
+    def test_projected_deferral_opens_coverage_review(self):
+        state = dict(self.seed, submit_briefs=True, cursor=3, history=self.seed["history"][:1])
+        active = dict(topics=["inventory","platformer"], result=dict(decision="defer"))
+        self.assertEqual(status.following(state, active, True)["task"], "Coverage review")
+        self.assertEqual(len(state["history"]), 1)
+
+    def test_unconfirmed_history_blocks_proposal(self):
+        self.seed["products"]["drafts"]["last_review"] = "missing"
+        records.save(self.agent.state_file, self.seed)
+        with self.assertRaises(records.Refused):
+            self.agent.tick()
+        self.assertEqual(self.calls, [])
 
     def test_publication_must_match(self):
         self.agent.check = lambda *args: "different"
@@ -273,8 +341,17 @@ class Submission(unittest.TestCase):
         self.assertFalse(proposals.due(dict(state, cursor=3)))
         self.assertFalse(proposals.due(dict(state, submit_briefs=False)))
         self.assertTrue(proposals.due(state))
-        for entry in state["products"].values():
-            entry["decision"] = "verified"
+        entry = state["products"]["drafts"]
+        entry.pop("last_review")
+        self.assertFalse(proposals.due(state))
+        entry["last_review"] = "existing"
+        entry["decision"] = "repair"
+        self.assertFalse(proposals.due(state))
+        entry.update(decision="verified", last_review="existing", completed_steps=0)
+        self.assertFalse(proposals.due(state))
+        entry["completed_steps"] = 2
+        self.assertTrue(proposals.due(state))
+        state["history"] = []
         self.assertFalse(proposals.due(state))
         state["history"] = [dict(decision="defer")] * 2
         self.assertTrue(proposals.due(state))

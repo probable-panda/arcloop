@@ -193,6 +193,7 @@ CASES = {
 
 def project_article(c, result):
     from .projects import NAMES
+    from . import milestones
     name = c["name"]
     item = c.get("experiment")
     if item:
@@ -214,6 +215,12 @@ def project_article(c, result):
                 published=result["when"],
                 cover="loop.svg", alt="The ArcLoop mark", workflow=c["base"][:10],
                 models=[LABELS["codex"]])
+    step = c.get("milestone")
+    if step:
+        progress = "Milestone passed" if milestones.accepted(result) else "Milestone still open"
+        meta["project"].append("Milestones")
+        meta.update(title=project + " · " + step["title"],
+                    summary=f"{progress}. The reviewer verified {total} of 5 original requirements. {word}.")
     if result.get("model"):
         meta["models"] = [game_models.LABELS[result["model"]]]
     if result.get("screenshot"):
@@ -230,6 +237,11 @@ def project_article(c, result):
         if c.get("builders") and selected != c["builders"][0]:
             note += " An earlier client was unavailable. This game started in a fresh workspace."
         body.insert(1, note)
+    if step:
+        start_at = 2 if result.get("model") else 1
+        body[start_at:start_at+1] = [step["goal"], progress + ". The builder continued from the prior submission "
+                     "and reflected in the same session. A fresh reviewer checked the milestone "
+                     "separately from the five original requirements."]
     for i in range(1, 6):
         label = labels[i-1] if labels else f"Requirement {i}"
         status = "Verified" if result["checks"] and i in result["verified"] else "Still open"

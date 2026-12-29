@@ -6,7 +6,7 @@ import time
 import traceback
 
 from journal import briefs
-from . import game_models, projects, proposals, providers, public, replay, status, trial
+from . import game_models, milestones, projects, proposals, providers, public, replay, status, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
@@ -93,9 +93,22 @@ class Coordinator:
         lane = {"project": "projects", "brief": "submissions"}.get(self.active.get("kind"), "cycles")
         return self.home / lane / self.active["id"]
 
+    def confirm_coverage(self):
+        if not proposals.due(self.state):
+            raise Refused("Existing work takes precedence")
+        # Reopen the sealed histories on recovery as well as on the first attempt.
+        for name in projects.order(self.state):
+            entry = self.state["products"][name]
+            history = {}
+            projects.prior_submission(self.home / "projects" / "coverage",
+                                      dict(name=name, previous=entry["last_review"]), track=history)
+            if history["completed"] != entry["completed_steps"]:
+                raise Refused("Unconfirmed milestone history")
+
     def begin(self, tip, policy):
         self.state["submit_briefs"] = all(policy.get(k) is True for k in ("briefs", "adopt", "products"))
         if proposals.due(self.state):
+            self.confirm_coverage()
             plan = proposals.freeze(self.state)
             serial = self.state.get("brief_count", 0) + 1
             ident = now().lower().translate(str.maketrans("", "", ":-")) + "-b" + str(serial)
@@ -116,7 +129,8 @@ class Coordinator:
         self.state["active"] = projects.create(self.home, name, self.method(tip), tip,
                                               self.state.get("product_count", 0) + 1,
                                               {"id": prior} if prior else None, item,
-                                              game_turn=self.state.get("game_turn", 0))
+                                              game_turn=self.state.get("game_turn", 0),
+                                              milestone=milestones.upcoming(name, old or {}))
         self.checkpoint()
 
     def product(self, tip):
@@ -140,7 +154,8 @@ class Coordinator:
                 return self.finish_product("incomplete")
             previous = self.state.get("products", {}).get(c["name"])
             c["result"] = result
-            if previous and previous.get("published") and result["decision"] != "verified":
+            if (previous and previous.get("published") and result["decision"] != "verified"
+                    and (not c.get("milestone") or (previous.get("pending_step") and not milestones.accepted(result)))):
                 return self.finish_product(result["decision"])
             c.update(stage="prepare", release_base=tip)
             self.checkpoint()
@@ -154,12 +169,10 @@ class Coordinator:
                      finished=now(), base=c["base"], last_review=previous.get("last_review"),
                      submitted=previous.get("submitted", False) or (self.folder / "build.json").exists(),
                      published=published or previous.get("published", False))
+        milestones.record(state, c, previous, entry)
         if published:
             entry["commit"] = c["commit"]
             state["last_dispatch"] = entry["finished"]
-        if decision in ("blocked", "incomplete"):
-            # Retry a missing platform or an invalid delivery later. Other work continues now.
-            entry["retry"] = time.time() + 3600
         if (decision == "incomplete" and projects.is_game(c["name"], c.get("experiment"))
                 and projects.submission_present(self.folder)):
             # Keep disputed evidence visible for inspection. Other briefs can still run.
@@ -265,6 +278,7 @@ class Coordinator:
         self.checkpoint()
 
     def submission(self, replay=False):
+        self.confirm_coverage()
         c = self.active
         plan = load(self.folder / "plan.json")
         if not plan or key(plan) != c["plan"] or plan != proposals.freeze(self.state):
@@ -294,7 +308,7 @@ class Coordinator:
             post = public.project_article(c, verified)
             base = c["release_base"]
             changes = {**post, **captures}
-            commit = self.repo.prepare(base, changes, "Record first pass or repair for " + c["name"])
+            commit = self.repo.prepare(base, changes, "Record product review for " + c["name"])
             docs = self.method(base)
             path, text = next(iter(post.items()))
             if (c.get("commit", commit) != commit or self.method(commit) != docs or
