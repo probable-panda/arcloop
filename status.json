@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T15:52:57Z"
+    "name": "Inventory + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T15:58:23Z"
   },
   "upcoming": {
-    "name": "Inventory + Room reservations",
-    "task": "Workflow trial"
+    "name": "Apogee Tether",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,10 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T15:56:29Z"
+  "checked": "2026-12-29T15:58:33Z"
 }
