@@ -3,7 +3,7 @@
   "current": {
     "name": "Design a new brief",
     "task": "Coverage review",
-    "phase": "Drafting and reviewing",
+    "phase": "Publishing",
     "started": "2026-12-29T14:37:01Z"
   },
   "upcoming": {
@@ -49,5 +49,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T14:37:08Z"
+  "checked": "2026-12-29T14:40:43Z"
 }
