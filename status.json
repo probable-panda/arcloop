@@ -3,7 +3,7 @@
   "current": {
     "name": "The Edition Room",
     "task": "First build",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-29T18:51:39Z"
   },
   "upcoming": {
@@ -42,5 +42,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T18:56:30Z"
+  "checked": "2026-12-29T18:56:48Z"
 }
