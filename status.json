@@ -1,21 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T16:54:09Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T16:56:53Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian",
-      "post": "loop-20261229t144131z-p109"
-    },
     {
       "name": "Copper Grade"
     },
@@ -46,5 +43,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T16:54:22Z"
+  "checked": "2026-12-29T16:56:57Z"
 }
