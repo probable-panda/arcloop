@@ -1,0 +1,16 @@
+{
+  "gap": "Tidekeepers remained blocked after all five checks, and Field inspection reached only checks 4 and 5. The record leaves open whether a finished artifact independently preserves the promises made in its editing view. A convincing preview can conceal both recoverable material and accidental loss of useful evidence.",
+  "goal": "Give a municipal records clerk a local workbench for releasing searchable copies of scanned case files. The clerk can conceal selected passages, retain useful surrounding evidence and catch disclosures that survive beneath an apparently clean page. The entire release exercise runs offline on one Mac with synthetic records.",
+  "hypothesis": "Independent inspection of the finished artifact exposes discrepancies that survive a successful editing session. Measure the number of planted disclosures detected before release, the number still recoverable after repair and the fraction of public reference passages retained after reopening.",
+  "kind": "software",
+  "requirements": [
+    "Open a supplied synthetic case bundle containing page images, searchable text, annotations and embedded exhibits. Show the page and source location of every match for a search phrase, including matches inside exhibits.",
+    "Mark a passage on a rotated page and review its corresponding image and text regions side by side. Carry the selection through cropping and straightening while keeping a nearby passage with the same words available for release.",
+    "Build a searchable release copy with the marked image content removed and the corresponding text, annotation excerpts and exhibit content cleared. Preserve page order, readable neighboring text and the original case bundle.",
+    "Inspect the finished copy independently of the editing view. Report recoverable marked content by page and carrier, withhold a failing copy from the release shelf and keep the last clean edition available.",
+    "Reopen a failed release, navigate from each finding to its source, repair the affected selections and rebuild. Provide a local comparison showing which findings disappeared and whether every designated public passage remains searchable."
+  ],
+  "scenario": "A clerk prepares a twelve page hearing record with a rotated scan and a duplicate exhibit. The supplied negative control looks blacked out but retains the synthetic phrase Amber Finch 731 in searchable text and an exhibit annotation. Inspection must find both leaks and withhold the copy. After repair, reopening the release must yield zero recoverable occurrences and all eight public reference passages. A second run from the original bundle must reproduce the same counts.",
+  "title": "The Public Copy",
+  "transfer": "Check transfer on Publish a recording. Mute a synthetic spoken phrase while retaining the adjacent sentence. Count occurrences still recoverable from the exported audio, captions and bundled transcript, and measure how many neighboring reference words survive reopening."
+}
