@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Tidekeepers",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T06:41:33Z"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T06:46:20Z"
   },
   "upcoming": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -17,6 +17,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Tidekeepers"
     }
   ],
   "pending": [
@@ -33,5 +36,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T06:44:26Z"
+  "checked": "2026-12-29T06:46:30Z"
 }
