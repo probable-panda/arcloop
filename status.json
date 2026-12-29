@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T11:40:07Z"
+  },
+  "upcoming": {
+    "name": "Copper Grade",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -43,5 +48,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T11:40:06Z"
+  "checked": "2026-12-29T11:40:25Z"
 }
