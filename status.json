@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T14:27:52Z"
+    "name": "The Last Echo",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T14:31:58Z"
   },
   "upcoming": {
-    "name": "The Last Echo",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Last Echo",
-      "post": "loop-20261229t112008z-p97"
-    },
     {
       "name": "Airtube Works",
       "post": "loop-20261229t124801z-p101"
@@ -50,5 +46,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T14:28:03Z"
+  "checked": "2026-12-29T14:32:09Z"
 }
