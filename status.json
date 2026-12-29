@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T07:19:45Z"
+  },
+  "upcoming": {
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -31,5 +36,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T07:19:43Z"
+  "checked": "2026-12-29T07:20:01Z"
 }
