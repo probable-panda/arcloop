@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T23:17:05Z"
+    "name": "Copper Grade",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T23:21:07Z"
   },
   "upcoming": {
-    "name": "Copper Grade",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -32,9 +32,6 @@
   ],
   "pending": [
     {
-      "name": "Copper Grade"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -53,5 +50,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T23:17:13Z"
+  "checked": "2026-12-29T23:21:19Z"
 }
