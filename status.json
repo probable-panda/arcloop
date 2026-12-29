@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Brass Meridian",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T14:41:31Z",
-    "builder": "Gemini 4 Neon High"
+    "name": "Inventory + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T15:07:04Z"
   },
   "upcoming": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +27,10 @@
     },
     {
       "name": "The Last Echo"
+    },
+    {
+      "name": "Brass Meridian",
+      "post": "loop-20261229t144131z-p109"
     }
   ],
   "pending": [
@@ -50,5 +53,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T15:06:09Z"
+  "checked": "2026-12-29T15:07:13Z"
 }
