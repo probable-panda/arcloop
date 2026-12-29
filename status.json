@@ -3,7 +3,7 @@
   "current": {
     "name": "The Edition Room",
     "task": "Repair",
-    "phase": "Preparing report",
+    "phase": "Checking publication",
     "started": "2026-12-29T20:58:57Z"
   },
   "upcoming": {
@@ -46,5 +46,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T21:02:30Z"
+  "checked": "2026-12-29T21:02:48Z"
 }
