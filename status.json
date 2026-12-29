@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Airtube Works",
-    "task": "Repair",
-    "phase": "Checking publication",
-    "started": "2026-12-29T18:31:59Z"
+    "name": "Inventory + Cargo recovery",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T18:38:08Z"
   },
   "upcoming": {
-    "name": "Inventory + Cargo recovery",
-    "task": "Workflow trial"
+    "name": "Tidekeepers",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -42,5 +42,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T18:37:35Z"
+  "checked": "2026-12-29T18:38:08Z"
 }
