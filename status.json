@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T20:11:04Z"
+    "name": "Platformer + Cargo recovery",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T20:15:42Z"
   },
   "upcoming": {
-    "name": "Platformer + Cargo recovery",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -45,7 +45,10 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-29T20:13:50Z"
+  "checked": "2026-12-29T20:15:54Z"
 }
