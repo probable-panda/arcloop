@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T00:48:36Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T00:51:11Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Platformer + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -18,9 +18,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Field inspection · mobile"
-    },
     {
       "name": "Reeds of the Drowned Light"
     },
@@ -37,5 +34,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T00:48:38Z"
+  "checked": "2026-12-29T00:51:12Z"
 }
