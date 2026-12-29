@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T03:19:21Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T03:20:24Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Revisit"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -26,9 +26,6 @@
   ],
   "pending": [
     {
-      "name": "Reeds of the Drowned Light"
-    },
-    {
       "name": "Compare drafts · macOS"
     },
     {
@@ -41,5 +38,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T03:19:25Z"
+  "checked": "2026-12-29T03:20:28Z"
 }
