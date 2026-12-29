@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T06:46:20Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T07:14:25Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -24,9 +24,6 @@
   ],
   "pending": [
     {
-      "name": "Field inspection · mobile"
-    },
-    {
       "name": "Reeds of the Drowned Light"
     },
     {
@@ -36,5 +33,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T07:12:00Z"
+  "checked": "2026-12-29T07:14:35Z"
 }
