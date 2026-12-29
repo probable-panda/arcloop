@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T15:24:03Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -48,7 +43,10 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T15:27:04Z"
+  "checked": "2026-12-29T15:28:52Z"
 }
