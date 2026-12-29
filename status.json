@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T17:09:59Z"
+    "name": "Compare drafts · macOS",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T17:12:44Z"
   },
   "upcoming": {
-    "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "name": "Cargo recovery + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -27,9 +27,6 @@
   ],
   "pending": [
     {
-      "name": "Compare drafts · macOS"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -45,5 +42,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T17:10:02Z"
+  "checked": "2026-12-29T17:12:52Z"
 }
