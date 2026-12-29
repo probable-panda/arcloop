@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Copper Grade",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T11:51:56Z"
+  },
+  "upcoming": {
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Copper Grade",
-      "post": "loop-20261229t090135z-p89"
-    },
     {
       "name": "Tidekeepers"
     },
@@ -43,5 +44,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T11:51:56Z"
+  "checked": "2026-12-29T11:52:14Z"
 }
