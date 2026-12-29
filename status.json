@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T20:56:34Z"
+    "name": "The Edition Room",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T20:58:57Z"
   },
   "upcoming": {
-    "name": "The Edition Room",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Edition Room",
-      "post": "loop-20261229t185139z-p129"
-    },
     {
       "name": "Apogee Tether"
     },
@@ -50,5 +46,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T20:56:45Z"
+  "checked": "2026-12-29T20:59:04Z"
 }
