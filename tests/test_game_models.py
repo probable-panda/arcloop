@@ -292,6 +292,66 @@ class AssignmentTests(unittest.TestCase):
         with self.assertRaises(records.Refused):
             projects.reconcile(path, item)
 
+    def test_neon_keeps_terminal_path_with_new_files_per_repair(self):
+        paths = []
+        def observe(work, prompt, sid, guard, **kwargs):
+            if kwargs.get("model") == games.NEON and prompt != projects.RETRO:
+                paths.append(work)
+                self.assertFalse((work / "scratch/old").exists())
+                (work / "scratch/old").touch()
+            return self.invoke(work, prompt, sid, guard, **kwargs)
+        self.agent.build = observe
+        self.pipe.quality = "CHANGES"
+        self.assertEqual(self.agent.tick(), "repair")
+        name = projects.ORDER[0]
+        old = self.agent.state["products"][name]
+        prior = self.home / "projects" / old["id"]
+        before = projects.manifest(prior)
+        self.assertFalse(paths[0].exists())
+        paths[0].mkdir()
+        (paths[0] / "interrupted").touch()
+        item = projects.create(self.home, name, self.pipe.fixture.docs, self.pipe.fixture.base, 2, old)
+        self.pipe.submit(item, observe)
+        self.assertEqual(paths, [paths[0]]*2)
+        self.assertEqual(projects.manifest(prior), before)
+        self.assertFalse(paths[0].exists())
+        self.assertTrue(list(paths[0].parent.glob("interrupted-*/interrupted")))
+
+    def test_old_neon_session_never_resumes_in_different_workspace(self):
+        self.pipe.quality = "CHANGES"
+        self.assertEqual(self.agent.tick(), "repair")
+        name = projects.ORDER[0]
+        old = self.agent.state["products"][name]
+        item = projects.create(self.home, name, self.pipe.fixture.docs, self.pipe.fixture.base, 2, old)
+        root = self.home / "projects" / item["id"]
+        built, review = projects.prior_submission(root, item)
+        self.assertEqual(built.pop("terminal"), records.key(name))
+        with patch.object(projects, "prior_submission", return_value=(built, review)):
+            with self.assertRaisesRegex(records.Refused, "terminal directory"):
+                self.pipe.submit(item, self.invoke)
+        self.assertEqual(len(self.calls), 3)
+
+    def test_neon_workspace_rejects_link_and_restores_failed_attempt(self):
+        work = self.home / "clean"
+        work.mkdir()
+        slots = self.home / "game-workspaces"
+        slots.symlink_to(self.home / "missing", target_is_directory=True)
+        with self.assertRaises(records.Refused):
+            with projects.game_workspace(self.home, "one", work, games.NEON):
+                self.fail("Unexpected parent link followed")
+        slots.unlink()
+        with self.assertRaises(providers.Unavailable):
+            with projects.game_workspace(self.home, "one", work, games.NEON) as slot:
+                (slot / "attempt").touch()
+                raise providers.Unavailable()
+        self.assertTrue((work / "attempt").exists())
+        with projects.game_workspace(self.home, "two", work, games.NEON) as other:
+            self.assertNotEqual(slot, other)
+        slot.symlink_to(work, target_is_directory=True)
+        with self.assertRaises(records.Refused):
+            with projects.game_workspace(self.home, "one", work, games.NEON):
+                self.fail("Unexpected link followed")
+
     def test_experimental_game_and_software(self):
         for kind in ["game", "software"]:
             key, item = next((k, v) for k, v in briefs.catalog(projects.ROOT).items() if v["kind"] == kind)

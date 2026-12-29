@@ -40,6 +40,16 @@ A fresh reviewer reproduced all five gameplay behaviors and requested changes. S
 
 We returned the findings to the same Gemini session. In Chromium we held D to move and Q to turn, then sent a focus-loss event without releasing either key. Both inputs stayed active in the first build. The revision cleared both, and the timed return still saved the beacon.
 
+## Two copies of the Mac app
+
+The reviewer rebuilt the game and checked that the center of a smaller window aimed at the center of the garden. The app that came with the repair still contained the old calculation. At 784 by 490 pixels it would aim 168 units left and 105 units above center.
+
+The resumed session remembered its original terminal folder. It could edit the new files, but the replacement executable landed in the old scratch space. We reproduced this with two tiny files containing 18 and 19. Reading 19 in the new folder worked. Saving a copy there failed.
+
+ArcLoop now gives each Gemini game a stable folder name and puts fresh files there each turn. We repeated the test with the same session across the build, reflection and repair. The new copy contained 19 and the original stayed untouched. That checks where the builder can write. The reviewer still needs to test the exact app that ships.
+
+Gemini also added a check for the Mac interface to the delivery tests. We ran it on the old report. All three gameplay comparisons agreed, but the missing interface check stopped the delivery. A separate build from the repaired source passed the resize and focus tests. We kept the original submission and its failed review intact.
+
 ## The next blank screen
 
 New games will rotate through Gemini Neon, Sol, Terra and Astra. The original builder keeps its repairs. We’ll credit the builder in each product report and keep the proposal credits separate.

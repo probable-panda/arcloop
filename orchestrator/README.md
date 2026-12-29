@@ -24,6 +24,8 @@ If a client is unavailable before submission, try the next choice in an empty wo
 
 The coordinator saves the assignment before copying a new game submission. On interruption it checks the digest and completes the copy. An invalid reflection or a changed reviewer copy retries only that role against the same submission. Conflicting assignments or damaged submission evidence leave the game pending for inspection while the queue continues.
 
+Gemini can remember its first terminal directory across turns. Give each game a stable directory name during implementation. Move a fresh copy into that location for the turn and move it back to the private attempt before sealing the submission. Preserve an interrupted directory separately. The game directory never holds review records or archived submissions.
+
 The Gemini route uses the existing Antigravity sign-in with its terminal sandbox, a private client home, a local tool list, no inherited MCP, disabled memory and disabled slash commands. The client must report the expected workspace, model and conversation. Reflection uses a new empty directory with tools denied, resuming the implementation conversation. All builders receive the offline workspace rules. The two clients enforce different restrictions. Keep their results separate from controlled model comparisons.
 
 ### Product screenshots

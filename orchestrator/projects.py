@@ -1,4 +1,5 @@
 """First product attempts and subsequent revisions, independent of the method score."""
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -370,6 +371,35 @@ def workspace(parent, inputs, source):
     return work
 
 
+@contextmanager
+def game_workspace(home, name, work, model):
+    """Give a resumed Gemini terminal its original path with only the new turn's files.
+
+    The coordinator owns the writer lock. No submitted files, receipts, or reviews
+    live in this directory. All moves stay on the same volume.
+    """
+    if model != game_models.NEON:
+        yield work
+        return
+    slots = home / "game-workspaces"
+    if slots.is_symlink() or (slots.exists() and not slots.is_dir()) or work.is_symlink():
+        raise Refused("Invalid game workspace")
+    slots.mkdir(mode=0o700, exist_ok=True)
+    slot = slots / key(name)
+    if slot.is_symlink() or (slot.exists() and not slot.is_dir()):
+        raise Refused("Invalid game session directory")
+    if slot.exists():
+        # Interrupted before a client returned. Keep the attempt out of the fresh workspace.
+        slot.rename(slots / ("interrupted-" + uuid4().hex))
+    work.rename(slot)
+    try:
+        yield slot
+    finally:
+        if slot.is_symlink() or not slot.is_dir() or work.exists() or work.is_symlink():
+            raise Refused("Changed game session directory")
+        slot.rename(work)
+
+
 def check_inputs(work, inputs):
     brief = work / "brief.md"
     if (work.is_symlink() or brief.is_symlink() or not brief.is_file()
@@ -495,6 +525,8 @@ def submit(home, c, guard, invoke=builder.invoke):
         if is_game(c["name"], c.get("experiment")):
             prompt += game_models.DIRECTION
         if c["previous"]:
+            if last.get("model") == game_models.NEON and last.get("terminal") != key(c["name"]):
+                raise Refused("Earlier Gemini session used a different terminal directory")
             source = root.parent / c["previous"] / last["snapshot"]
             resume = last["session"]
             choices = [last.get("model")]
@@ -513,7 +545,8 @@ def submit(home, c, guard, invoke=builder.invoke):
             save(root / "phase.json", dict(role="build", when=now(), model=model,
                                            directory=str(work.relative_to(root))))
             try:
-                reply = invoke(work, prompt, resume, guard, **({"model": model} if model else {}))
+                with game_workspace(home, c["name"], work, model) as current:
+                    reply = invoke(current, prompt, resume, guard, **({"model": model} if model else {}))
             except providers.Unavailable:
                 failure = dict(id=work.parent.name, plan=c["plan"], model=model, when=now())
                 save(work.parent / "unavailable.json", failure)
@@ -540,6 +573,8 @@ def submit(home, c, guard, invoke=builder.invoke):
         built = dict(reply, digest=key(files), work=str(work.relative_to(root)),
                      snapshot=str(snapshot.relative_to(root)), files=len(files), when=now())
         if model:
+            if model == game_models.NEON:
+                built["terminal"] = key(c["name"])
             built["unavailable"] = skipped
             save(work.parent / "assignment.json", dict(plan=c["plan"], build=key(built), submission=built,
                  session=built["session"], model=model, unavailable=skipped))
