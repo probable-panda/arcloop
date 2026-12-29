@@ -1,0 +1,16 @@
+{
+  "gap": "Compare drafts, Under the Varnish and A systems language for agents missed check 3. Reeds of the Drowned Light reached all five checks and remained blocked. The record leaves open whether dividing continuous work into independently produced pieces preserves effects that cross the cuts. Correct lengths and convincing individual pieces can conceal a lost contribution at every join.",
+  "goal": "Give a radio drama sound editor a local Mac mixing desk for building a continuous episode from synthetic voices, footsteps and room tones. Let the editor audition transitions, deliver separate reels and prove that joining the reels preserves the sound of the continuous performance.",
+  "hypothesis": "Partition invariance is the workflow hypothesis. Moving cuts through active effects should leave every decoded sample unchanged. Measure differing sample counts across cut placements, the first mismatch in the empty memory control and the number of unchanged reels unnecessarily replaced during recovery.",
+  "kind": "software",
+  "requirements": [
+    "Generate a repeatable 48 kHz episode with three named tracks, isolated calibration clicks and a printed sample index for every cue. Support trimming, overlapping clips and gain ramps with endpoints placed at individual samples.",
+    "Route footsteps through a feedback delay and use the voice track to lower the room tone with a gradual release. Show the delay return and room gain at any selected sample so the editor can trace an audible change to its source.",
+    "Let the editor place reel boundaries inside a gain ramp, a delay tail and a gain release. Render the continuous episode and separate lossless reels, including the final decay exactly once. Display each reel's first sample index and sample count.",
+    "Reassemble delivered reels in order and compare their decoded samples against the continuous render. Report the first differing sample, affected channel, peak absolute difference and total differing samples. Withhold delivery clearance whenever a sample differs or the duration changes.",
+    "Allow a failed reel to be rebuilt from the preceding audio history without replacing intact reels. After a cue edit, identify which reels contain changed sound, refresh those reels and retain a comparison record showing which previously delivered reels remained identical."
+  ],
+  "scenario": "Place a single left channel click at sample 47999 with a delay of 12000 samples and half gain per repeat. Split at sample 48000 during a voice release. The first echo belongs at sample 59999. For the negative control, replace the second reel with an equal length render started with empty delay memory but the correct voice release. The comparison must locate the missing echo at 59999 despite matching durations. Rebuild the reel and recover zero differing samples.",
+  "title": "The Last Echo",
+  "transfer": "Check transfer on a textile mill pattern designer that divides a continuous woven design into loom panels. Move panel boundaries through an active repeat and compare every joined thread crossing with the uninterrupted design. Reset the repeat phase on one panel to measure detection and selective repair."
+}
