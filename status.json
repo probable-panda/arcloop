@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Checking publication",
-    "started": "2026-12-29T19:19:55Z"
+    "name": "The Public Copy",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-29T19:22:42Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Inventory + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -46,5 +46,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T19:22:04Z"
+  "checked": "2026-12-29T19:22:52Z"
 }
