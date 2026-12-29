@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T10:13:25Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Design a new brief",
     "task": "Coverage review"
@@ -40,5 +35,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:23:49Z"
+  "checked": "2026-12-29T10:27:38Z"
 }
