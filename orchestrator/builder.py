@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import time
 
+from . import media
 from .providers import Unavailable, _session
 
 REFLECTION = """In this same implementation session reflect on this revision without tools or edits.
@@ -94,13 +95,17 @@ def extract(stream, session):
     return dict(session=sid, text=message, commands=commands, tools=tools, succeeded=success)
 
 
-def invoke(work, prompt, session, guard):
+def invoke(work, prompt, session, guard, *, screenshot=None):
     """Guard the process while it works. Keep its temporary home outside the deliverable."""
     guard()
     with tempfile.TemporaryDirectory(prefix="project-home-", dir=work.parent) as client:
         env = {"HOME": client, "CODEX_HOME": str(Path.home() / ".codex"), "PATH": os.environ["PATH"],
                "TMPDIR": str(work / "scratch")}
         args = command(session, prompt == REFLECTION)
+        if screenshot is not None:
+            preview = Path(client) / "review.png"
+            preview.write_bytes(screenshot)
+            args[2:2] = ["--image", str(preview)]
         shell = dict(HOME=str(work / "scratch"), TMPDIR=str(work / "scratch"),
                      PATH=env["PATH"], LANG="en_US.UTF-8")
         # TOML inline table. Keep the login environment out of project commands.
@@ -137,6 +142,8 @@ def invoke(work, prompt, session, guard):
                     proc.wait(timeout=5)
                 stream.seek(0)
                 result = extract(stream, session)
+                if screenshot is not None:
+                    result["preview"] = media.digest(screenshot)
                 return dict(result, seconds=round(time.monotonic()-started, 1))
             except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
                 raise Unavailable("Project client error") from exc

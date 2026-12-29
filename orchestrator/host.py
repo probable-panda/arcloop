@@ -280,16 +280,19 @@ class Coordinator:
                 raise Refused("Unexpected brief release")
             return commit, proposals.pages(c, self.method(commit))
         if c.get("kind") == "project":
-            verified = projects.reconcile(self.folder, c)
+            captures = {}
+            verified = projects.reconcile(self.folder, c, captures=captures)
             post = public.project_article(c, verified)
             base = c["release_base"]
-            commit = self.repo.prepare(base, post, "Record first pass or repair for " + c["name"])
+            changes = {**post, **captures}
+            commit = self.repo.prepare(base, changes, "Record first pass or repair for " + c["name"])
             docs = self.method(base)
             path, text = next(iter(post.items()))
             if (c.get("commit", commit) != commit or self.method(commit) != docs or
-                    self.repo.changed(base, commit) != [path] or self.repo.read(commit, path) != text):
+                    self.repo.changed(base, commit) != sorted(changes) or self.repo.read(commit, path) != text
+                    or any(self.repo.capture(commit, k) != data for k, data in captures.items())):
                 raise Refused("Unexpected product report")
-            return commit, public.render(docs, post)
+            return commit, public.render(docs, post, captures)
         docs = self.method(c["base"])
         plan = load(self.folder / "plan.json")
         result = c["result"]
@@ -357,7 +360,9 @@ class Coordinator:
                     return self.finish("superseded", True)
         # Verify a fresh read of the remote and the actual deployed consumer.
         post_path = next(p for p in self.repo.changed(parent, commit) if p.startswith("journal/posts/"))
-        remote_pages = public.render(self.method(tip), {post_path: self.repo.read(tip, post_path)})
+        captures = {"journal/" + k: self.repo.capture(tip, "journal/" + k)
+                    for k in pages if k.startswith("assets/")}
+        remote_pages = public.render(self.method(tip), {post_path: self.repo.read(tip, post_path)}, captures)
         if c.get("kind") == "brief":
             item = c["result"]["item"]
             if self.repo.read(tip, briefs.path(item)) != briefs.encode(item):

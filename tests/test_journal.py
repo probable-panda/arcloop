@@ -33,6 +33,18 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    def test_proposals_link_to_a_later_build_only(self):
+        proposal = dict(tags={"project": ["ArcLoop", "Agent proposals", "Demo"]},
+                        cover="loop.svg", date=2, slug="demo", assets={"loop.svg"})
+        report = dict(tags={"project": ["ArcLoop", "Product builds", "Demo", "Agent proposals"]},
+                      date=3, slug="demo-build", cover="first.png", alt="A captured result")
+        other = dict(report, tags={"project": ["ArcLoop", "Product builds", "Demo 2", "Agent proposals"]})
+        build.link_build_covers([proposal, other, dict(report, date=1)])
+        self.assertEqual(proposal["cover"], "loop.svg")
+        build.link_build_covers([dict(report, date=4, cover="later.png"), proposal, report])
+        self.assertEqual(proposal["illustrated_by"], "demo-build")
+        self.assertEqual(proposal["cover"], "first.png")
+
     @unittest.skipUnless(shutil.which('node'), 'Node is required for the journal reader')
     def test_status_reader(self):
         subprocess.run(['node', str(Path(__file__).with_name('journal_status.cjs')),

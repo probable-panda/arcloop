@@ -1,5 +1,6 @@
 """Release transport for a dedicated, single-owner bare repository."""
 
+import json
 import os
 import re
 import subprocess
@@ -7,6 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 from journal import briefs
+from . import media
 
 _GITHUB = "https://github.com/probable-panda/arcloop"
 _MAIN = "refs/heads/main"
@@ -186,6 +188,16 @@ class Store:
             self._directory(entries, directory)
         return self._blob(entries[path]) if path in entries else None
 
+    def capture(self, sha, name):
+        if not media.COVER.fullmatch(name):
+            raise RuntimeError("Unexpected capture name")
+        meta = self._entries(sha).get(_path(name))
+        _regular(meta)
+        oid = meta.split()[2].decode()
+        if int(self._git("cat-file", "-s", oid)) > media.LIMIT:
+            raise RuntimeError("Oversized capture")
+        return self._git("cat-file", "blob", oid)
+
     def files(self, sha: str, prefix: str = "docs", *, names=None) -> dict[str, str]:
         root = _path(prefix)
         entries = self._entries(sha)
@@ -203,7 +215,7 @@ class Store:
                     result[name] = self._blob(meta)
         return result
 
-    def _tree(self, base: str, changes: dict[str, str]) -> str:
+    def _tree(self, base: str, changes: dict) -> str:
         entries = self._entries(base)
         proposed = [p for p in changes if p.startswith(briefs.DIRECTORY + "/")]
         if proposed:
@@ -218,19 +230,33 @@ class Store:
         updates = {}
         for name, value in changes.items():
             path = _path(name)
-            if name in _DOCS:
+            cover = media.COVER.fullmatch(name)
+            if cover:
+                post = "journal/posts/" + cover[1] + ".md"
+                if (path in entries or set(changes) != {post, name}
+                        or not isinstance(changes[post], str) or not isinstance(value, bytes)
+                        or media.clean(value) != value):
+                    raise RuntimeError("Expected one fresh product screenshot and its report")
+                try:
+                    meta, _ = json.JSONDecoder().raw_decode(changes[post])
+                except (ValueError, RecursionError) as error:
+                    raise RuntimeError("Missing product report") from error
+                if not isinstance(meta, dict) or meta.get("cover") != Path(name).name:
+                    raise RuntimeError("Unreferenced product screenshot")
+                mode = b"100644"
+            elif name in _DOCS:
                 mode = _regular(entries.get(path))
                 self._blob(entries[path])  # Rollback must be able to read the original.
             elif (_POST.fullmatch(name) or name in proposed) and path not in entries:
                 mode = b"100644"
             else:
                 raise RuntimeError(f"Release cannot write {name}")
-            if not isinstance(value, str) or "\0" in value:
+            if not cover and (not isinstance(value, str) or "\0" in value):
                 raise RuntimeError("Expected text")
             for directory in _parents(path):
                 self._directory(entries, directory)
                 directories.add(directory)
-            updates[path] = mode, value
+            updates[path] = mode, value if cover else value.encode()
 
         # ls-tree -t includes directories, so check every affected component.
         # Unrelated paths need not be valid UTF-8 or unique under case folding.
@@ -241,7 +267,7 @@ class Store:
                 raise RuntimeError("Case-insensitive path collision")
 
         for path, (mode, value) in updates.items():
-            oid = self._git("hash-object", "-w", "--stdin", data=value.encode()).strip()
+            oid = self._git("hash-object", "-w", "--stdin", data=value).strip()
             entries[path] = mode + b" blob " + oid
 
         # Build only the affected directories, from leaves to root. No checkout,
@@ -258,7 +284,7 @@ class Store:
             raise RuntimeError("Empty release")
         return entries[b""].split()[2].decode()
 
-    def prepare(self, base: str, changes: dict[str, str], title: str) -> str:
+    def prepare(self, base: str, changes: dict, title: str) -> str:
         if not title.strip() or not title.isprintable():
             raise RuntimeError("Expected a one-line release title")
         tree = self._tree(base, changes)
@@ -271,7 +297,7 @@ class Store:
         self._git("update-ref", "refs/arcloop/prepared/" + commit, commit)
         return commit
 
-    def _verify(self, commit: str, expected: Optional[str] = None) -> tuple[str, dict[str, str]]:
+    def _verify(self, commit: str, expected: Optional[str] = None) -> tuple[str, dict]:
         # Validate the actual parent and tree even if the caller recovered the
         # candidate from disk. Reconstructing the tree catches hidden mode or
         # empty-directory changes that a list of paths alone would miss.
@@ -287,7 +313,7 @@ class Store:
             path = _path(name)
             if path not in entries:
                 raise RuntimeError("Release cannot remove files")
-            changes[name] = self._blob(entries[path])
+            changes[name] = self.capture(commit, name) if media.COVER.fullmatch(name) else self._blob(entries[path])
         if tree != self._tree(base, changes):
             raise RuntimeError("Release tree includes unauthorized changes")
         return base, changes

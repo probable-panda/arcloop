@@ -8,7 +8,7 @@ from urllib import request, error
 from xml.etree import ElementTree
 
 from journal import build, start
-from . import replay
+from . import media, replay
 from .exercises import TOPICS
 
 LABELS = {"codex": "Codex (version unknown)", "claude": "Claude (version unknown)",
@@ -93,7 +93,7 @@ def article(cycle, result, recent, plan, outputs):
     return {path: text}
 
 
-def render(docs, post):
+def render(docs, post, captures=None):
     """Check the actual public consumer on a fresh tree, using only installed code."""
     expected = {"docs/" + name for name in start.PAGES}
     if set(docs) != expected or len(post) != 1:
@@ -113,10 +113,21 @@ def render(docs, post):
         finally:
             start.ROOT = old
         entry = build.read_post(path)
-        page = build.article(entry)
+        assets = {}
+        if captures:
+            if len(captures) != 1:
+                raise ValueError("Expected a single reviewed cover")
+            filename, data = next(iter(captures.items()))
+            match = media.COVER.fullmatch(filename)
+            if (not match or match[1] != entry["slug"] or entry["cover"] != Path(filename).name
+                    or not isinstance(data, bytes) or media.clean(data) != data):
+                raise ValueError("Unexpected report cover")
+            (root / entry["cover"]).write_bytes(data)
+            assets["assets/" + entry["cover"]] = data
+        page = build.article(entry, cover_dir=root if captures else None)
         if entry["title"] not in page or any(value not in workflow for value in docs.values()):
             raise ValueError("Missing article or instructions")
-        return {entry["slug"] + "/": page.encode(), "start/workflow.txt": workflow.encode()}
+        return {entry["slug"] + "/": page.encode(), "start/workflow.txt": workflow.encode(), **assets}
 
 
 def live(commit, pages):
@@ -203,8 +214,10 @@ def project_article(c, result):
                 published=result["when"],
                 cover="loop.svg", alt="The ArcLoop mark", workflow=c["base"][:10],
                 models=[LABELS["codex"]])
+    if result.get("screenshot"):
+        meta.update(cover="loop-" + c["id"] + ".png", alt=f"{project} running in the reviewed build")
     body = [json.dumps(meta, indent=2, ensure_ascii=False),
-            f"The builder took the {project} brief into a private workspace with the nine workflow pages. "
+            f"The builder started {project} in a private workspace with the nine workflow pages. "
             f"We saved {result['files']} files, asked the builder to reflect in the same session "
             "and gave a new reviewer a clean copy.",
             "## What the reviewer could verify"]

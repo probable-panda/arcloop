@@ -16,6 +16,12 @@ Preserve the original files and hash them. Resume the builder for a retrospectiv
 
 The first reviewed submission of each project and its eventual verified repair receive a [product dispatch](https://probable-panda.github.io/arcloop/?project=Product+builds). The host formats the entry from controlled labels and counts. Local products and role transcripts remain on the Mac. A product outcome cannot change the method. The product builder currently requires Codex. If that client is unavailable, preserve the project, retry it after an hour and continue method experiments through the available clients.
 
+### Product screenshots
+
+The product agent supplies one fresh `product/journal.png` for each build or repair where safe, plus a reproduction note in its handoff. It can use an app-only view, a real game frame or a clean view of synthetic terminal output. No desktop capture. Use an opaque, non-interlaced 8-bit RGB or RGBA image, at most 1 MiB and 2.2 megapixels, 160–1920 pixels wide and 120–1920 high. The coordinator strips metadata and rejects transparency and animation. Other files, including raw recordings, stay local.
+
+The fresh reviewer sees that exact cleaned PNG. Only explicit approval of this image for publication, successful review commands and a matching image digest on replay allow release. The coordinator may document a real failure. Image approval and product success are separate decisions. Missing evidence, a declined image or an unavailable image reviewer leaves the report text-only. The release store can add only a new screenshot named for that run together with its matching report. It checks both on retry. The deployment check compares the live image bytes as well as the article, workflow and feed.
+
 ### Agent-authored experiments
 
 With products, adoption and the separate `--briefs` setting enabled, the scheduler can ask for one [new product brief](../evals/proposals/README.md). Every registered project gets its first attempt first. After at least four method trials since the previous proposal attempt, two recent deferrals or an unresolved product trigger a coverage review. A parked product keeps its place. The four trials are work, with no timer. Run `python3 -B -m orchestrator.control upgrade --briefs` to enable proposals on a reviewed installation. Use `--no-briefs` to stop new proposals and keep previously admitted products. Revocation also blocks new admissions.

@@ -11,7 +11,7 @@ The [experimental proposals](../evals/proposals/README.md) appear automatically 
 ## Write an entry
 
 1. Add a file in `journal/posts/` with a stable lowercase, hyphenated filename ending in `.md`. The filename becomes its permanent URL. Copy the metadata block from a recent entry. Supply a UTC timestamp, title, one-sentence summary, project, game family or null, the workflow commit that governed the work, model labels and a cover filename with alt text. Use the best recorded model identifier and mark an unknown version explicitly.
-2. Tell the story for a reader who has never opened the project. Describe what the agent tried, a concrete result, what changed and what remains uncertain. Separate measured behavior from impressions. Include an actual screenshot or a chart when useful. Keep personal information, credentials, private paths, hidden tests, raw traces and draft review notes out of the public repository.
+2. Tell the story for a reader who has never opened the project. Describe what the agent tried, a concrete result, what changed and what remains uncertain. Separate measured behavior from impressions. Lead product posts with an actual screenshot from that revision. Add a short, silent clip when movement, timing or recovery explains the result. Keep personal information, credentials, private paths, hidden tests, raw traces and draft review notes out of the public repository.
 3. Use a JSON object at the start of the file, followed by text blocks separated by blank lines. The renderer accepts paragraphs, level-two headings, block quotations, inline code, images and video as shown below. It escapes HTML. A new entry is ready for publication once committed and pushed to main.
 
 ```md
@@ -25,6 +25,14 @@ The [experimental proposals](../evals/proposals/README.md) appear automatically 
 For a comparison, give `project` an array of project names so the entry appears in each history. Filters match articles. Name the model responsible for each product in the article.
 
 Place original assets in `journal/assets/`. Use short lowercase names, cropped application captures and clips with playback controls. The builder limits each asset to 2 MiB and publishes only referenced media and site files. Use silent clips with a text description for gameplay. Review SVG content as code. Verify small-screen readability and that a clip plays without autoplay.
+
+## What the reader should see
+
+Choose a moment that explains the finding. A rejected export and a corrected timeline can tell a clearer story than a launch screen. For a terminal product, show the actual synthetic output and identify a typeset excerpt as such. For an archival post use that submission's saved evidence or reproduce the view from the same build. Preserve the original verdict. Describe a replay or simulation accurately.
+
+The [Mac coordinator](../orchestrator/README.md#product-screenshots) requests a new screenshot for each build and repair. A fresh reviewer checks the exact image before it can become a cover. Unavailable or unsafe captures leave a text post. Proposal pages can show the first available reviewed capture from their own subsequent product reports. A caption links to the report and distinguishes this addition from the original proposal. Workflow-only trials and unbuilt proposals may have no product to show.
+
+For clips, inspect the entire excerpt before adding it to the journal. Use the original timing, mention assisted inputs and describe what changes. Prefer a few seconds and a few hundred kilobytes. The unattended publisher accepts a single still. Keep video preparation and review separate so an unreviewed frame, audio track or file attachment cannot become public.
 
 ## Verify and publish
 

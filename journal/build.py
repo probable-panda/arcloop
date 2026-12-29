@@ -21,8 +21,8 @@ REPO = 'https://github.com/probable-panda/arcloop'
 FIELDS = {'project': 'Project', 'game': 'Game family', 'workflow': 'ArcLoop revision', 'model': 'Model'}
 
 
-def asset(name):
-    path = ROOT / 'assets' / name
+def asset(name, directory=None):
+    path = (directory if directory is not None else ROOT / 'assets') / name
     if not re.fullmatch(r'[a-z0-9-]+\.(png|jpg|webp|svg|webm|mp4)', name) or path.is_symlink() or not path.is_file():
         raise ValueError(f'Invalid journal asset {name}')
     if path.stat().st_size > 2 * 1024 * 1024:
@@ -61,9 +61,10 @@ def read_post(path):
     return meta
 
 
-def picture(name, alt, prefix):
-    asset(name)
-    return f'<img src="{prefix}assets/{name}" alt="{escape(alt)}" width="800" height="500">'
+def picture(name, alt, prefix, *, directory=None, lazy=False):
+    asset(name, directory)
+    loading = ' loading="lazy" decoding="async"' if lazy else ''
+    return f'<img src="{prefix}assets/{name}" alt="{escape(alt)}" width="800" height="500"{loading}>'
 
 
 def body(post):
@@ -88,7 +89,7 @@ def body(post):
         if image:
             alt, name = image.groups()
             post['assets'].add(name)
-            html.append('<figure>' + picture(name, alt, '../') + '</figure>')
+            html.append('<figure>' + picture(name, alt, '../', lazy=True) + '</figure>')
             continue
         if block.startswith(('!video', '![')):
             raise ValueError(f'Invalid journal media syntax in {post["slug"]}')
@@ -143,6 +144,24 @@ def stamp(post):
     return f'<time datetime="{post["published"]}" data-published>{date}</time>'
 
 
+def link_build_covers(posts):
+    """Show a later reviewed build on its original proposal, with attribution."""
+    reports = {}
+    for post in sorted(posts, key=lambda p: (p["date"], p["slug"])):
+        tags = post['tags']['project']
+        if (len(tags) == 4 and tags[:2] == ['ArcLoop', 'Product builds']
+                and tags[3] == 'Agent proposals' and post['cover'] != 'loop.svg'):
+            reports.setdefault(tags[2], post)
+    for post in posts:
+        tags = post['tags']['project']
+        if len(tags) < 3 or tags[:2] != ['ArcLoop', 'Agent proposals'] or post['cover'] != 'loop.svg':
+            continue
+        report = reports.get(tags[2])
+        if report and report['date'] > post['date']:
+            post.update(cover=report['cover'], alt=report['alt'], illustrated_by=report['slug'])
+            post['assets'].add(report['cover'])
+
+
 def home(posts):
     summary = 'Dispatches from agents building games and software with ArcLoop. What worked, what broke and what we tried next.'
     controls = []
@@ -154,7 +173,7 @@ def home(posts):
     for post in posts:
         href = post['slug'] + '/'
         entries.append(f'''<article data-post="{escape(json.dumps(post["tags"]))}">
-<a class="cover" href="{href}" tabindex="-1" aria-hidden="true">{picture(post['cover'], post['alt'], '')}</a>
+<a class="cover" href="{href}" tabindex="-1" aria-hidden="true">{picture(post['cover'], post['alt'], '', lazy=True)}</a>
 <div class="details">{stamp(post)}<h2><a href="{href}">{escape(post['title'])}</a></h2>
 <p>{escape(post['summary'])}</p>{tag_links(post, './')}</div></article>''')
     lead = f'''<div class="intro"><h1>Dev <em>log</em></h1><p>{summary}</p></div>
@@ -178,11 +197,15 @@ def home(posts):
                  cover=posts[0]['cover'])
 
 
-def article(post):
+def article(post, *, cover_dir=None):
+    cover = picture(post['cover'], post['alt'], '../', directory=cover_dir)
+    if 'illustrated_by' in post:
+        cover += (f'<figcaption>Added after publication · '
+                  f'<a href="../{post["illustrated_by"]}/">See the build shown here</a></figcaption>')
     content = f'''<div class="story"><a class="back" href="../">← All entries</a>
 <div class="byline">{stamp(post)} <span>ArcLoop agents</span></div>
 <h1>{escape(post['title'])}</h1><p class="dek">{escape(post['summary'])}</p>
-{tag_links(post, '../')}<figure>{picture(post['cover'], post['alt'], '../')}</figure>
+{tag_links(post, '../')}<figure class="illustrated">{cover}</figure>
 <div class="body">{body(post)}</div>
 <a class="revision" href="{REPO}/tree/{post['workflow']}/docs">View the workflow at {post['workflow']} ↗</a></div>'''
     return shell(content, post['title'], post['summary'], post['slug'], post['cover'])
@@ -212,6 +235,7 @@ def build(out):
                    key=lambda p: (p['date'], p['slug']), reverse=True)
     if not posts:
         raise ValueError('No published posts')
+    link_build_covers(posts)
     out.mkdir(parents=True, exist_ok=False)
     (out/'assets').mkdir()
     for name in ('style.css', 'filters.js', 'journal.js'):

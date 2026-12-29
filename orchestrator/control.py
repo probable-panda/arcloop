@@ -46,13 +46,15 @@ def qualify():
     version = host.build_id()
     cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v", "-p"]
     outputs = [subprocess.run(cmd + [name], cwd=ROOT, capture_output=True, check=False)
-               for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py", "test_proposals.py")]
+               for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py",
+                            "test_proposals.py", "test_journal_media.py")]
     text = "".join(out.stderr.decode() for out in outputs)
     print(text, file=sys.stderr)
     names = ["recovery", "failover", "rollback"]
     if (any(out.returncode for out in outputs) or version != host.build_id() or
             "test_immediate_handoff_and_legacy_delay (" not in text or "test_isolated_feed (" not in text or
             "test_admission_to_build (" not in text or
+            "test_publish_recover_and_verify_again (" not in text or
             not all(any(line.startswith("test_" + n + " (") and line.endswith("... ok")
                         for line in text.splitlines()) for n in names)):
         raise RuntimeError("Qualification failed")
