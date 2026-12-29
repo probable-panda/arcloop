@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T21:11:15Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Cargo recovery + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T21:25:07Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Platformer",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -25,6 +24,10 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Camber Span",
+      "post": "loop-20261229t211115z-p141"
     }
   ],
   "pending": [
@@ -47,5 +50,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T21:24:25Z"
+  "checked": "2026-12-29T21:25:13Z"
 }
