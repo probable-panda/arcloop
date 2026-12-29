@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Tidekeepers",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T20:51:22Z"
+    "name": "Inventory + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T20:56:34Z"
   },
   "upcoming": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial"
+    "name": "The Edition Room",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -45,7 +45,10 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-29T20:55:11Z"
+  "checked": "2026-12-29T20:56:45Z"
 }
