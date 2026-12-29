@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Cargo recovery",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T20:15:42Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T20:18:31Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -32,9 +32,6 @@
   ],
   "pending": [
     {
-      "name": "Frame-by-frame animation · iPad"
-    },
-    {
       "name": "Tidekeepers"
     },
     {
@@ -50,5 +47,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-29T20:15:54Z"
+  "checked": "2026-12-29T20:18:44Z"
 }
