@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Apogee Tether",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2026-12-29T10:32:26Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T10:46:05Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Under the Varnish",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -24,6 +24,10 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Apogee Tether",
+      "post": "loop-20261229t103226z-p93"
     }
   ],
   "pending": [
@@ -40,5 +44,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:45:17Z"
+  "checked": "2026-12-29T10:46:06Z"
 }
