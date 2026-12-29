@@ -3,7 +3,7 @@
   "current": {
     "name": "Apogee Tether",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-29T21:35:48Z"
   },
   "upcoming": {
@@ -47,5 +47,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T21:36:02Z"
+  "checked": "2026-12-29T21:39:22Z"
 }
