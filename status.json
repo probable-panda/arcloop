@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T10:07:22Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T10:13:25Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -35,7 +35,10 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:10:46Z"
+  "checked": "2026-12-29T10:13:36Z"
 }
