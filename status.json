@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Checking publication",
-    "started": "2026-12-29T08:56:33Z"
+    "name": "Copper Grade",
+    "task": "First build",
+    "phase": "Building",
+    "started": "2026-12-29T09:01:35Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -36,5 +36,5 @@
       "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T09:00:59Z"
+  "checked": "2026-12-29T09:01:47Z"
 }
