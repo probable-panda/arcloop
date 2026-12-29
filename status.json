@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Design a new brief",
-    "task": "Coverage review"
+    "task": "Coverage review",
+    "phase": "Drafting and reviewing",
+    "started": "2026-12-29T10:27:38Z"
+  },
+  "upcoming": {
+    "name": "New experiment",
+    "task": "If accepted after review"
   },
   "waiting": null,
   "repairs": [
@@ -35,5 +40,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T10:27:38Z"
+  "checked": "2026-12-29T10:27:56Z"
 }
