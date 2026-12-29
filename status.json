@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T22:57:33Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T23:02:40Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Design a new brief",
+    "task": "Coverage review"
   },
   "waiting": null,
   "repairs": [
@@ -44,7 +44,10 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
-  "checked": "2026-12-29T23:00:25Z"
+  "checked": "2026-12-29T23:02:43Z"
 }
