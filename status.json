@@ -1,11 +1,16 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T22:57:33Z"
   },
-  "waiting": "Paused",
+  "upcoming": {
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
+  },
+  "waiting": null,
   "repairs": [
     {
       "name": "Camber Span",
@@ -22,9 +27,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Compare drafts · macOS"
-    },
     {
       "name": "Copper Grade"
     },
@@ -44,5 +46,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T22:55:56Z"
+  "checked": "2026-12-29T22:57:33Z"
 }
