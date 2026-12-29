@@ -1,0 +1,16 @@
+{
+  "gap": "Tidekeepers and Reeds of the Drowned Light reached all five checks and remained blocked. The record leaves open whether a workflow can catch a consequential event between valid states. A brief collision can disappear from every saved pose, while an overly generous safety margin can rule out a usable route.",
+  "goal": "Give a museum installation lead a local rehearsal desk for moving oversized exhibits through a furnished gallery. On one Mac, use synthetic floor plans to stage a crew's moves, locate the first point of contact and issue a replayable move sheet for a safe route.",
+  "hypothesis": "Continuous clearance decisions will distinguish brief contact from a close pass even when both routes have clear endpoints. Measure missed contacts, false stops and first contact angle error across paired wall offsets and different replay speeds. The decision and contact angle should remain stable as speed changes.",
+  "kind": "software",
+  "requirements": [
+    "Open a synthetic gallery with dimensioned walls, movable plinths and rectangular exhibits. Selecting an exhibit shows its footprint, pivot and shortest distance to the nearest obstacle in floor units.",
+    "Build a move sheet from straight pushes and turns about the selected pivot. Each move starts at the preceding finish pose. Scrubbing the sheet shows the exhibit and its swept area against the current floor plan.",
+    "Check the entire motion between poses. Treat touching as contact. Report the first blocked move, the obstacle and the distance pushed or angle turned at first contact to within 0.01 unit or 0.01 degree.",
+    "Stop rehearsal at first contact and withhold the crew sheet. Let the lead insert a detour and resume from the last safe pose. Recheck all later moves, including those of other exhibits that use the vacated space.",
+    "Save and reopen the plan locally. A cleared crew sheet reproduces the ordered moves and final footprints. Moving a plinth into a cleared route withdraws clearance and identifies the newly blocked move before the sheet can be issued again."
+  ],
+  "scenario": "Center a 6 by 8 exhibit at the origin with its 6 unit side horizontal. Place a long vertical wall 4.99 units to the right. A 90 degree turn about the center starts and ends clear yet hits the wall between poses. Recover by pushing left 1 unit, turning and pushing right 1 unit. For the negative control, repeat the original turn with the wall 5.01 units to the right. It must clear without a detour.",
+  "title": "The Turn Gallery",
+  "transfer": "Check transfer on a local rotary packaging machine simulator. Pair a carton flap that clips a guide midway through folding with one that narrowly clears it. Compare missed strikes, false stops and first strike angle error across playback speeds."
+}
