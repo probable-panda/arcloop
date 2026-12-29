@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T16:56:53Z",
-    "builder": "Gemini 4 Neon High"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T17:09:59Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -21,6 +20,9 @@
     },
     {
       "name": "Apogee Tether"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -43,5 +45,5 @@
       "name": "A systems language for agents"
     }
   ],
-  "checked": "2026-12-29T17:07:13Z"
+  "checked": "2026-12-29T17:10:02Z"
 }
