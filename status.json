@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Design a new brief",
-    "task": "Coverage review",
-    "phase": "Drafting and reviewing",
-    "started": "2026-12-29T07:32:43Z"
+    "name": "Under the Varnish",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T07:35:17Z"
   },
   "upcoming": {
-    "name": "New experiment",
-    "task": "If accepted after review"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Under the Varnish"
-    },
     {
       "name": "A systems language for agents"
     },
@@ -36,5 +33,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T07:32:46Z"
+  "checked": "2026-12-29T07:35:20Z"
 }
