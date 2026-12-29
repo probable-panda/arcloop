@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-29T13:04:15Z"
+    "name": "Tidekeepers",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-29T13:07:06Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Tidekeepers"
-    },
     {
       "name": "Apogee Tether",
       "post": "loop-20261229t103226z-p93"
@@ -51,5 +48,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T13:04:22Z"
+  "checked": "2026-12-29T13:07:12Z"
 }
