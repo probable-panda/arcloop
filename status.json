@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-29T07:14:25Z"
   },
   "upcoming": {
@@ -33,5 +33,5 @@
       "name": "Frame-by-frame animation · iPad"
     }
   ],
-  "checked": "2026-12-29T07:14:35Z"
+  "checked": "2026-12-29T07:17:24Z"
 }
