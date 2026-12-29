@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Apogee Tether",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-29T19:06:08Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-29T19:10:09Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -21,6 +21,9 @@
     {
       "name": "The Edition Room",
       "post": "loop-20261229t185139z-p129"
+    },
+    {
+      "name": "Apogee Tether"
     }
   ],
   "pending": [
@@ -43,5 +46,5 @@
       "name": "Field inspection · mobile"
     }
   ],
-  "checked": "2026-12-29T19:08:51Z"
+  "checked": "2026-12-29T19:10:10Z"
 }
