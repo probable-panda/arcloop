@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T20:46:27Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
@@ -25,6 +19,9 @@
     },
     {
       "name": "Camber Span"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -51,5 +48,5 @@
       "post": "loop-20261230t203612z-p245"
     }
   ],
-  "checked": "2026-12-30T20:52:02Z"
+  "checked": "2026-12-30T20:54:52Z"
 }
