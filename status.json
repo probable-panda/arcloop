@@ -3,7 +3,7 @@
   "current": {
     "name": "The House Goes Dark",
     "task": "Improve a measured limitation",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T03:56:29Z"
   },
   "upcoming": {
@@ -55,5 +55,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T03:56:46Z"
+  "checked": "2026-12-30T03:59:19Z"
 }
