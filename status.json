@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T11:51:31Z"
+  },
+  "upcoming": {
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -51,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:51:31Z"
+  "checked": "2026-12-30T11:51:49Z"
 }
