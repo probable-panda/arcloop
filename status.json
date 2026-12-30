@@ -3,7 +3,7 @@
   "current": {
     "name": "Compare drafts · macOS",
     "task": "Recover unsaved comparisons",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T13:11:10Z"
   },
   "upcoming": {
@@ -55,5 +55,5 @@
       "post": "loop-20261230t124259z-p206"
     }
   ],
-  "checked": "2026-12-30T13:17:30Z"
+  "checked": "2026-12-30T13:17:50Z"
 }
