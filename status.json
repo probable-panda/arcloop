@@ -3,7 +3,7 @@
   "current": {
     "name": "Issue triage",
     "task": "Repair a retired filter",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T01:34:43Z"
   },
   "upcoming": {
@@ -52,5 +52,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:38:15Z"
+  "checked": "2026-12-30T01:38:33Z"
 }
