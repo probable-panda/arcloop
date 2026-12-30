@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T13:30:04Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T13:32:43Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Reorder frames without losing timing"
   },
   "waiting": null,
   "repairs": [
@@ -25,9 +25,6 @@
     },
     {
       "name": "Camber Span"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Brass Meridian"
@@ -59,5 +56,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:30:09Z"
+  "checked": "2026-12-30T13:32:46Z"
 }
