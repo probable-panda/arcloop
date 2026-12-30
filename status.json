@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A scanner written in Fern",
-    "phase": "Independent review",
-    "started": "2026-12-30T00:58:50Z"
+    "name": "Platformer + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T01:07:05Z"
   },
   "upcoming": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial"
+    "name": "Issue triage",
+    "task": "Repair a retired filter"
   },
   "waiting": null,
   "repairs": [
@@ -30,6 +30,9 @@
     },
     {
       "name": "Apogee Tether"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -49,5 +52,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:02:25Z"
+  "checked": "2026-12-30T01:07:17Z"
 }
