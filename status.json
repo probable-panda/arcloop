@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Compare drafts · macOS",
-    "task": "Improve a measured limitation"
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T19:52:50Z"
+  },
+  "upcoming": {
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -26,10 +31,6 @@
   ],
   "pending": [
     {
-      "name": "Compare drafts · macOS",
-      "post": "loop-20261230t131110z-p209"
-    },
-    {
       "name": "Frame-by-frame animation · iPad",
       "post": "loop-20261230t134422z-p212"
     },
@@ -48,5 +49,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T19:52:49Z"
+  "checked": "2026-12-30T19:53:11Z"
 }
