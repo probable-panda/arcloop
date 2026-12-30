@@ -1,18 +1,21 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Brass Meridian",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T13:21:33Z",
+    "builder": "Gemini 4 Neon High"
+  },
+  "upcoming": {
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "The Pairing Desk",
       "post": "loop-20261230t051219z-p176"
-    },
-    {
-      "name": "Brass Meridian"
     },
     {
       "name": "Field inspection · mobile",
@@ -54,5 +57,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:21:32Z"
+  "checked": "2026-12-30T13:21:50Z"
 }
