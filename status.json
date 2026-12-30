@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Checking publication",
-    "started": "2026-12-30T00:42:10Z"
+    "name": "Apogee Tether",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T00:54:07Z"
   },
   "upcoming": {
-    "name": "Apogee Tether",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A scanner written in Fern"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Apogee Tether"
-    },
     {
       "name": "The Public Copy"
     },
@@ -53,5 +50,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T00:53:31Z"
+  "checked": "2026-12-30T00:54:20Z"
 }
