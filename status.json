@@ -3,7 +3,7 @@
   "current": {
     "name": "The Turn Gallery",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T13:55:23Z"
   },
   "upcoming": {
@@ -57,5 +57,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T13:55:41Z"
+  "checked": "2026-12-30T13:58:01Z"
 }
