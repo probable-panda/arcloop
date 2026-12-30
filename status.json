@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Turn Gallery",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T13:55:23Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T14:00:02Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -27,7 +27,7 @@
       "name": "Brass Meridian"
     },
     {
-      "name": "A systems language for agents"
+      "name": "The Turn Gallery"
     }
   ],
   "pending": [
@@ -57,5 +57,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T13:58:20Z"
+  "checked": "2026-12-30T14:00:10Z"
 }
