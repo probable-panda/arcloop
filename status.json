@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T18:31:43Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T18:59:06Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "Checking programs in Fern"
   },
   "waiting": null,
   "repairs": [
@@ -48,12 +48,9 @@
       "name": "The Last Bulletin"
     },
     {
-      "name": "Reeds of the Drowned Light"
-    },
-    {
       "name": "Copper Grade",
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T18:57:22Z"
+  "checked": "2026-12-30T18:59:12Z"
 }
