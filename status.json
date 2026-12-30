@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T08:26:39Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T08:34:35Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "The Last Echo",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -27,6 +27,9 @@
     },
     {
       "name": "Camber Span"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -56,5 +59,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T08:30:55Z"
+  "checked": "2026-12-30T08:34:45Z"
 }
