@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T10:36:57Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T10:42:11Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Strata Index",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -21,9 +21,6 @@
     },
     {
       "name": "Camber Span"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Brass Meridian"
@@ -56,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:37:05Z"
+  "checked": "2026-12-30T10:42:14Z"
 }
