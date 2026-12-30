@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-30T23:10:57Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "The Last Bulletin",
     "task": "Improve a measured limitation"
@@ -50,7 +45,7 @@
     "phase": "Building",
     "completed": 8,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-30T23:23:55Z"
+  "checked": "2026-12-30T23:24:28Z"
 }
