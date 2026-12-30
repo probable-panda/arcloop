@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T12:09:12Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Recover a partial field upload"
@@ -56,5 +51,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:09:22Z"
+  "checked": "2026-12-30T12:10:57Z"
 }
