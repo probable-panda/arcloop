@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Inventory + Cargo recovery",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T02:06:34Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Brass Meridian",
     "task": "Revisit"
@@ -53,5 +48,5 @@
       "post": "loop-20261230t015016z-p160"
     }
   ],
-  "checked": "2026-12-30T02:06:44Z"
+  "checked": "2026-12-30T02:09:19Z"
 }
