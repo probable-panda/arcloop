@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "The Second Copy",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T07:24:37Z"
+    "name": "The Turn Gallery",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T07:30:42Z"
   },
   "upcoming": {
-    "name": "The Turn Gallery",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Turn Gallery"
-    },
     {
       "name": "Camber Span"
     },
@@ -59,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T07:30:18Z"
+  "checked": "2026-12-30T07:30:51Z"
 }
