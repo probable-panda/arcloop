@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T17:32:47Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Night Shift",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T17:37:53Z"
   },
   "upcoming": {
-    "name": "Night Shift",
-    "task": "Improve a measured limitation"
+    "name": "Platformer + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -23,6 +22,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -56,5 +58,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T17:36:12Z"
+  "checked": "2026-12-30T17:38:04Z"
 }
