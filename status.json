@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T13:09:33Z"
+    "name": "Compare drafts · macOS",
+    "task": "Recover unsaved comparisons",
+    "phase": "Building",
+    "started": "2026-12-30T13:11:10Z"
   },
   "upcoming": {
-    "name": "Compare drafts · macOS",
-    "task": "Recover unsaved comparisons"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -35,9 +35,6 @@
   ],
   "pending": [
     {
-      "name": "Compare drafts · macOS"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -58,5 +55,5 @@
       "post": "loop-20261230t124259z-p206"
     }
   ],
-  "checked": "2026-12-30T13:09:43Z"
+  "checked": "2026-12-30T13:11:18Z"
 }
