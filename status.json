@@ -3,7 +3,7 @@
   "current": {
     "name": "The Public Copy",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T01:42:20Z"
   },
   "upcoming": {
@@ -49,5 +49,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:42:29Z"
+  "checked": "2026-12-30T01:44:19Z"
 }
