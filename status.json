@@ -1,23 +1,21 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T12:53:04Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T12:55:32Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "The Pairing Desk",
       "post": "loop-20261230t051219z-p176"
-    },
-    {
-      "name": "Camber Span"
     },
     {
       "name": "Brass Meridian"
@@ -58,5 +56,5 @@
       "post": "loop-20261230t124259z-p206"
     }
   ],
-  "checked": "2026-12-30T12:53:07Z"
+  "checked": "2026-12-30T12:55:42Z"
 }
