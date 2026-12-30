@@ -3,7 +3,7 @@
   "current": {
     "name": "The Turn Gallery",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T12:21:19Z"
   },
   "upcoming": {
@@ -54,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:21:28Z"
+  "checked": "2026-12-30T12:23:51Z"
 }
