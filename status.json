@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T01:45:50Z"
+    "name": "A systems language for agents",
+    "task": "A scanner written in Fern",
+    "phase": "Building",
+    "started": "2026-12-30T01:50:16Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A scanner written in Fern"
+    "name": "Echo Vault",
+    "task": "Recover a damaged save"
   },
   "waiting": null,
   "repairs": [
@@ -27,9 +27,6 @@
     },
     {
       "name": "Apogee Tether"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "The Public Copy"
@@ -52,5 +49,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:45:53Z"
+  "checked": "2026-12-30T01:50:29Z"
 }
