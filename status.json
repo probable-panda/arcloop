@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Tidekeepers",
+    "name": "The Turn Gallery",
     "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T20:57:30Z"
+    "phase": "Building",
+    "started": "2026-12-30T21:06:49Z"
   },
   "upcoming": {
-    "name": "The Turn Gallery",
-    "task": "Improve a measured limitation"
+    "name": "Inventory + Cargo recovery",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,11 @@
     {
       "name": "Frame-by-frame animation · iPad",
       "post": "loop-20261230t203612z-p245"
+    },
+    {
+      "name": "Tidekeepers",
+      "post": "loop-20261230t205730z-p247"
     }
   ],
-  "checked": "2026-12-30T21:05:55Z"
+  "checked": "2026-12-30T21:07:01Z"
 }
