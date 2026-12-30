@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T03:29:44Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T03:35:30Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -26,10 +26,6 @@
     },
     {
       "name": "The Turn Gallery"
-    },
-    {
-      "name": "A systems language for agents",
-      "post": "loop-20261230t030439z-p166"
     }
   ],
   "pending": [
@@ -51,7 +47,10 @@
     {
       "name": "The Last Bulletin",
       "post": "loop-20261230t022058z-p163"
+    },
+    {
+      "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T03:33:38Z"
+  "checked": "2026-12-30T03:35:41Z"
 }
