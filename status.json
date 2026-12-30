@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T11:33:21Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T11:35:52Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "The Edition Room",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -21,9 +21,6 @@
     },
     {
       "name": "The Turn Gallery"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Camber Span"
@@ -56,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:33:32Z"
+  "checked": "2026-12-30T11:35:54Z"
 }
