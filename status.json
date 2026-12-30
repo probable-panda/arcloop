@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Apogee Tether",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-30T22:29:48Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Recover a partial field upload"
@@ -20,6 +15,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Apogee Tether"
     }
   ],
   "pending": [
@@ -49,5 +47,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-30T22:39:33Z"
+  "checked": "2026-12-30T22:41:56Z"
 }
