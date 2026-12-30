@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Echo Vault",
-    "task": "Recover a damaged save",
-    "phase": "Checking publication",
-    "started": "2026-12-30T01:58:54Z"
+    "name": "Inventory + Cargo recovery",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T02:06:34Z"
   },
   "upcoming": {
-    "name": "Inventory + Cargo recovery",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -53,5 +53,5 @@
       "post": "loop-20261230t015016z-p160"
     }
   ],
-  "checked": "2026-12-30T02:05:40Z"
+  "checked": "2026-12-30T02:06:44Z"
 }
