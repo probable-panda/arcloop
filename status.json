@@ -3,7 +3,7 @@
   "current": {
     "name": "Apogee Tether",
     "task": "Improve a measured limitation",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T17:52:48Z"
   },
   "upcoming": {
@@ -55,5 +55,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T17:57:22Z"
+  "checked": "2026-12-30T17:57:41Z"
 }
