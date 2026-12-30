@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T11:59:58Z"
+  },
+  "upcoming": {
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -16,9 +21,6 @@
     },
     {
       "name": "Camber Span"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Brass Meridian"
@@ -51,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:59:57Z"
+  "checked": "2026-12-30T12:00:15Z"
 }
