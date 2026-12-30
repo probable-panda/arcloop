@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T14:00:02Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T14:10:50Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Tidekeepers",
+    "task": "Compare storm decisions"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
     },
     {
       "name": "The Turn Gallery"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -57,5 +60,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T14:07:31Z"
+  "checked": "2026-12-30T14:10:51Z"
 }
