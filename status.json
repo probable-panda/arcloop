@@ -1,16 +1,11 @@
 {
   "version": 1,
-  "current": {
-    "name": "The Last Bulletin",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-30T22:09:33Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Copper Grade",
     "task": "Revisit"
   },
-  "waiting": null,
+  "waiting": "Paused",
   "repairs": [
     {
       "name": "Apogee Tether",
@@ -48,7 +43,10 @@
     {
       "name": "A systems language for agents",
       "post": "loop-20261230t214501z-p250"
+    },
+    {
+      "name": "The Last Bulletin"
     }
   ],
-  "checked": "2026-12-30T22:13:31Z"
+  "checked": "2026-12-30T22:15:18Z"
 }
