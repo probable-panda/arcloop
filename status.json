@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Recover a partial field upload",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T19:45:26Z"
   },
   "upcoming": {
@@ -50,5 +50,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T19:50:08Z"
+  "checked": "2026-12-30T19:50:29Z"
 }
