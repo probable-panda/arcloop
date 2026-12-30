@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T05:22:38Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "A systems language for agents",
     "task": "A parser that reads its own source"
@@ -59,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T05:22:47Z"
+  "checked": "2026-12-30T05:23:50Z"
 }
