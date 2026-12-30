@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T03:04:39Z"
+  },
+  "upcoming": {
+    "name": "Crate puzzles",
+    "task": "Recover a puzzle after interruption"
   },
   "waiting": null,
   "repairs": [
@@ -43,13 +48,9 @@
       "name": "Tidekeepers"
     },
     {
-      "name": "A systems language for agents",
-      "post": "loop-20261230t015016z-p160"
-    },
-    {
       "name": "The Last Bulletin",
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T03:04:38Z"
+  "checked": "2026-12-30T03:04:56Z"
 }
