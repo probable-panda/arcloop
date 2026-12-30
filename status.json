@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Checking publication",
-    "started": "2026-12-30T03:04:39Z"
+    "name": "Crate puzzles",
+    "task": "Recover a puzzle after interruption",
+    "phase": "Building",
+    "started": "2026-12-30T03:15:46Z"
   },
   "upcoming": {
-    "name": "Crate puzzles",
-    "task": "Recover a puzzle after interruption"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -29,6 +29,10 @@
     },
     {
       "name": "The Turn Gallery"
+    },
+    {
+      "name": "A systems language for agents",
+      "post": "loop-20261230t030439z-p166"
     }
   ],
   "pending": [
@@ -52,5 +56,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T03:15:13Z"
+  "checked": "2026-12-30T03:15:47Z"
 }
