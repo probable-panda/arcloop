@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T17:49:09Z"
+    "name": "Apogee Tether",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T17:52:48Z"
   },
   "upcoming": {
-    "name": "Apogee Tether",
-    "task": "Improve a measured limitation"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,9 +28,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Apogee Tether"
-    },
     {
       "name": "Compare drafts · macOS",
       "post": "loop-20261230t131110z-p209"
@@ -58,5 +55,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T17:49:21Z"
+  "checked": "2026-12-30T17:53:00Z"
 }
