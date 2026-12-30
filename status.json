@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T13:53:55Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "The Turn Gallery",
     "task": "Revisit"
@@ -60,5 +55,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T13:54:03Z"
+  "checked": "2026-12-30T13:55:22Z"
 }
