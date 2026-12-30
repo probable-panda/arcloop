@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Crate puzzles",
-    "task": "Recover a puzzle after interruption",
-    "phase": "Checking publication",
-    "started": "2026-12-30T03:15:46Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T03:25:34Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Copper Grade",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -56,5 +56,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T03:24:49Z"
+  "checked": "2026-12-30T03:25:38Z"
 }
