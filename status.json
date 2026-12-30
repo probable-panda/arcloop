@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "A systems language for agents",
-    "task": "Checking programs in Fern",
-    "phase": "Checking publication",
-    "started": "2026-12-30T18:10:04Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "The Pairing Desk",
     "task": "Improve a measured limitation"
@@ -29,6 +24,10 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "A systems language for agents",
+      "post": "loop-20261230t181004z-p235"
     }
   ],
   "pending": [
@@ -55,5 +54,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T18:25:36Z"
+  "checked": "2026-12-30T18:26:10Z"
 }
