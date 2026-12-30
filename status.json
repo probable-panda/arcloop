@@ -1,14 +1,15 @@
 {
   "version": 1,
   "current": {
-    "name": "Apogee Tether",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T17:52:48Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T18:01:16Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -21,10 +22,11 @@
       "post": "loop-20261230t121059z-p203"
     },
     {
-      "name": "Brass Meridian"
+      "name": "Camber Span"
     },
     {
-      "name": "Camber Span"
+      "name": "Apogee Tether",
+      "post": "loop-20261230t175248z-p233"
     }
   ],
   "pending": [
@@ -55,5 +57,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T18:00:34Z"
+  "checked": "2026-12-30T18:01:24Z"
 }
