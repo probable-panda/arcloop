@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T15:47:17Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T15:49:09Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Echo Vault",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -25,9 +25,6 @@
     },
     {
       "name": "Camber Span"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Brass Meridian"
@@ -60,5 +57,5 @@
       "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-30T15:47:21Z"
+  "checked": "2026-12-30T15:49:10Z"
 }
