@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T07:59:43Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Camber Span",
     "task": "Revisit"
@@ -59,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T08:15:08Z"
+  "checked": "2026-12-30T08:19:14Z"
 }
