@@ -3,7 +3,7 @@
   "current": {
     "name": "Frame-by-frame animation · iPad",
     "task": "Reorder frames without losing timing",
-    "phase": "Preparing report",
+    "phase": "Checking publication",
     "started": "2026-12-30T13:44:22Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:52:56Z"
+  "checked": "2026-12-30T13:53:15Z"
 }
