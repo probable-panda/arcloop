@@ -7,8 +7,8 @@
     "started": "2026-12-30T02:38:56Z"
   },
   "upcoming": {
-    "name": "Crate puzzles",
-    "task": "Recover a puzzle after interruption"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
@@ -56,5 +56,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T02:54:23Z"
+  "checked": "2026-12-30T02:58:59Z"
 }
