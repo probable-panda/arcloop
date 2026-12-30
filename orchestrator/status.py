@@ -5,8 +5,8 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from . import game_models, milestones, projects, proposals, public, trial
-from .records import load, now, save, lock
+from . import fern, game_models, milestones, projects, proposals, public, trial
+from .records import Refused, load, now, save, lock
 from .release import Store
 
 REF = "refs/heads/live-status"
@@ -44,7 +44,7 @@ def following(state, active, enabled):
             return dict(name="New experiment", task="If accepted after review")
         ledger = dict(state.get("products", {}))
         future = dict(state, products=ledger)
-        if active.get("kind") == "project":
+        if active.get("kind") == "project" and not active.get("dedicated"):
             name = active["name"]
             previous = ledger.get(name, {})
             serial = state.get("product_count", 0) + 1
@@ -71,6 +71,34 @@ def following(state, active, enabled):
     return dict(name=comparison(topics), task="Workflow trial")
 
 
+def fern_status(home, state):
+    """Report trusted objectives and phase labels only, independently of the main heartbeat."""
+    try:
+        data = fern.read(home, state)
+        count = len(data["history"])
+        entry = (fern.checked(home, data["history"][-1], count)
+                 if count else state["products"][fern.NAME])
+        completed = entry["completed_steps"]
+        step = fern.goal(completed)
+        active = data["active"]
+        phase = "Preparing next build"
+        if active:
+            if not fern.ID.fullmatch(active["id"]) or active["milestone"] != step:
+                raise Refused("Invalid compiler status")
+            role = load(home / "projects" / active["id"] / "phase.json", {}).get("role", "build")
+            phase = PHASES[role]
+        beat = load(home / "fern" / "heartbeat.json", {})
+        if not beat or not -60 <= (stamp(now()) - stamp(beat["time"])).total_seconds() <= 180:
+            phase = "Awaiting worker update"
+        elif beat.get("result") in fern.WAIT:
+            phase = fern.WAIT[beat["result"]]
+        return dict(task=step["title"], phase=phase, completed=completed,
+                    verified=len(entry["result"]["verified"]) if entry["result"]["checks"] else 0,
+                    reports=count - state["fern"]["cursor"])
+    except (Refused, OSError, ValueError, KeyError, TypeError):
+        return dict(task="Fern compiler", phase="Checking saved evidence", completed=None, reports=0)
+
+
 def snapshot(home, enabled, waiting=None):
     state = load(home / "state.json")
     if not state:
@@ -83,7 +111,9 @@ def snapshot(home, enabled, waiting=None):
     if active:
         started = active["started"]
         stamp(started)
-        if project:
+        if active.get("dedicated"):
+            name, task = "Fern", "Journal report"
+        elif project:
             name = product(state, active["name"])
             step = milestones.upcoming(active["name"], state.get("products", {}).get(active["name"], {}))
             if active.get("milestone") and active["milestone"] != step:
@@ -108,6 +138,8 @@ def snapshot(home, enabled, waiting=None):
             current["builder"] = game_models.LABELS[model]
     repairs, open_checks = [], []
     for key, entry in sorted(state.get("products", {}).items(), key=lambda pair: pair[1]["serial"]):
+        if state.get("fern") and key == fern.NAME:
+            continue
         if key == active.get("name") or entry["decision"] == "verified":
             continue
         item = dict(name=product(state, key))
@@ -115,8 +147,11 @@ def snapshot(home, enabled, waiting=None):
                 r"[0-9]{8}t[0-9]{6}z-p[0-9]+", entry["id"]):
             item["post"] = "loop-" + entry["id"]
         (repairs if entry["decision"] == "repair" else open_checks).append(item)
-    return dict(version=1, current=current, upcoming=following(state, active, enabled),
+    data = dict(version=1, current=current, upcoming=following(state, active, enabled),
                 waiting=WAIT[waiting] if waiting else None, repairs=repairs, pending=open_checks)
+    if enabled and state.get("fern"):
+        data["fern"] = fern_status(home, state)
+    return data
 
 
 def publish(store, data, guard):

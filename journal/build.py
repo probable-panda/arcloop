@@ -195,9 +195,11 @@ def home(posts):
 <p id="notice" role="status" hidden></p>
 <div id="work" hidden>
 <div><h3 id="current-label">Working on</h3><p class="assignment" id="current"></p><p class="task" id="phase"></p></div>
-<div><h3>Up next</h3><p class="assignment" id="upcoming"></p><p class="task" id="task"></p></div>
+<div><h3>Next development task</h3><p class="assignment" id="upcoming"></p><p class="task" id="task"></p></div>
 <div class="backlog"><h3>Waiting for repairs <span id="total"></span></h3><ul id="repairs"></ul>
 <div id="pending" hidden><h3>Verification pending</h3><ul></ul></div></div>
+<div id="fern" hidden><h3>Fern · Dedicated worker</h3>
+<p class="assignment" id="fern-task"></p><p class="task" id="fern-phase"></p></div>
 </div></section>
 <form id="filters" hidden>{''.join(controls)}
 <div class="counts"><span id="status" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div></form>

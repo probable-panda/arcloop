@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import stat
+import sys
 import tempfile
 import time
 from uuid import uuid4
@@ -56,7 +57,7 @@ def choose(state):
     if state.get("parked") or state.get("project_retry", 0) > time.time():
         return None
     ledger = state.get("products", {})
-    names = order(state)
+    names = [n for n in order(state) if not (state.get("fern") and n == start.LANGUAGE_ID)]
     for name in names:
         if name not in ledger:
             return name
@@ -85,9 +86,16 @@ def validate_step(c, plan):
         raise Refused("Changed milestone")
     if step is not None:
         if (not c["previous"] or not isinstance(step, dict) or type(step.get("number")) is not int
-                or not 1 <= step["number"] <= len(milestones.series(c["name"]))):
+                or step["number"] < 1):
             raise Refused("Invalid milestone")
-        title, goal = milestones.series(c["name"])[step["number"] - 1]
+        if plan.get("dedicated"):
+            if (c["name"] != start.LANGUAGE_ID or not re.fullmatch(r"[0-9]{8}t[0-9]{6}z-f[1-9][0-9]*", c["id"])):
+                raise Refused("Invalid dedicated project")
+            title, goal = milestones.followup(step["number"])
+        elif step["number"] <= len(milestones.series(c["name"])):
+            title, goal = milestones.series(c["name"])[step["number"] - 1]
+        else:
+            raise Refused("Invalid milestone")
         if step != dict(number=step["number"], title=title, goal=goal):
             raise Refused("Unrecognized milestone")
     return step
@@ -120,7 +128,15 @@ def _raise(exc):
 
 def copy_tree(src, dst):
     before = manifest(src)
-    shutil.copytree(src, dst, symlinks=True)
+    # APFS clones have independent inodes. Hard links would let a builder
+    # modify the archived comparison. Always check the full copy afterwards.
+    if sys.platform == "darwin" and len(before) > 20:
+        import ctypes
+        clone = ctypes.CDLL(None).clonefile
+        if clone(os.fsencode(src), os.fsencode(dst), 0) != 0:
+            shutil.copytree(src, dst, symlinks=True)
+    else:
+        shutil.copytree(src, dst, symlinks=True)
     if manifest(dst) != before:
         raise Refused("Snapshot changed during copy")
     return before
@@ -200,7 +216,7 @@ def recover_build(root, c):
     sealed = checked_fields("build.json", receipt.get("submission"))
     if (root / sealed["work"]).parent != routes[0].parent or receipt.get("plan") != c["plan"]:
         raise Refused("Wrong assignment directory or plan")
-    if (not sealed.get("model") or receipt.get("build") != key(sealed)
+    if ((not sealed.get("model") and not c.get("dedicated")) or receipt.get("build") != key(sealed)
             or (built is not None and key(built) != key(sealed))):
         raise Refused("Changed game submission")
     return sealed
@@ -258,19 +274,26 @@ def reflect(root, name, built, invoke, guard):
     save(root / "retro.json", reply)
 
 
-def assess_reply(path, built, inputs, step, baseline):
+def assess_reply(path, built, inputs, step, baseline, dedicated=False):
     """Check the independent copy and answer before accepting a verdict."""
     try:
         work = path.parent / "work"
-        response = client_receipt(path)
-        if response["session"] == built["session"]:
-            raise Refused("Reviewer must be fresh")
         check_inputs(work, inputs)
         if key(manifest(work / "product")) != built["digest"]:
             raise Refused("Reviewer changed the submission")
         if step and key(manifest(work / "baseline")) != baseline["digest"]:
             raise Refused("Review changed the milestone baseline")
-        return response, review_answer(response, step)
+        try:
+            response = client_receipt(path)
+            if response["session"] == built["session"]:
+                raise Refused("Reviewer must be fresh")
+            return response, review_answer(response, step)
+        except Refused as error:
+            if not dedicated:
+                raise
+            # A malformed, unsealed answer can be retried. Changed evidence cannot.
+            path.rename(path.with_name("invalid.json"))
+            raise providers.Unavailable("Invalid independent Fern review") from error
     except Refused as error:
         if not built.get("model"):
             raise
@@ -284,9 +307,14 @@ def verify_builder(root, c, plan, built):
     choices = assignment(c, plan)
     model = built.get("model")
     assignments = list((root / "builder").glob("*/assignment.json"))
-    expected = [(root / built["work"]).parent / "assignment.json"] if model else []
+    expected = [(root / built["work"]).parent / "assignment.json"] if model or plan.get("dedicated") else []
     if assignments != expected:
         raise Refused("Missing or conflicting builder assignment")
+    if plan.get("dedicated"):
+        route = client_receipt(assignments[0])
+        if model is not None or route != dict(plan=c["plan"], build=key(built), submission=built):
+            raise Refused("Changed compiler assignment")
+        return route
     if c["previous"]:
         # The caller checks session and model against the prior sealed submission.
         choices = [model]
@@ -323,12 +351,15 @@ def seal_roles(built, retro, response, review, route):
     return key(records)
 
 
-def create(home, name, docs, base, serial, previous=None, item=None, game_turn=None, milestone=None):
+def create(home, name, docs, base, serial, previous=None, item=None, game_turn=None, milestone=None,
+           dedicated=False):
     if name not in ORDER and (not item or briefs.identifier(item) != name):
         raise Refused("Unregistered project")
     if item and name in ORDER:
         raise Refused("A proposal cannot replace a frozen brief")
-    ident = now().lower().translate(str.maketrans("", "", ":-")) + "-p" + str(serial)
+    if dedicated and (not milestone or name != start.LANGUAGE_ID):
+        raise Refused("Only Fern can use the dedicated worker")
+    ident = now().lower().translate(str.maketrans("", "", ":-")) + ("-f" if dedicated else "-p") + str(serial)
     root = home / "projects" / ident
     inputs = root / "inputs"
     inputs.mkdir(mode=0o700, parents=True)
@@ -341,6 +372,8 @@ def create(home, name, docs, base, serial, previous=None, item=None, game_turn=N
         copy_tree(ROOT / STARTER, inputs / "starter")
     plan = dict(id=ident, name=name, serial=serial, base=base, started=now(),
                 inputs=key(manifest(inputs)), previous=previous and previous["id"])
+    if dedicated:
+        plan["dedicated"] = True
     if milestone:
         plan["milestone"] = milestone
         validate_step(plan, plan)
@@ -668,6 +701,8 @@ def submit(home, c, guard, invoke=builder.invoke):
             built["unavailable"] = skipped
             save(work.parent / "assignment.json", dict(plan=c["plan"], build=key(built), submission=built,
                  session=built["session"], model=model, unavailable=skipped))
+        elif plan.get("dedicated"):
+            save(work.parent / "assignment.json", dict(plan=c["plan"], build=key(built), submission=built))
     if last:
         continuity(built, last)
     verify_builder(root, c, plan, built)
@@ -709,7 +744,7 @@ def submit(home, c, guard, invoke=builder.invoke):
                 response = invoke(work, request, None, guard)
             path = work.parent / "response.json"
             save(path, response)
-        response, verdict = assess_reply(path, built, inputs, step, baseline)
+        response, verdict = assess_reply(path, built, inputs, step, baseline, plan.get("dedicated", False))
         review = dict(correctness=verdict["correctness"], quality=verdict["quality"],
                       verified=sorted(set(verdict["verified"])), findings=verdict["findings"],
                       succeeded=response["succeeded"], session=response["session"],

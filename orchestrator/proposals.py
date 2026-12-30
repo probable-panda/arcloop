@@ -26,7 +26,8 @@ def due(state):
         if (not entry or not entry.get("last_review") or entry["decision"] not in ("verified", "blocked") or
                 entry.get("pending_step") or entry.get("conflict") or
                 type(entry.get("completed_steps")) is not int or
-                entry.get("completed_steps", 0) != len(milestones.series(name))):
+                (entry["completed_steps"] < len(milestones.FERN) if state.get("fern") and name == start.LANGUAGE_ID
+                 else entry["completed_steps"] != len(milestones.series(name)))):
             return False
     since = state.get("cursor", 0) - state.get("brief_at", 0)
     if since < 4:
@@ -42,6 +43,8 @@ def coverage(state):
         item = state.get("catalog", {}).get(name)
         scope = start.experimental(item) if item else start.brief(name)
         steps = [] if name in projects.PREVIOUS else list(milestones.series(name))
+        if state.get("fern") and name == start.LANGUAGE_ID:
+            steps.extend([milestones.followup(6), milestones.followup(7)])
         result[projects.label(state, name)] = dict(scope=scope, milestones=[list(pair) for pair in steps])
     return result
 
@@ -54,7 +57,8 @@ def freeze(state):
         entry = ledger[name]
         result = entry.get("result", {})
         observations.append(dict(product=projects.label(state, name), outcome=entry["decision"],
-                                 checked=result.get("verified", []), revision=entry["serial"]))
+                                 checked=result.get("verified", []) if result.get("checks") else [],
+                                 revision=entry["serial"]))
     recent = state.get("history", [])[-6:]
     return dict(rule=RULE, coverage=coverage(state), covered=[projects.NAMES[n] for n in sorted(projects.PREVIOUS)] +
                 [projects.label(state, name) for name in names], products=observations,

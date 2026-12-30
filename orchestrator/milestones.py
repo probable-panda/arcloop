@@ -48,6 +48,26 @@ IMPROVE = ("Improve a measured limitation",
            "Record the old and new outcome and a reproducible comparison in HANDOFF.md.")
 
 
+def followup(number):
+    """Only the dedicated worker continues past the five frozen pilot steps."""
+    if type(number) is not int or number <= len(FERN):
+        raise Refused("Invalid Fern follow-up")
+    if number == 6:
+        return ("A native compiler on ARM64",
+                "Run the compiler written in Fern as a native ARM64 Mac executable. "
+                "After bootstrapping, compile unseen valid and invalid programs and both games "
+                "without running the WebAssembly compiler. Compare with the preserved reference, "
+                "verify all three output targets and measure time and memory. Keep the portable "
+                "compiler and document remaining host tools. Distinguish building from execution.")
+    return ("Fern improvement " + str(number - len(FERN)),
+            "Use evidence from the latest compiler and its clients to choose one new, measurable "
+            "limitation for agents building real software. Improve the language or its tools. "
+            "Demonstrate the old failure or cost, the improved result and a negative control "
+            "on an unfamiliar client. Explain the tradeoff in HANDOFF.md. Keep the native and "
+            "portable compilers, repeated self-build, games and cross-target guarantees working. "
+            "Prefer a different problem on each successful turn. Do not repeat an accepted change.")
+
+
 def series(name):
     if name == start.LANGUAGE_ID:
         return FERN

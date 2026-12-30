@@ -120,6 +120,9 @@ blockquote { border-left: 5px solid #96c563; padding-left: 24px; margin: 30px 0;
 #work > div:first-child { padding-left: 0; }
 #work > div:last-child { padding-right: 0; }
 #work > div + div { border-left: 1px solid #ffffff35; }
+#work > div.backlog { padding-right: 0; }
+#work > div#fern { grid-column: 1/-1; border-left: 0; border-top: 1px solid #ffffff35; padding: 16px 0 0; margin-top: 16px; }
+#fern .task { margin-top: 5px; }
 #work h3 { margin: 0 0 8px; font: 600 .69rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .09em; color: var(--acid); }
 #total { margin-left: 3px; color: #113b33; background: #dcff82; border-radius: 10px; padding: 1px 6px; letter-spacing: 0; }
 .assignment { font: 500 clamp(1.5rem,2.5vw,2rem)/1.08 var(--serif); letter-spacing: -.032em; text-wrap: balance; }

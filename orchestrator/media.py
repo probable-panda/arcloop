@@ -6,7 +6,7 @@ import zlib
 
 LIMIT = 1024 * 1024
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
-COVER = re.compile(r"journal/assets/(loop-[0-9]{8}t[0-9]{6}z-p[0-9]+)\.png")
+COVER = re.compile(r"journal/assets/(loop-[0-9]{8}t[0-9]{6}z-[pf][0-9]+)\.png")
 
 
 def digest(image):

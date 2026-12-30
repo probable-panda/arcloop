@@ -54,5 +54,18 @@ async function test() {
   primary.current.task = 'A scanner written in Fern';
   await ids.refresh.click();
   assert.equal(ids.phase.textContent, 'Building · A scanner written in Fern');
+  primary = sample(-3);
+  primary.fern = {task:'A native compiler on ARM64',phase:'Independent review',completed:5,reports:1};
+  await ids.refresh.click();
+  assert(!ids.fern.hidden);
+  assert.equal(ids.current.textContent, 'Echo Vault');
+  assert.equal(ids['fern-task'].textContent, primary.fern.task);
+  assert.equal(ids['fern-phase'].textContent, 'Independent review · 5 milestones passed · 1 report queued');
+  primary = {...primary, fern:{...primary.fern, phase:'Building', verified:4}};
+  await ids.refresh.click();
+  assert.match(ids['fern-phase'].textContent, /^Building .* 4 of 5 original checks verified/);
+  primary = {...primary, fern:undefined};
+  await ids.refresh.click();
+  assert(ids.fern.hidden);
 }
 test().catch(error => { console.error(error); process.exitCode = 1; });

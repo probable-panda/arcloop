@@ -6,13 +6,14 @@ import time
 import traceback
 
 from journal import briefs
-from . import game_models, milestones, projects, proposals, providers, public, replay, status, trial
+from . import fern, game_models, milestones, projects, proposals, providers, public, replay, status, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
 REMOTE = "https://github.com/probable-panda/arcloop"
 HOME = Path.home() / "Library/Application Support/ArcLoop"
 PROVIDERS = ["codex", "gemini", "claude"]
+PROTECTED = {".github/workflows/journal.yml", "journal/build.py", "journal/start.py", "journal/briefs.py"}
 
 
 class Revoked(Exception):
@@ -107,6 +108,20 @@ class Coordinator:
 
     def begin(self, tip, policy):
         self.state["submit_briefs"] = all(policy.get(k) is True for k in ("briefs", "adopt", "products"))
+        lane = self.state.get("fern")
+        if lane and policy.get("products") is True and policy.get("fern") is True:
+            lane["base"] = tip
+            if not lane.pop("yield_main", False):
+                try:
+                    report = fern.next_report(self.home, self.state, tip)
+                except (Refused, OSError, ValueError, KeyError, TypeError):
+                    # A disputed receipt cannot publish or halt unrelated work.
+                    save(self.home / "fern" / "import-error.json", dict(time=now(), trace=traceback.format_exc()))
+                    report = None
+                if report:
+                    self.state["active"] = report
+                    self.checkpoint()
+                    return
         if proposals.due(self.state):
             self.confirm_coverage()
             plan = proposals.freeze(self.state)
@@ -137,6 +152,25 @@ class Coordinator:
         c = self.active
         if self.guard().get("products") is not True:
             raise Paused()
+        if c.get("dedicated"):
+            if self.guard().get("fern") is not True or c["stage"] not in ("prepare", "push", "verify"):
+                raise Paused()
+            try:
+                pinned = fern.next_report(self.home, self.state, c["release_base"])
+                if not pinned or any(c.get(k) != v for k, v in pinned.items() if k != "stage"):
+                    raise Refused("Changed compiler report on recovery")
+            except (Refused, OSError, ValueError, KeyError, TypeError):
+                if c["stage"] != "prepare" or c.get("commit"):
+                    raise  # A push might have succeeded. Never discard its checkpoint.
+                save(self.home / "fern" / "import-error.json", dict(time=now(), trace=traceback.format_exc()))
+                self.state["active"] = None
+                self.state["fern"]["yield_main"] = True
+                self.checkpoint()
+                return "withheld"
+            if (c["stage"] == "prepare" and self.state["products"][fern.NAME].get("pending_step")
+                    and not milestones.accepted(c["result"])):
+                return self.finish_product(c["result"]["decision"])
+            return self.release()
         if c["stage"] == "project":
             try:
                 result = projects.submit(self.home, c, self.guard, self.build or projects.builder.invoke)
@@ -163,6 +197,10 @@ class Coordinator:
 
     def finish_product(self, decision, published=False):
         c, state = self.active, self.state
+        if c.get("dedicated"):
+            fern.acknowledge(state, c, published)
+            self.checkpoint()
+            return decision
         ledger = state.setdefault("products", {})
         previous = ledger.get(c["name"], {})
         entry = dict(id=c["id"], name=c["name"], decision=decision, serial=c["serial"], plan=c["plan"],
@@ -365,6 +403,8 @@ class Coordinator:
                         raise Revoked()
                     if c.get("kind") == "project" and policy.get("products") is not True:
                         raise Paused()
+                    if c.get("dedicated") and policy.get("fern") is not True:
+                        raise Paused()
                     if ("bad" not in c and c["result"]["decision"] == "adopt"
                             and policy.get("adopt") is not True):
                         raise Revoked()
@@ -422,8 +462,7 @@ class Coordinator:
             anchor = self.state["anchor"]
             if anchor != policy["anchor"] or not self.repo.contains(anchor, tip):
                 raise Paused()
-            protected = [".github/workflows/journal.yml", "journal/build.py", "journal/start.py", "journal/briefs.py"]
-            if any(p in protected for p in self.repo.changed(anchor, tip)):
+            if PROTECTED.intersection(self.repo.changed(anchor, tip)):
                 raise Paused()
             if not self.active:
                 if self.state.get("parked") and time.time() >= self.state.get("project_retry", 0):

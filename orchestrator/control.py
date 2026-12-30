@@ -12,7 +12,7 @@ import sys
 import tempfile
 from uuid import uuid4
 
-from . import host, projects
+from . import fern, host, projects
 from journal import briefs
 from .records import key, load, lock, now, save
 
@@ -21,6 +21,8 @@ BRIEF_SCOPE = ("One new data-only experimental brief and its dispatch after two 
 LABEL = "io.github.probable-panda.arcloop"
 DOMAIN = f"gui/{os.getuid()}"
 PLIST = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")
+FERN_LABEL = LABEL + ".fern"
+FERN_PLIST = PLIST.with_name(FERN_LABEL + ".plist")
 ROOT = Path(__file__).resolve().parents[1]
 HOME = host.HOME
 ENTRY = """import sys
@@ -41,19 +43,74 @@ def definition(home):
             "StandardErrorPath": str(home / "service.err"), "Umask": 0o077}
 
 
+def fern_definition(home):
+    job = definition(home)
+    job.update(Label=FERN_LABEL, StartInterval=60, StandardErrorPath=str(home / "fern/service.err"))
+    job["ProgramArguments"][-1] = str(home / "runtime/fern_entry.py")
+    return job
+
+
+def start_fern():
+    if host.gate(HOME).get("fern") is not True:
+        return
+    definition = fern_definition(HOME)
+    if not FERN_PLIST.exists():
+        # A crash before the link leaves no partial LaunchAgent at its final path.
+        with tempfile.NamedTemporaryFile(dir=FERN_PLIST.parent) as f:
+            plistlib.dump(definition, f)
+            f.flush()
+            os.fsync(f.fileno())
+            if plistlib.loads(Path(f.name).read_bytes()) != definition:
+                raise RuntimeError("Incomplete Fern service definition")
+            os.link(f.name, FERN_PLIST)
+    if FERN_PLIST.is_symlink() or plistlib.loads(FERN_PLIST.read_bytes()) != definition:
+        raise RuntimeError("Unexpected Fern service definition")
+    target = DOMAIN + "/" + FERN_LABEL
+    if subprocess.run(["launchctl", "print", target], capture_output=True).returncode:
+        subprocess.run(["launchctl", "bootstrap", DOMAIN, str(FERN_PLIST)], check=True)
+    else:
+        subprocess.run(["launchctl", "kickstart", target], check=True)
+
+
+def stop_service(plist, expected, destination):
+    """An interrupted registration may leave just a plist or neither resource."""
+    target = DOMAIN + "/" + expected["Label"]
+    current = subprocess.run(["launchctl", "print", target], capture_output=True)
+    if current.returncode not in (0, 113):
+        current.check_returncode()
+    if not plist.exists() and current.returncode == 113:
+        return
+    if plist.is_symlink() or not plist.exists() or plistlib.loads(plist.read_bytes()) != expected:
+        raise RuntimeError("Unexpected service definition")
+    if not current.returncode:
+        subprocess.run(["launchctl", "bootout", target], check=True)
+    plist.rename(destination)
+
+
+def unload():
+    (HOME / "PAUSE").touch(mode=0o600)
+    try:
+        if load(HOME / "grant.json", {}).get("fern"):
+            stop_service(FERN_PLIST, fern_definition(HOME), HOME / "fern/unloaded.plist")
+    finally:
+        stop_service(PLIST, definition(HOME), HOME / "unloaded.plist")
+
+
 def qualify():
     """Run required drills using a real local Git server directory and the shipping host."""
     version = host.build_id()
     cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v", "-p"]
     outputs = [subprocess.run(cmd + [name], cwd=ROOT, capture_output=True, check=False)
                for name in ("test_orchestrator.py", "test_continuous.py", "test_live_status.py",
-                            "test_proposals.py", "test_journal_media.py", "test_game_models.py", "test_milestones.py")]
+                            "test_proposals.py", "test_journal_media.py", "test_game_models.py", "test_milestones.py",
+                            "test_fern_worker.py")]
     text = "".join(out.stderr.decode() for out in outputs)
     print(text, file=sys.stderr)
     names = ["recovery", "failover", "rollback"]
     if (any(out.returncode for out in outputs) or version != host.build_id() or
             "test_immediate_handoff_and_legacy_delay (" not in text or "test_isolated_feed (" not in text or
             "test_milestone_recovery (" not in text or
+            "test_parallel_recovery (" not in text or
             "test_admission_to_build (" not in text or
             "test_game_rotation_and_failover (" not in text or
             "test_publish_recover_and_verify_again (" not in text or
@@ -82,6 +139,7 @@ def stage(home):
             # The starter's file modes participate in the pinned manifest.
             shutil.copy(ROOT / filename, target)
         (root / "entry.py").write_text(ENTRY)
+        (root / "fern_entry.py").write_text(ENTRY.replace("orchestrator.host", "orchestrator.fern"))
         os.rename(root, home / "runtime")
 
 
@@ -91,6 +149,7 @@ def bootstrap():
     if plistlib.loads(PLIST.read_bytes()) != definition(HOME):
         raise RuntimeError("Unexpected service definition")
     subprocess.run(["launchctl", "bootstrap", DOMAIN, str(PLIST)], check=True)
+    start_fern()
 
 
 def sync_catalog(state, anchor, store):
@@ -187,7 +246,7 @@ def migrate(state, anchor, resume=None, store=None):
     return updated
 
 
-def upgrade(enable_products, resume, live=None, submissions=None):
+def upgrade(enable_products, resume, live=None, submissions=None, dedicate=False):
     """Replace only an idle runtime. Retain the grant, prior receipts, evidence and mirror."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
@@ -206,7 +265,8 @@ def upgrade(enable_products, resume, live=None, submissions=None):
         if (staged_id != proof["build"] or git("status", "--porcelain")
                 or git("rev-parse", "HEAD") != anchor):
             raise RuntimeError("Checkout changed during qualification")
-        with lock(HOME):
+        (HOME / "fern").mkdir(mode=0o700, exist_ok=True)
+        with lock(HOME), lock(HOME / "fern"):
             policy = load(HOME / "grant.json")
             old = load(HOME / "qualification.json")
             state = load(HOME / "state.json", host.frozen(HOME, policy["anchor"]))
@@ -227,6 +287,16 @@ def upgrade(enable_products, resume, live=None, submissions=None):
                 policy["brief_scope"] = BRIEF_SCOPE if submissions else None
             if policy.get("briefs"):
                 sync_catalog(updated, anchor, store)
+            if dedicate or policy.get("fern"):
+                if not policy.get("products") or (FERN_PLIST.is_symlink() or
+                        FERN_PLIST.exists() and plistlib.loads(FERN_PLIST.read_bytes()) != fern_definition(HOME)):
+                    raise RuntimeError("Expected product access and the reviewed Fern service")
+                if not policy.get("fern"):
+                    fern.enable(HOME, updated, resume)
+                    policy["fern"] = True
+                else:
+                    fern.read(HOME, updated)
+                updated["fern"]["base"] = anchor
             if (HOME / "REVOKED").exists() or load(HOME / "grant.json").get("adopt") is not True:
                 policy["adopt"] = False
             if resume and not policy["products"]:
@@ -255,6 +325,7 @@ def upgrade(enable_products, resume, live=None, submissions=None):
                         os.rename(HOME / f, backup / ("failed-" + f))
                 raise
     subprocess.run(["launchctl", "kickstart", DOMAIN + "/" + LABEL], check=True)
+    start_fern()
 
 
 def main():
@@ -264,6 +335,7 @@ def main():
                                            "revoke", "unload", "bootstrap"])
     parser.add_argument("--standing-delegation", action="store_true")
     parser.add_argument("--products", action="store_true")
+    parser.add_argument("--fern", action="store_true", help="Dedicate a worker to the completed Fern pilot on upgrade")
     parser.add_argument("--resume-project")
     parser.add_argument("--live-status", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--briefs", action=argparse.BooleanOptionalAction, default=None)
@@ -271,7 +343,7 @@ def main():
     if args.action == "install":
         install(args.standing_delegation, args.products, args.live_status is True, args.briefs is True)
     elif args.action == "upgrade":
-        upgrade(args.products, args.resume_project, args.live_status, args.briefs)
+        upgrade(args.products, args.resume_project, args.live_status, args.briefs, args.fern)
     elif args.action == "qualify":
         print(json.dumps(qualify(), indent=2))
     elif args.action == "bootstrap":
@@ -286,6 +358,7 @@ def main():
         if active.get("kind") == "project":
             phase = load(HOME / "projects" / active["id"] / "phase.json", {})
         print(json.dumps(dict(installed=PLIST.exists(), paused=(HOME / "PAUSE").exists(),
+                  fern=host.status.fern_status(HOME, state) if policy.get("fern") else None,
                   last_check=beat.get("result"),
                   adoption=policy.get("adopt", False) and not (HOME / "REVOKED").exists(),
                   cycle=active.get("id"), phase=active.get("stage"),
@@ -304,10 +377,7 @@ def main():
     elif args.action == "pause":
         (HOME / "PAUSE").touch(mode=0o600)
     elif args.action == "unload":
-        (HOME / "PAUSE").touch(mode=0o600)
-        subprocess.run(["launchctl", "bootout", DOMAIN + "/" + LABEL], check=True)
-        if plistlib.loads(PLIST.read_bytes()) == definition(HOME):
-            PLIST.rename(HOME / "unloaded.plist")
+        unload()
     elif args.action == "revoke":
         # Independent of a runtime swap and its backup. The marker wins even if
         # an in-flight upgrade restores a previously authorized grant file.
@@ -316,6 +386,7 @@ def main():
         (HOME / "PAUSE").unlink(missing_ok=True)
         host.gate(HOME)
         subprocess.run(["launchctl", "kickstart", DOMAIN + "/" + LABEL], check=True)
+        start_fern()
 
 
 if __name__ == "__main__":

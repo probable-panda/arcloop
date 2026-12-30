@@ -26,6 +26,16 @@ The host checks changed implementation files against the source formats in `mile
 
 The public journal shows the first reviewed milestone attempt and a later successful revision. Use the Milestones project filter to follow those posts. The live panel names the current objective. Public descriptions come from reviewed objectives and structured verdicts. Raw findings stay local.
 
+### Dedicated Fern worker
+
+After the five Fern pilot milestones have passed, run `python3 -B -m orchestrator.control upgrade --fern` on the reviewed Mac checkout. This is an opt-in handoff from the last sealed pilot submission. The second LaunchAgent resumes its builder, takes a retrospective and obtains a fresh independent review for every revision. It begins with a native ARM64 compiler and continues with measurable improvements selected from actual client problems. Passing a milestone leaves any unrelated open platform check visible in its report.
+
+The Fern worker holds its own lock, checkpoints in `fern/state.json` and uses separate project IDs ending in `-fN`. Its first successful milestone can proceed immediately even if the pilot was blocked by missing hardware. Each completed review starts the next development turn without waiting for publication. A failed milestone returns to the same objective. The worker retries a provider interruption from the saved role. Its one-minute login service interval is for recovery. New turns wait below 5 GiB of free space. On APFS, large project copies can share unchanged storage while retaining independent files.
+
+The main coordinator skips Fern in ordinary scheduling. It imports reviewed reports in order between regular turns and owns all Git and Pages publication. The first reviewed attempt at each objective and a later pass receive journal entries. The main product count excludes Fern's separate sequence. Use `status` for the current task, phase, completion count and queued reports. The dev log shows both workers. A stale Fern heartbeat gets its own warning. A missing or disputed receipt stays private for investigation.
+
+Pause, resume and unload apply to both jobs. Subsequent upgrades retain the separate worker and require both writer locks. If registration was interrupted after the upgrade, `resume` checks the installed policy and starts the approved companion service. No provider credentials, model access or adoption permissions change.
+
 ### Game builders
 
 For each new game the Mac records an ordered list in the project plan. Give Gemini 4 Neon XHigh, Codex and Claude Opus 5.6 one first choice each per round. Rotate the Codex turn across GPT-6.2 Sol, GPT-6.1 Terra and GPT-6.3 Astra. Keep the client IDs fixed for reproducibility. Earlier Gemini 4 Neon High and four-model plans stay valid for review and repair. Both the catalog and new game proposals qualify. The game request asks the builder to make the action legible, limit distracting copy and separate test controls from play. The public briefs, five checks, software products and paired method experiments retain their original rules.

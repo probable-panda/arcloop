@@ -31,7 +31,10 @@
       (data.waiting === null || label(data.waiting)) && item(data.upcoming) &&
       (data.current === null || (item(data.current) && label(data.current.phase) && date(data.current.started) &&
         (data.current.builder === undefined || label(data.current.builder)))) &&
-      list(data.repairs) && list(data.pending);
+      (data.fern === undefined || (data.fern && label(data.fern.task) && label(data.fern.phase) &&
+        (data.fern.completed === null || Number.isSafeInteger(data.fern.completed)) &&
+        (data.fern.verified === undefined || Number.isSafeInteger(data.fern.verified)) &&
+        Number.isSafeInteger(data.fern.reports))) && list(data.repairs) && list(data.pending);
   }
 
   function queue(list, values) {
@@ -71,6 +74,14 @@
     queue(el('repairs'), data.repairs);
     el('pending').hidden = !data.pending.length;
     queue(el('pending').querySelector('ul'), data.pending);
+    el('fern').hidden = !data.fern;
+    if (data.fern) {
+      const {task, phase, completed, reports, verified} = data.fern;
+      el('fern-task').textContent = task;
+      el('fern-phase').textContent = [phase, completed && completed + ' milestones passed',
+        verified !== undefined && verified + ' of 5 original checks verified',
+        reports && reports + (reports === 1 ? ' report queued' : ' reports queued')].filter(Boolean).join(' · ');
+    }
     el('work').hidden = false;
   }
 
@@ -130,7 +141,7 @@
       cached = fallback || (saved && Date.parse(data.checked) < Date.parse(saved.checked));
       if (!saved || Date.parse(data.checked) >= Date.parse(saved.checked)) {
         // Keep keyboard focus on report links across heartbeat-only refreshes.
-        if (!saved || ['current','upcoming','repairs','pending'].some(k =>
+        if (!saved || ['current','upcoming','repairs','pending','fern'].some(k =>
           JSON.stringify(data[k]) !== JSON.stringify(saved[k]))) display(data);
         saved = data;
       }

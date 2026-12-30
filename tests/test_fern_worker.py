@@ -1,0 +1,282 @@
+"""Parallel operation on the actual project pipeline with disposable local Git."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from journal import briefs, start
+from orchestrator import control, fern, host, milestones, projects, proposals, providers, records, status
+import test_continuous
+
+
+class FernWorker(unittest.TestCase):
+    def setUp(self):
+        self.p = test_continuous.Pipeline("test_import")
+        self.p.setUp()
+        self.addCleanup(self.p.doCleanups)
+        self.f = self.p.fixture
+        self.main = self.p.agent
+        self.home = self.p.home
+        self.f.grant["fern"] = True
+        self.item = briefs.catalog(start.ROOT)[fern.NAME]
+        path = self.f.writer / briefs.path(self.item)
+        path.parent.mkdir(parents=True)
+        path.write_text(briefs.encode(self.item))
+        self.f.publish("pilot brief")
+        self.f.base = self.f.store.head()
+        self.f.grant.update(anchor=self.f.base)
+        self.repo = host.Store(self.home / "fern" / "mirror", str(self.f.origin))
+        ledger = {}
+        state = dict(host.frozen(self.home, self.f.base), products=ledger, catalog={fern.NAME:self.item},
+                     legacy_plans={}, product_count=6)
+        self.verdict = "PASS"
+        previous = None
+        for i in range(6):
+            step = milestones.upcoming(fern.NAME, previous) if previous else None
+            c = projects.create(self.home, fern.NAME, self.f.docs, self.f.base, i+1, previous, self.item,
+                                milestone=step)
+            result = projects.submit(self.home, c, self.main.guard, self.invoke)
+            entry = dict(id=c["id"], name=fern.NAME, serial=i+1, result=result, last_review=c["id"],
+                         base=c["base"], plan=c["plan"], decision="blocked", completed_steps=i)
+            records.save(self.home / "projects" / c["id"] / "decision.json", entry)
+            ledger[fern.NAME] = previous = entry
+        self.original = entry
+        self.session = self.p.calls[0][1]
+        self.p.calls.clear()
+        fern.enable(self.home, state)
+        self.main.state = state
+        self.main.checkpoint()
+
+    def invoke(self, work, prompt, sid, guard, **kwargs):
+        if prompt.startswith(projects.REVIEW):
+            r = self.p.invoke(work, projects.REVIEW, sid, guard)
+            data = dict(json.loads(r["text"]), correctness="BLOCKED", verified=[1,2,4,5])
+            if prompt != projects.REVIEW:
+                data.update(milestone=self.verdict, unrelated_block=True)
+            return dict(r, text=json.dumps(data))
+        return self.p.invoke(work, prompt, sid, guard, **kwargs)
+
+    def turn(self, invoke=None):
+        with records.lock(self.home / "fern"):
+            return fern.turn(self.home, self.repo, self.main.guard, invoke or self.invoke)
+
+    def test_parallel_recovery(self):
+        # The main service holds its writer lock throughout a real unrelated build.
+        def concurrent(work, prompt, sid, guard, **kwargs):
+            if prompt.startswith(projects.BUILD):
+                self.assertEqual(self.turn(), "complete")
+                self.assertEqual(self.turn(), "complete")
+            return self.p.invoke(work, prompt, sid, guard, **kwargs)
+        self.main.build = concurrent
+        self.assertEqual(self.main.tick(), "verified")
+        self.assertEqual(self.main.state["product_count"], 7)
+        self.assertEqual(self.p.calls[0][1], self.session)
+        self.assertEqual(self.p.calls[1][1], self.session)
+        self.assertEqual(self.p.calls[3][1], self.session)
+        self.assertNotEqual(self.p.calls[2][1], self.p.calls[5][1])
+        self.assertEqual(status.snapshot(self.home, True)["fern"]["reports"], 2)
+        send = self.main.repo.push
+        def lost(*args):
+            send(*args)
+            raise InterruptedError()
+        self.main.repo.push = lost
+        with self.assertRaises(InterruptedError):
+            self.main.tick()
+        tip = self.main.repo.head()
+        report = self.main.active
+        self.assertTrue(report["dedicated"])
+        self.assertEqual(report["previous"], self.original["id"])
+        self.assertIn("native compiler", self.main.repo.read(tip, "journal/posts/loop-"+report["id"]+".md"))
+        reboot = self.f.coordinator()
+        self.assertEqual(reboot.tick(), "blocked")
+        self.assertEqual(reboot.repo.head(), tip)
+        self.assertEqual(reboot.state["fern"]["cursor"], 1)
+        self.assertEqual(reboot.state["product_count"], 7)
+        self.assertEqual(len(self.p.calls), 9)
+        reboot.build = self.p.invoke
+        self.assertEqual(reboot.tick(), "verified")
+        self.assertEqual(reboot.state["product_count"], 8)
+        self.assertEqual(reboot.tick(), "blocked")
+        self.assertEqual(reboot.state["fern"]["cursor"], 2)
+        self.assertEqual(reboot.state["products"][fern.NAME]["completed_steps"], 7)
+        self.assertEqual(status.snapshot(self.home, True)["fern"]["reports"], 0)
+
+    def test_retry_and_review_only_restart(self):
+        def interrupted(work, prompt, *args, **kwargs):
+            if prompt.startswith(projects.REVIEW):
+                raise providers.Unavailable()
+            return self.invoke(work, prompt, *args, **kwargs)
+        with self.assertRaises(providers.Unavailable):
+            self.turn(interrupted)
+        self.assertEqual(len(self.p.calls), 2)
+        before = records.load(self.home / "fern/state.json")["active"]
+        self.verdict = "CHANGES"
+        self.assertEqual(self.turn(), "complete")
+        self.assertEqual(len(self.p.calls), 3)
+        self.verdict = "PASS"
+        self.assertEqual(self.turn(), "complete")
+        rows = records.load(self.home / "fern/state.json")["history"]
+        self.assertEqual(rows[0]["id"], before["id"])
+        self.assertEqual(fern.checked(self.home, rows[0], 1)["completed_steps"], 5)
+        self.assertEqual(fern.checked(self.home, rows[1], 2)["completed_steps"], 6)
+        self.assertEqual(self.p.calls[3][1], self.session)
+
+    def test_ownership_and_tamper(self):
+        state = self.main.state
+        for i, name in enumerate(projects.ORDER):
+            state["products"][name] = dict(serial=i+1, decision="verified")
+        state["products"][fern.NAME].pop("retry", None)
+        self.assertIsNone(projects.choose(state))
+        with records.lock(self.home / "fern"), self.assertRaises(records.Busy):
+            self.turn()
+        with patch.object(fern, "RESERVE", 10**20):
+            self.assertEqual(self.turn(), "space")
+        self.turn()
+        row = records.load(self.home / "fern/state.json")["history"][0]
+        path = self.home / "projects" / row["id"] / "review.json"
+        records.save(path, dict(records.load(path), findings="changed"))
+        with self.assertRaises(records.Refused):
+            fern.next_report(self.home, state, self.f.base)
+        self.assertEqual(self.main.repo.head(), self.f.base)
+        self.main.tick()
+        self.assertTrue((self.home / "fern/import-error.json").exists())
+        self.assertEqual(self.main.state["product_count"], 7)
+
+    def test_private_status_and_independent_copy(self):
+        self.assertNotEqual(control.definition(self.home)["Label"], control.fern_definition(self.home)["Label"])
+        with tempfile.TemporaryDirectory() as tmp:
+            control.stage(Path(tmp))
+            self.assertIn("orchestrator.fern import run", (Path(tmp)/"runtime/fern_entry.py").read_text())
+        with self.assertRaises(records.Paused):
+            fern.turn(self.home, self.repo, lambda: (_ for _ in ()).throw(records.Paused()), self.invoke)
+        def probe(work, prompt, *args, **kwargs):
+            if prompt.startswith(projects.REVIEW):
+                records.save(self.home / "fern/heartbeat.json", dict(time=records.now(), result="working"))
+                view = status.snapshot(self.home, True)
+                self.assertEqual(view["fern"]["phase"], "Independent review")
+                self.assertNotIn("private", json.dumps(view))
+                self.assertNotIn("findings", json.dumps(view))
+            return self.invoke(work, prompt, *args, **kwargs)
+        self.turn(probe)
+        src, dst = self.home / "many", self.home / "copy"
+        src.mkdir()
+        for i in range(24):
+            (src / str(i)).write_text("sample")
+        projects.copy_tree(src, dst)
+        (dst / "0").write_text("edited")
+        self.assertEqual((src / "0").read_text(), "sample")
+
+    def test_lost_build_index_and_malformed_answer(self):
+        def interrupt(path, value):
+            if path.name == "build.json":
+                raise InterruptedError()
+            records.save(path, value)
+        with patch.object(projects, "save", interrupt), self.assertRaises(InterruptedError):
+            self.turn()
+        self.assertEqual(len(self.p.calls), 1)
+        def invalid(work, prompt, *a, **kw):
+            reply = self.invoke(work, prompt, *a, **kw)
+            return dict(reply, text="{}") if prompt.startswith(projects.REVIEW) else reply
+        with self.assertRaises(providers.Unavailable):
+            self.turn(invalid)
+        self.assertEqual(self.turn(), "complete")
+        self.assertEqual([r for r, _ in self.p.calls], ["build", "retro", "review", "review"])
+        self.assertNotEqual(self.p.calls[-1][1], self.p.calls[-2][1])
+        self.assertEqual(self.main.tick(), "blocked")
+
+    def test_disputed_before_publication(self):
+        self.turn()
+        self.main.begin(self.f.base, self.f.grant)
+        self.assertEqual(self.main.active["stage"], "prepare")
+        receipt = self.main.folder / "review.json"
+        records.save(receipt, dict(records.load(receipt), findings="changed"))
+        self.assertEqual(self.main.tick(), "withheld")
+        self.assertIsNone(self.main.active)
+        self.assertEqual(self.main.state["fern"]["cursor"], 0)
+        self.assertEqual(self.main.repo.head(), self.f.base)
+        self.assertEqual(self.main.tick(), "verified")
+
+    def test_stale_heartbeat_and_registration(self):
+        records.save(self.home / "fern/heartbeat.json", dict(result="provider", time="2020-01-01T12:00:00Z"))
+        view = status.snapshot(self.home, True)["fern"]
+        self.assertEqual(view["phase"], "Awaiting worker update")
+        self.assertEqual(view["verified"], 4)
+        plist = self.home / "test.plist"
+        with patch.object(control, "FERN_PLIST", plist), patch.object(control, "HOME", self.home), \
+             patch.object(host, "gate", return_value=self.f.grant), patch.object(control.subprocess, "run") as launch:
+            with patch.object(control.plistlib, "dump", side_effect=InterruptedError()), self.assertRaises(InterruptedError):
+                control.start_fern()
+            self.assertFalse(plist.exists())
+            self.assertFalse(launch.called)
+            control.start_fern()
+            self.assertEqual(control.plistlib.loads(plist.read_bytes()), control.fern_definition(self.home))
+            self.assertTrue(launch.called)
+            plist.write_bytes(b"other service")
+            with self.assertRaises(control.plistlib.InvalidFileException):
+                control.start_fern()
+            self.assertEqual(plist.read_bytes(), b"other service")
+
+    def test_partial_install_and_repeated_unload(self):
+        plist = self.home / "main.plist"
+        companion = self.home / "companion.plist"
+        records.save(self.home / "grant.json", self.f.grant)
+        running = {control.DOMAIN + "/" + control.LABEL}
+        def launch(cmd, **kw):
+            if cmd[1] == "bootout":
+                running.remove(cmd[2])
+            return control.subprocess.CompletedProcess(cmd, 0 if cmd[2] in running else 113)
+        with patch.object(control, "HOME", self.home), patch.object(control, "PLIST", plist), \
+             patch.object(control, "FERN_PLIST", companion), patch.object(control.subprocess, "run", launch):
+            for interrupted in ("absent", "not loaded", "malformed"):
+                running.add(control.DOMAIN + "/" + control.LABEL)
+                plist.write_bytes(control.plistlib.dumps(control.definition(self.home)))
+                if interrupted == "not loaded":
+                    companion.write_bytes(control.plistlib.dumps(control.fern_definition(self.home)))
+                if interrupted == "malformed":
+                    companion.write_bytes(b"do not replace")
+                    with self.assertRaises(control.plistlib.InvalidFileException):
+                        control.unload()
+                    self.assertEqual(companion.read_bytes(), b"do not replace")
+                else:
+                    control.unload()
+                    control.unload()
+                self.assertFalse(running)
+                self.assertFalse(plist.exists())
+
+    def test_zero_commands_do_not_count(self):
+        def no_checks(work, prompt, *args, **kwargs):
+            result = self.invoke(work, prompt, *args, **kwargs)
+            return dict(result, succeeded=0) if prompt.startswith(projects.REVIEW) else result
+        self.turn(no_checks)
+        view = status.snapshot(self.home, True)
+        self.assertEqual(view["fern"]["verified"], 0)
+        self.assertEqual(view["fern"]["reports"], 1)
+        self.assertEqual(view["upcoming"]["task"], "First build")
+        self.assertEqual(self.main.tick(), "blocked")
+        entry = self.main.state["products"][fern.NAME]
+        post = self.main.repo.read(entry["commit"], "journal/posts/loop-" + entry["id"] + ".md")
+        self.assertIn("0 of 5 original", post)
+        self.assertEqual(proposals.freeze(self.main.state)["products"][0]["checked"], [])
+
+    def test_unrelated_sealed_handoff(self):
+        state = dict(self.main.state)
+        state.pop("fern")
+        c = projects.create(self.home, projects.ORDER[0], self.f.docs, self.f.base, 7)
+        c.update(result=self.p.submit(c), stage="prepare", release_base=self.f.base)
+        state["active"] = c
+        with patch.object(control, "HOME", self.home):
+            migrated = control.migrate(state, self.f.base, c["id"], self.f.store)
+        with self.assertRaises(records.Refused):
+            fern.enable(self.home, migrated)
+        for fields in (dict(name=fern.NAME), dict(stage="project"), dict(commit="unexpected")):
+            with patch.dict(migrated["active"], fields), self.assertRaises(records.Refused):
+                fern.enable(self.home, migrated, c["id"])
+        fern.enable(self.home, migrated, c["id"])
+        self.assertEqual(migrated["active"], c)
+        records.save(self.main.state_file, migrated)
+        self.assertEqual(self.turn(), "complete")
+        self.assertEqual(self.main.tick(), "verified")
+        self.assertEqual(self.main.state["product_count"], 7)
+        self.assertEqual(self.main.tick(), "blocked")
+        self.assertEqual(self.main.state["fern"]["cursor"], 1)
