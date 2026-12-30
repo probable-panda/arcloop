@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T03:25:34Z"
+    "name": "Copper Grade",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T03:29:44Z"
   },
   "upcoming": {
-    "name": "Copper Grade",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Copper Grade"
-    },
     {
       "name": "Camber Span"
     },
@@ -56,5 +53,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T03:25:38Z"
+  "checked": "2026-12-30T03:29:44Z"
 }
