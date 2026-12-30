@@ -3,7 +3,7 @@
   "current": {
     "name": "Apogee Tether",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T00:54:07Z"
   },
   "upcoming": {
@@ -50,5 +50,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T00:56:40Z"
+  "checked": "2026-12-30T00:56:58Z"
 }
