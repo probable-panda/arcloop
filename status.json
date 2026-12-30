@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T11:53:23Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "A systems language for agents",
     "task": "A parser that reads its own source"
@@ -25,6 +19,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -54,5 +51,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:57:36Z"
+  "checked": "2026-12-30T11:59:57Z"
 }
