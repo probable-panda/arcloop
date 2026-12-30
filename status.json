@@ -3,7 +3,7 @@
   "current": {
     "name": "Copper Grade",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T19:36:26Z"
   },
   "upcoming": {
@@ -51,5 +51,5 @@
       "post": "loop-20261230t190638z-p238"
     }
   ],
-  "checked": "2026-12-30T19:36:36Z"
+  "checked": "2026-12-30T19:39:57Z"
 }
