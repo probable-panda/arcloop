@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T10:20:34Z"
+    "name": "Inside the Casting",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T10:23:18Z"
   },
   "upcoming": {
-    "name": "Inside the Casting",
-    "task": "Improve a measured limitation"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -56,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:20:35Z"
+  "checked": "2026-12-30T10:23:26Z"
 }
