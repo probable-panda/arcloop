@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T11:59:58Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T12:09:12Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Recover a partial field upload"
   },
   "waiting": null,
   "repairs": [
@@ -24,6 +24,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -53,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:05:29Z"
+  "checked": "2026-12-30T12:09:22Z"
 }
