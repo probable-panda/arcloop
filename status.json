@@ -3,7 +3,7 @@
   "current": {
     "name": "Reeds of the Drowned Light",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T14:33:01Z"
   },
   "upcoming": {
@@ -57,5 +57,5 @@
       "post": "loop-20261230t142236z-p215"
     }
   ],
-  "checked": "2026-12-30T14:33:08Z"
+  "checked": "2026-12-30T14:37:45Z"
 }
