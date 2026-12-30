@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T20:02:14Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T20:12:28Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Camber Span"
-    },
     {
       "name": "Apogee Tether",
       "post": "loop-20261230t175248z-p233"
@@ -53,5 +51,5 @@
       "post": "loop-20261230t195250z-p242"
     }
   ],
-  "checked": "2026-12-30T20:07:22Z"
+  "checked": "2026-12-30T20:12:30Z"
 }
