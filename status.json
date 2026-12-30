@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A scanner written in Fern",
-    "phase": "Checking publication",
-    "started": "2026-12-30T01:50:16Z"
+    "name": "Echo Vault",
+    "task": "Recover a damaged save",
+    "phase": "Building",
+    "started": "2026-12-30T01:58:54Z"
   },
   "upcoming": {
-    "name": "Echo Vault",
-    "task": "Recover a damaged save"
+    "name": "Inventory + Cargo recovery",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,11 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "A systems language for agents",
+      "post": "loop-20261230t015016z-p160"
     }
   ],
-  "checked": "2026-12-30T01:58:09Z"
+  "checked": "2026-12-30T01:58:57Z"
 }
