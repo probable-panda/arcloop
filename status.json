@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "Checking programs in Fern",
-    "phase": "Checking publication",
-    "started": "2026-12-30T19:06:38Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T19:16:22Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "The Public Copy",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -49,7 +49,11 @@
     {
       "name": "Copper Grade",
       "post": "loop-20261230t172316z-p230"
+    },
+    {
+      "name": "A systems language for agents",
+      "post": "loop-20261230t190638z-p238"
     }
   ],
-  "checked": "2026-12-30T19:15:36Z"
+  "checked": "2026-12-30T19:16:25Z"
 }
