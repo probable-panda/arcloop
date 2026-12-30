@@ -3,7 +3,7 @@
   "current": {
     "name": "The Public Copy",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T08:43:59Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:06:43Z"
+  "checked": "2026-12-30T10:08:48Z"
 }
