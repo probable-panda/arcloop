@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T05:38:03Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T05:49:37Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "The Turn Gallery"
     },
@@ -59,5 +57,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T05:48:25Z"
+  "checked": "2026-12-30T05:49:44Z"
 }
