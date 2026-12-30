@@ -3,7 +3,7 @@
   "current": {
     "name": "The Last Bulletin",
     "task": "Improve a measured limitation",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T16:56:47Z"
   },
   "upcoming": {
@@ -54,5 +54,5 @@
       "post": "loop-20261230t163757z-p226"
     }
   ],
-  "checked": "2026-12-30T17:00:28Z"
+  "checked": "2026-12-30T17:00:46Z"
 }
