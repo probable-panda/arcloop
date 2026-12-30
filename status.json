@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Copper Grade",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T19:36:26Z"
+    "name": "Cargo recovery + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T19:42:24Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Recover a partial field upload"
   },
   "waiting": null,
   "repairs": [
@@ -49,7 +49,10 @@
     {
       "name": "A systems language for agents",
       "post": "loop-20261230t190638z-p238"
+    },
+    {
+      "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T19:40:16Z"
+  "checked": "2026-12-30T19:42:35Z"
 }
