@@ -3,7 +3,7 @@
   "current": {
     "name": "A systems language for agents",
     "task": "A scanner written in Fern",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T01:50:16Z"
   },
   "upcoming": {
@@ -49,5 +49,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:50:29Z"
+  "checked": "2026-12-30T01:54:03Z"
 }
