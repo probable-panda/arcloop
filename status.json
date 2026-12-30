@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T20:33:29Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T20:36:12Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Improve a measured limitation"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -31,10 +31,6 @@
   ],
   "pending": [
     {
-      "name": "Frame-by-frame animation · iPad",
-      "post": "loop-20261230t134422z-p212"
-    },
-    {
       "name": "Tidekeepers",
       "post": "loop-20261230t142236z-p215"
     },
@@ -53,5 +49,5 @@
       "post": "loop-20261230t201915z-p244"
     }
   ],
-  "checked": "2026-12-30T20:33:29Z"
+  "checked": "2026-12-30T20:36:19Z"
 }
