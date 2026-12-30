@@ -7,8 +7,8 @@
     "started": "2026-12-30T09:38:41Z"
   },
   "upcoming": {
-    "name": "Workflow comparison",
-    "task": "Workflow trial"
+    "name": "The Public Copy",
+    "task": "Resume build"
   },
   "waiting": null,
   "repairs": [
@@ -59,5 +59,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T09:48:57Z"
+  "checked": "2026-12-30T09:50:47Z"
 }
