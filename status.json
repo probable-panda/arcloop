@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "The Edition Room",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T11:45:36Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -56,5 +51,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:50:41Z"
+  "checked": "2026-12-30T11:51:31Z"
 }
