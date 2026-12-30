@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "The Last Bulletin",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T23:24:31Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
@@ -49,5 +44,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-30T23:31:19Z"
+  "checked": "2026-12-30T23:31:41Z"
 }
