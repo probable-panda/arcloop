@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T18:07:21Z"
+    "name": "A systems language for agents",
+    "task": "Checking programs in Fern",
+    "phase": "Building",
+    "started": "2026-12-30T18:10:04Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "Checking programs in Fern"
+    "name": "The Pairing Desk",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -45,10 +45,6 @@
       "post": "loop-20261230t142236z-p215"
     },
     {
-      "name": "A systems language for agents",
-      "post": "loop-20261230t163757z-p226"
-    },
-    {
       "name": "The Last Bulletin"
     },
     {
@@ -59,5 +55,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T18:07:24Z"
+  "checked": "2026-12-30T18:10:17Z"
 }
