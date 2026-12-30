@@ -3,7 +3,7 @@
   "current": {
     "name": "Reeds of the Drowned Light",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T17:02:45Z"
   },
   "upcoming": {
@@ -54,5 +54,5 @@
       "name": "The Last Bulletin"
     }
   ],
-  "checked": "2026-12-30T17:07:57Z"
+  "checked": "2026-12-30T17:08:17Z"
 }
