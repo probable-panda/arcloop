@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T10:29:09Z",
-    "builder": "Gemini 4 Neon High"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T10:36:57Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
@@ -25,6 +24,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -54,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:34:15Z"
+  "checked": "2026-12-30T10:37:05Z"
 }
