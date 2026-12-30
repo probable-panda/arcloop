@@ -3,7 +3,7 @@
   "current": {
     "name": "A systems language for agents",
     "task": "A parser that reads its own source",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T03:35:30Z"
   },
   "upcoming": {
@@ -52,5 +52,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T03:35:41Z"
+  "checked": "2026-12-30T03:39:16Z"
 }
