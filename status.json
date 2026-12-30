@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T12:26:02Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T12:29:56Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Reeds of the Drowned Light",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -21,9 +21,6 @@
     },
     {
       "name": "Brass Meridian"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Field inspection · mobile",
@@ -57,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:26:11Z"
+  "checked": "2026-12-30T12:30:02Z"
 }
