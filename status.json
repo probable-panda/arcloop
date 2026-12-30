@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T02:09:19Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "The Last Bulletin",
     "task": "Improve a measured limitation"
@@ -28,6 +22,9 @@
     },
     {
       "name": "The Public Copy"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -51,5 +48,5 @@
       "post": "loop-20261230t015016z-p160"
     }
   ],
-  "checked": "2026-12-30T02:18:38Z"
+  "checked": "2026-12-30T02:20:57Z"
 }
