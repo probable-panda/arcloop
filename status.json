@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "The Public Copy",
-    "task": "Repair",
-    "phase": "Building",
-    "started": "2026-12-30T08:43:59Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -15,6 +10,9 @@
     {
       "name": "The Pairing Desk",
       "post": "loop-20261230t051219z-p176"
+    },
+    {
+      "name": "The Public Copy"
     },
     {
       "name": "Brass Meridian"
@@ -56,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T08:49:16Z"
+  "checked": "2026-12-30T08:50:35Z"
 }
