@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T19:16:22Z"
+    "name": "The Public Copy",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T19:29:28Z"
   },
   "upcoming": {
-    "name": "The Public Copy",
-    "task": "Improve a measured limitation"
+    "name": "Copper Grade",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -55,5 +55,5 @@
       "post": "loop-20261230t190638z-p238"
     }
   ],
-  "checked": "2026-12-30T19:26:40Z"
+  "checked": "2026-12-30T19:29:34Z"
 }
