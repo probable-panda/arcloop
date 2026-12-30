@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T19:52:50Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T20:02:14Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Camber Span",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,11 @@
     },
     {
       "name": "Copper Grade"
+    },
+    {
+      "name": "Compare drafts · macOS",
+      "post": "loop-20261230t195250z-p242"
     }
   ],
-  "checked": "2026-12-30T20:01:11Z"
+  "checked": "2026-12-30T20:02:15Z"
 }
