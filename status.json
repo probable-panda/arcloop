@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Apogee Tether",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-30T23:07:21Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Platformer + Recording publisher",
     "task": "Workflow trial"
@@ -40,6 +35,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Apogee Tether"
     }
   ],
   "fern": {
@@ -49,5 +47,5 @@
     "verified": 3,
     "reports": 1
   },
-  "checked": "2026-12-30T23:17:21Z"
+  "checked": "2026-12-30T23:18:41Z"
 }
