@@ -1,23 +1,21 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T11:51:31Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T11:53:23Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "The Pairing Desk",
       "post": "loop-20261230t051219z-p176"
-    },
-    {
-      "name": "Brass Meridian"
     },
     {
       "name": "The Turn Gallery"
@@ -56,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:51:49Z"
+  "checked": "2026-12-30T11:53:26Z"
 }
