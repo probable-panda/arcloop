@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T13:21:33Z",
-    "builder": "Gemini 4 Neon High"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T13:30:04Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
@@ -29,6 +28,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -57,5 +59,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:27:03Z"
+  "checked": "2026-12-30T13:30:09Z"
 }
