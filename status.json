@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T20:54:53Z"
+  },
+  "upcoming": {
+    "name": "Tidekeepers",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -48,5 +53,5 @@
       "post": "loop-20261230t203612z-p245"
     }
   ],
-  "checked": "2026-12-30T20:54:52Z"
+  "checked": "2026-12-30T20:55:12Z"
 }
