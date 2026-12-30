@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T12:55:32Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T13:00:34Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -28,7 +27,7 @@
       "name": "The Turn Gallery"
     },
     {
-      "name": "A systems language for agents"
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -56,5 +55,5 @@
       "post": "loop-20261230t124259z-p206"
     }
   ],
-  "checked": "2026-12-30T12:58:37Z"
+  "checked": "2026-12-30T13:00:42Z"
 }
