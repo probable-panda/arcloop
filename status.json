@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Turn Gallery",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T10:58:52Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T11:06:24Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -23,7 +23,7 @@
       "name": "Brass Meridian"
     },
     {
-      "name": "A systems language for agents"
+      "name": "The Turn Gallery"
     }
   ],
   "pending": [
@@ -53,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:01:38Z"
+  "checked": "2026-12-30T11:06:31Z"
 }
