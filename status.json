@@ -3,7 +3,7 @@
   "current": {
     "name": "Brass Meridian",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T13:21:33Z",
     "builder": "Gemini 4 Neon High"
   },
@@ -57,5 +57,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:21:50Z"
+  "checked": "2026-12-30T13:26:42Z"
 }
