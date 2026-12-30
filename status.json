@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Signal Garden",
-    "task": "Replay a decisive return",
-    "phase": "Checking publication",
-    "started": "2026-12-30T00:29:54Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -53,5 +48,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T00:41:35Z"
+  "checked": "2026-12-30T00:42:08Z"
 }
