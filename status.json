@@ -1,21 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "The Flour Trail",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T02:29:00Z"
+    "name": "The Turn Gallery",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T02:34:20Z"
   },
   "upcoming": {
-    "name": "The Turn Gallery",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Turn Gallery",
-      "post": "loop-20261229t230753z-p149"
-    },
     {
       "name": "Copper Grade"
     },
@@ -57,5 +53,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T02:33:50Z"
+  "checked": "2026-12-30T02:34:23Z"
 }
