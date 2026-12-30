@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-30T23:31:05Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T23:47:54Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Camber Span"
-    },
     {
       "name": "Brass Meridian"
     }
@@ -44,10 +42,10 @@
   ],
   "fern": {
     "task": "Fern improvement 6",
-    "phase": "Building",
+    "phase": "Retrospective",
     "completed": 10,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-30T23:47:18Z"
+  "checked": "2026-12-30T23:48:08Z"
 }
