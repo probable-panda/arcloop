@@ -3,7 +3,7 @@
   "current": {
     "name": "Signal Garden",
     "task": "Replay a decisive return",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T00:29:54Z"
   },
   "upcoming": {
@@ -53,5 +53,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T00:35:08Z"
+  "checked": "2026-12-30T00:37:57Z"
 }
