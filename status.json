@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Turn Gallery",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T21:06:49Z"
+    "name": "Inventory + Cargo recovery",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T21:13:46Z"
   },
   "upcoming": {
-    "name": "Inventory + Cargo recovery",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -53,5 +53,5 @@
       "post": "loop-20261230t205730z-p247"
     }
   ],
-  "checked": "2026-12-30T21:12:59Z"
+  "checked": "2026-12-30T21:13:48Z"
 }
