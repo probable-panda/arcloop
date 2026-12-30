@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2026-12-30T22:58:36Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T23:19:38Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "The Last Bulletin",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -50,7 +50,7 @@
     "phase": "Independent review",
     "completed": 7,
     "verified": 3,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-30T23:19:14Z"
+  "checked": "2026-12-30T23:19:49Z"
 }
