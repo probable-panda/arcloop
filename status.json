@@ -3,7 +3,7 @@
   "current": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial",
-    "phase": "Preparing report",
+    "phase": "Checking publication",
     "started": "2026-12-30T00:42:10Z"
   },
   "upcoming": {
@@ -53,5 +53,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T00:53:13Z"
+  "checked": "2026-12-30T00:53:31Z"
 }
