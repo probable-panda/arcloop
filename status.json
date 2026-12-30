@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Tidekeepers",
-    "task": "Compare storm decisions",
-    "phase": "Checking publication",
-    "started": "2026-12-30T14:22:36Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T14:33:01Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -45,17 +45,17 @@
       "name": "Apogee Tether"
     },
     {
-      "name": "Reeds of the Drowned Light",
-      "post": "loop-20261230t124259z-p206"
-    },
-    {
       "name": "Compare drafts · macOS",
       "post": "loop-20261230t131110z-p209"
     },
     {
       "name": "Frame-by-frame animation · iPad",
       "post": "loop-20261230t134422z-p212"
+    },
+    {
+      "name": "Tidekeepers",
+      "post": "loop-20261230t142236z-p215"
     }
   ],
-  "checked": "2026-12-30T14:31:50Z"
+  "checked": "2026-12-30T14:33:08Z"
 }
