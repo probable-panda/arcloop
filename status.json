@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Turn Gallery",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T12:21:19Z"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T12:26:02Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
     {
       "name": "Field inspection · mobile",
       "post": "loop-20261230t121059z-p203"
+    },
+    {
+      "name": "The Turn Gallery"
     }
   ],
   "pending": [
@@ -54,5 +57,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:23:51Z"
+  "checked": "2026-12-30T12:26:11Z"
 }
