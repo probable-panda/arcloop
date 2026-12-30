@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "Generating code in Fern",
-    "phase": "Checking publication",
-    "started": "2026-12-30T20:19:15Z"
+    "name": "Platformer + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T20:33:29Z"
   },
   "upcoming": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,11 @@
     {
       "name": "Compare drafts · macOS",
       "post": "loop-20261230t195250z-p242"
+    },
+    {
+      "name": "A systems language for agents",
+      "post": "loop-20261230t201915z-p244"
     }
   ],
-  "checked": "2026-12-30T20:32:54Z"
+  "checked": "2026-12-30T20:33:29Z"
 }
