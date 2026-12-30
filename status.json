@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Kerf Bench",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T05:31:05Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T05:38:03Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -59,5 +59,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T05:37:38Z"
+  "checked": "2026-12-30T05:38:12Z"
 }
