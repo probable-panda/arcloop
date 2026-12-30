@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T22:56:01Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Compare drafts · macOS",
     "task": "Revisit"
@@ -53,5 +48,5 @@
     "verified": 3,
     "reports": 1
   },
-  "checked": "2026-12-30T22:58:38Z"
+  "checked": "2026-12-30T22:59:16Z"
 }
