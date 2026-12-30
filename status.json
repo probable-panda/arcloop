@@ -3,7 +3,7 @@
   "current": {
     "name": "Airtube Works",
     "task": "Improve a measured limitation",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T11:17:56Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:18:05Z"
+  "checked": "2026-12-30T11:21:56Z"
 }
