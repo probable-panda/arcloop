@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Turn Gallery",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T02:34:20Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T02:38:56Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Crate puzzles",
+    "task": "Recover a puzzle after interruption"
   },
   "waiting": null,
   "repairs": [
@@ -26,6 +26,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "The Turn Gallery"
     }
   ],
   "pending": [
@@ -53,5 +56,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T02:36:30Z"
+  "checked": "2026-12-30T02:39:04Z"
 }
