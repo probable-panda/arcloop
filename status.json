@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Recover a partial field upload",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-30T12:10:59Z"
   },
   "upcoming": {
@@ -53,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:17:33Z"
+  "checked": "2026-12-30T12:20:38Z"
 }
