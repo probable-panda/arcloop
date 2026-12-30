@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Field inspection · mobile",
-    "task": "Recover a partial field upload"
+    "task": "Recover a partial field upload",
+    "phase": "Building",
+    "started": "2026-12-30T12:10:59Z"
+  },
+  "upcoming": {
+    "name": "The Turn Gallery",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -25,9 +30,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Field inspection · mobile"
-    },
     {
       "name": "Reeds of the Drowned Light"
     },
@@ -51,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:10:57Z"
+  "checked": "2026-12-30T12:11:16Z"
 }
