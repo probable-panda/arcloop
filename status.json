@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T03:35:30Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T03:43:19Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "The House Goes Dark",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -26,6 +26,9 @@
     },
     {
       "name": "The Turn Gallery"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -52,5 +55,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T03:39:34Z"
+  "checked": "2026-12-30T03:43:25Z"
 }
