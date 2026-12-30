@@ -1,23 +1,20 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T10:56:05Z"
+    "name": "The Turn Gallery",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T10:58:52Z"
   },
   "upcoming": {
-    "name": "The Turn Gallery",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "The Pairing Desk",
       "post": "loop-20261230t051219z-p176"
-    },
-    {
-      "name": "The Turn Gallery"
     },
     {
       "name": "Camber Span"
@@ -56,5 +53,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:56:09Z"
+  "checked": "2026-12-30T10:58:59Z"
 }
