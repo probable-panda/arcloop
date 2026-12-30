@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-30T22:30:31Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T22:56:01Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -51,7 +51,7 @@
     "phase": "Independent review",
     "completed": 7,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-30T22:55:12Z"
+  "checked": "2026-12-30T22:56:01Z"
 }
