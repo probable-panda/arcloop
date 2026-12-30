@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Night Shift",
-    "task": "Rehearse an alternate route",
-    "phase": "Checking publication",
-    "started": "2026-12-30T04:43:16Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T04:53:09Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Apogee Tether",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -55,5 +55,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T04:52:33Z"
+  "checked": "2026-12-30T04:53:21Z"
 }
