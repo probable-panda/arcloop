@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "The Turn Gallery",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T07:30:42Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Room reservations + Platformer",
     "task": "Workflow trial"
@@ -27,6 +22,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "The Turn Gallery"
     }
   ],
   "pending": [
@@ -56,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T07:32:56Z"
+  "checked": "2026-12-30T07:34:30Z"
 }
