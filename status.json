@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T11:26:59Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T11:33:21Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
@@ -25,6 +24,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -54,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T11:31:11Z"
+  "checked": "2026-12-30T11:33:32Z"
 }
