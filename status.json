@@ -48,10 +48,10 @@
   ],
   "fern": {
     "task": "A native compiler on ARM64",
-    "phase": "Preparing next build",
+    "phase": "Building",
     "completed": 5,
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-30T22:18:17Z"
+  "checked": "2026-12-30T22:18:40Z"
 }
