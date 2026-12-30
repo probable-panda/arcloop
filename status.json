@@ -3,7 +3,7 @@
   "current": {
     "name": "A systems language for agents",
     "task": "A parser that reads its own source",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T13:32:43Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:40:43Z"
+  "checked": "2026-12-30T13:41:02Z"
 }
