@@ -1,13 +1,13 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T20:54:53Z"
+    "name": "Tidekeepers",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T20:57:30Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
+    "name": "The Turn Gallery",
     "task": "Improve a measured limitation"
   },
   "waiting": null,
@@ -31,10 +31,6 @@
   ],
   "pending": [
     {
-      "name": "Tidekeepers",
-      "post": "loop-20261230t142236z-p215"
-    },
-    {
       "name": "The Last Bulletin"
     },
     {
@@ -53,5 +49,5 @@
       "post": "loop-20261230t203612z-p245"
     }
   ],
-  "checked": "2026-12-30T20:55:12Z"
+  "checked": "2026-12-30T20:57:31Z"
 }
