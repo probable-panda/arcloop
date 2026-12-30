@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T13:00:34Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T13:09:33Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Recover unsaved comparisons"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
     },
     {
       "name": "Camber Span"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -55,5 +58,5 @@
       "post": "loop-20261230t124259z-p206"
     }
   ],
-  "checked": "2026-12-30T13:06:08Z"
+  "checked": "2026-12-30T13:09:43Z"
 }
