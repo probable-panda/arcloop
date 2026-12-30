@@ -1,15 +1,18 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Brass Meridian",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T02:09:19Z",
+    "builder": "Gemini 4 Neon High"
+  },
+  "upcoming": {
+    "name": "The Last Bulletin",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "The Turn Gallery",
       "post": "loop-20261229t230753z-p149"
@@ -48,5 +51,5 @@
       "post": "loop-20261230t015016z-p160"
     }
   ],
-  "checked": "2026-12-30T02:09:19Z"
+  "checked": "2026-12-30T02:09:38Z"
 }
