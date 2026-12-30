@@ -3,7 +3,7 @@
   "current": {
     "name": "Brass Meridian",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T10:29:09Z",
     "builder": "Gemini 4 Neon High"
   },
@@ -54,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:33:55Z"
+  "checked": "2026-12-30T10:34:15Z"
 }
