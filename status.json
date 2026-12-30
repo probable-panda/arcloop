@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T17:02:45Z"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T17:11:09Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial"
+    "name": "Crate puzzles",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -52,7 +52,10 @@
     },
     {
       "name": "The Last Bulletin"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-30T17:08:35Z"
+  "checked": "2026-12-30T17:11:12Z"
 }
