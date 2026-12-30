@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T14:10:50Z"
+    "name": "Tidekeepers",
+    "task": "Compare storm decisions",
+    "phase": "Building",
+    "started": "2026-12-30T14:22:36Z"
   },
   "upcoming": {
-    "name": "Tidekeepers",
-    "task": "Compare storm decisions"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -35,9 +35,6 @@
   ],
   "pending": [
     {
-      "name": "Tidekeepers"
-    },
-    {
       "name": "The Last Bulletin",
       "post": "loop-20261230t022058z-p163"
     },
@@ -60,5 +57,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T14:21:06Z"
+  "checked": "2026-12-30T14:22:43Z"
 }
