@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T04:07:15Z"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source",
+    "phase": "Building",
+    "started": "2026-12-30T04:35:43Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source"
+    "name": "Night Shift",
+    "task": "Rehearse an alternate route"
   },
   "waiting": null,
   "repairs": [
@@ -23,9 +23,6 @@
     },
     {
       "name": "The Turn Gallery"
-    },
-    {
-      "name": "A systems language for agents"
     },
     {
       "name": "Camber Span"
@@ -55,5 +52,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T04:32:58Z"
+  "checked": "2026-12-30T04:35:47Z"
 }
