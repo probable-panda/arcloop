@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "The Pairing Desk",
-    "task": "Improve a measured limitation"
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T18:26:11Z"
+  },
+  "upcoming": {
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Pairing Desk",
-      "post": "loop-20261230t051219z-p176"
-    },
     {
       "name": "Field inspection · mobile",
       "post": "loop-20261230t121059z-p203"
@@ -54,5 +55,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T18:26:10Z"
+  "checked": "2026-12-30T18:26:29Z"
 }
