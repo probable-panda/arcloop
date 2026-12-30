@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Reorder frames without losing timing",
-    "phase": "Checking publication",
-    "started": "2026-12-30T13:44:22Z"
+    "name": "Inventory + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T13:53:55Z"
   },
   "upcoming": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial"
+    "name": "The Turn Gallery",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -54,7 +54,11 @@
     {
       "name": "Compare drafts · macOS",
       "post": "loop-20261230t131110z-p209"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad",
+      "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T13:53:15Z"
+  "checked": "2026-12-30T13:54:03Z"
 }
