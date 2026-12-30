@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T06:00:14Z"
-  },
+  "current": null,
   "upcoming": {
-    "name": "Workflow comparison",
+    "name": "Inventory + Offline sync",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -59,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T06:00:16Z"
+  "checked": "2026-12-30T06:02:36Z"
 }
