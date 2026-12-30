@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T03:43:19Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "The House Goes Dark",
     "task": "Improve a measured limitation"
@@ -55,5 +50,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T03:53:38Z"
+  "checked": "2026-12-30T03:56:28Z"
 }
