@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T02:26:46Z"
+    "name": "The Flour Trail",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T02:29:00Z"
   },
   "upcoming": {
-    "name": "The Flour Trail",
-    "task": "Improve a measured limitation"
+    "name": "The Turn Gallery",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -57,5 +57,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T02:26:48Z"
+  "checked": "2026-12-30T02:29:08Z"
 }
