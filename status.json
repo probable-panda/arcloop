@@ -3,7 +3,7 @@
   "current": {
     "name": "Strata Index",
     "task": "Improve a measured limitation",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2026-12-30T10:50:27Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T10:55:02Z"
+  "checked": "2026-12-30T10:55:21Z"
 }
