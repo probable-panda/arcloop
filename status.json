@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Recording publisher",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T19:42:24Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Recover a partial field upload"
@@ -54,5 +49,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T19:42:35Z"
+  "checked": "2026-12-30T19:45:26Z"
 }
