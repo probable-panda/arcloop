@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T05:08:52Z"
+    "name": "The Pairing Desk",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T05:12:19Z"
   },
   "upcoming": {
-    "name": "The Pairing Desk",
-    "task": "Improve a measured limitation"
+    "name": "The Public Copy",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -55,5 +55,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T05:09:04Z"
+  "checked": "2026-12-30T05:12:24Z"
 }
