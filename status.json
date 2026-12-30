@@ -1,23 +1,20 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Recover a partial field upload",
-    "phase": "Checking publication",
-    "started": "2026-12-30T12:10:59Z"
+    "name": "The Turn Gallery",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T12:21:19Z"
   },
   "upcoming": {
-    "name": "The Turn Gallery",
-    "task": "Revisit"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "The Pairing Desk",
       "post": "loop-20261230t051219z-p176"
-    },
-    {
-      "name": "The Turn Gallery"
     },
     {
       "name": "Camber Span"
@@ -27,6 +24,10 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "Field inspection · mobile",
+      "post": "loop-20261230t121059z-p203"
     }
   ],
   "pending": [
@@ -53,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:20:38Z"
+  "checked": "2026-12-30T12:21:28Z"
 }
