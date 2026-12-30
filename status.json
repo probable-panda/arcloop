@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T05:23:52Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Kerf Bench",
     "task": "Improve a measured limitation"
@@ -27,6 +22,9 @@
     },
     {
       "name": "The Public Copy"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
@@ -56,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T05:27:13Z"
+  "checked": "2026-12-30T05:31:04Z"
 }
