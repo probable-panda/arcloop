@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T01:07:05Z"
+    "name": "Issue triage",
+    "task": "Repair a retired filter",
+    "phase": "Building",
+    "started": "2026-12-30T01:34:43Z"
   },
   "upcoming": {
-    "name": "Issue triage",
-    "task": "Repair a retired filter"
+    "name": "The Public Copy",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -52,5 +52,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:32:50Z"
+  "checked": "2026-12-30T01:34:54Z"
 }
