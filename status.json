@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Field inspection · mobile",
-    "task": "Recover a partial field upload"
+    "task": "Recover a partial field upload",
+    "phase": "Building",
+    "started": "2026-12-30T19:45:26Z"
+  },
+  "upcoming": {
+    "name": "Compare drafts · macOS",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Field inspection · mobile",
-      "post": "loop-20261230t121059z-p203"
-    },
     {
       "name": "Camber Span"
     },
@@ -49,5 +50,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T19:45:26Z"
+  "checked": "2026-12-30T19:45:44Z"
 }
