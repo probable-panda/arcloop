@@ -3,7 +3,7 @@
   "current": {
     "name": "Crate puzzles",
     "task": "Recover a puzzle after interruption",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T03:15:46Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T03:20:53Z"
+  "checked": "2026-12-30T03:22:12Z"
 }
