@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T13:32:43Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Reorder frames without losing timing",
+    "phase": "Building",
+    "started": "2026-12-30T13:44:22Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Reorder frames without losing timing"
+    "name": "Inventory + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -28,12 +28,12 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
-    {
-      "name": "Frame-by-frame animation · iPad"
-    },
     {
       "name": "Tidekeepers"
     },
@@ -56,5 +56,5 @@
       "post": "loop-20261230t131110z-p209"
     }
   ],
-  "checked": "2026-12-30T13:41:02Z"
+  "checked": "2026-12-30T13:44:24Z"
 }
