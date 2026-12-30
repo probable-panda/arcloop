@@ -3,7 +3,7 @@
   "current": {
     "name": "A systems language for agents",
     "task": "A compiler that rebuilds itself",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-30T21:45:01Z"
   },
   "upcoming": {
@@ -49,5 +49,5 @@
       "name": "Reeds of the Drowned Light"
     }
   ],
-  "checked": "2026-12-30T21:51:47Z"
+  "checked": "2026-12-30T21:52:06Z"
 }
