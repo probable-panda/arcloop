@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T17:31:01Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T17:32:47Z"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Night Shift",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -19,9 +19,6 @@
     {
       "name": "Field inspection · mobile",
       "post": "loop-20261230t121059z-p203"
-    },
-    {
-      "name": "Camber Span"
     },
     {
       "name": "Brass Meridian"
@@ -58,5 +55,5 @@
       "post": "loop-20261230t172316z-p230"
     }
   ],
-  "checked": "2026-12-30T17:31:14Z"
+  "checked": "2026-12-30T17:32:47Z"
 }
