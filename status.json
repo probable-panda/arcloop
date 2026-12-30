@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Issue triage",
-    "task": "Repair a retired filter",
-    "phase": "Checking publication",
-    "started": "2026-12-30T01:34:43Z"
+    "name": "The Public Copy",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T01:42:20Z"
   },
   "upcoming": {
-    "name": "The Public Copy",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Public Copy"
-    },
     {
       "name": "Brass Meridian"
     },
@@ -52,5 +49,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:41:56Z"
+  "checked": "2026-12-30T01:42:29Z"
 }
