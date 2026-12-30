@@ -3,7 +3,7 @@
   "current": {
     "name": "Copper Grade",
     "task": "Repair",
-    "phase": "Independent review",
+    "phase": "Preparing report",
     "started": "2026-12-30T22:18:17Z"
   },
   "upcoming": {
@@ -53,5 +53,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-30T22:21:20Z"
+  "checked": "2026-12-30T22:24:58Z"
 }
