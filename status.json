@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T20:12:28Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "A systems language for agents",
+    "task": "Generating code in Fern",
+    "phase": "Building",
+    "started": "2026-12-30T20:19:15Z"
   },
   "upcoming": {
-    "name": "A systems language for agents",
-    "task": "Generating code in Fern"
+    "name": "Platformer + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -25,6 +24,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -40,10 +42,6 @@
       "name": "The Last Bulletin"
     },
     {
-      "name": "A systems language for agents",
-      "post": "loop-20261230t190638z-p238"
-    },
-    {
       "name": "Copper Grade"
     },
     {
@@ -51,5 +49,5 @@
       "post": "loop-20261230t195250z-p242"
     }
   ],
-  "checked": "2026-12-30T20:17:03Z"
+  "checked": "2026-12-30T20:19:23Z"
 }
