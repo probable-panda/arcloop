@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Recover a partial field upload",
-    "phase": "Checking publication",
-    "started": "2026-12-30T22:43:24Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -40,6 +35,10 @@
     },
     {
       "name": "The Last Bulletin"
+    },
+    {
+      "name": "Field inspection · mobile",
+      "post": "loop-20261230t224324z-p254"
     }
   ],
   "fern": {
@@ -49,5 +48,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-30T22:53:06Z"
+  "checked": "2026-12-30T22:53:55Z"
 }
