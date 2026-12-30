@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "A systems language for agents",
-    "task": "A parser that reads its own source",
-    "phase": "Independent review",
-    "started": "2026-12-30T12:29:56Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-30T12:42:59Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Improve a measured limitation"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -28,12 +28,12 @@
     },
     {
       "name": "The Turn Gallery"
+    },
+    {
+      "name": "A systems language for agents"
     }
   ],
   "pending": [
-    {
-      "name": "Reeds of the Drowned Light"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -54,5 +54,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T12:39:06Z"
+  "checked": "2026-12-30T12:43:12Z"
 }
