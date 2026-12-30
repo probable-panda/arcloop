@@ -3,13 +3,13 @@
   "current": {
     "name": "Camber Span",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T23:47:54Z",
     "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -47,5 +47,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-30T23:53:32Z"
+  "checked": "2026-12-30T23:53:50Z"
 }
