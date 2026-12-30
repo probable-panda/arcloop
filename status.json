@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Public Copy",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T01:42:20Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T01:45:50Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "A systems language for agents",
+    "task": "A scanner written in Fern"
   },
   "waiting": null,
   "repairs": [
@@ -30,6 +30,9 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "The Public Copy"
     }
   ],
   "pending": [
@@ -49,5 +52,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T01:44:19Z"
+  "checked": "2026-12-30T01:45:53Z"
 }
