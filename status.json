@@ -3,7 +3,7 @@
   "current": {
     "name": "The Last Bulletin",
     "task": "Improve a measured limitation",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2026-12-30T23:24:31Z"
   },
   "upcoming": {
@@ -49,5 +49,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-30T23:30:36Z"
+  "checked": "2026-12-30T23:31:01Z"
 }
