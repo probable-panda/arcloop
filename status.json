@@ -1,10 +1,10 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
+    "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial",
     "phase": "Testing the workflow",
-    "started": "2026-12-30T09:27:02Z"
+    "started": "2026-12-30T09:38:41Z"
   },
   "upcoming": {
     "name": "Workflow comparison",
@@ -59,5 +59,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T09:37:23Z"
+  "checked": "2026-12-30T09:38:43Z"
 }
