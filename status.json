@@ -3,7 +3,7 @@
   "current": {
     "name": "Echo Vault",
     "task": "Recover a damaged save",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T01:58:54Z"
   },
   "upcoming": {
@@ -53,5 +53,5 @@
       "post": "loop-20261230t015016z-p160"
     }
   ],
-  "checked": "2026-12-30T01:58:57Z"
+  "checked": "2026-12-30T02:02:48Z"
 }
