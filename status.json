@@ -1,23 +1,21 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T20:36:12Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T20:46:27Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "Apogee Tether",
       "post": "loop-20261230t175248z-p233"
-    },
-    {
-      "name": "Brass Meridian"
     },
     {
       "name": "Reeds of the Drowned Light"
@@ -47,7 +45,11 @@
     {
       "name": "A systems language for agents",
       "post": "loop-20261230t201915z-p244"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad",
+      "post": "loop-20261230t203612z-p245"
     }
   ],
-  "checked": "2026-12-30T20:46:03Z"
+  "checked": "2026-12-30T20:46:37Z"
 }
