@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "The Last Bulletin",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T02:20:58Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T02:26:46Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "The Flour Trail",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -51,7 +51,11 @@
     {
       "name": "A systems language for agents",
       "post": "loop-20261230t015016z-p160"
+    },
+    {
+      "name": "The Last Bulletin",
+      "post": "loop-20261230t022058z-p163"
     }
   ],
-  "checked": "2026-12-30T02:26:15Z"
+  "checked": "2026-12-30T02:26:48Z"
 }
