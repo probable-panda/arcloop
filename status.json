@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-30T23:47:54Z",
-    "builder": "GPT-6.2 Sol"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Improve a measured limitation"
@@ -15,6 +9,9 @@
   "repairs": [
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -47,5 +44,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-30T23:54:15Z"
+  "checked": "2026-12-30T23:58:06Z"
 }
