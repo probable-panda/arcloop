@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "The Pairing Desk",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-30T05:12:19Z"
+    "name": "The Public Copy",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T05:18:01Z"
   },
   "upcoming": {
-    "name": "The Public Copy",
-    "task": "Revisit"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "The Public Copy"
-    },
     {
       "name": "Brass Meridian"
     },
@@ -26,6 +23,10 @@
     },
     {
       "name": "A systems language for agents"
+    },
+    {
+      "name": "The Pairing Desk",
+      "post": "loop-20261230t051219z-p176"
     }
   ],
   "pending": [
@@ -55,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T05:17:04Z"
+  "checked": "2026-12-30T05:18:08Z"
 }
