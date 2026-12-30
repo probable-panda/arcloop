@@ -3,7 +3,7 @@
   "current": {
     "name": "The Public Copy",
     "task": "Improve a measured limitation",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-30T19:29:28Z"
   },
   "upcoming": {
@@ -55,5 +55,5 @@
       "post": "loop-20261230t190638z-p238"
     }
   ],
-  "checked": "2026-12-30T19:29:34Z"
+  "checked": "2026-12-30T19:33:09Z"
 }
