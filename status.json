@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "The Turn Gallery",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T13:55:23Z"
+  },
+  "upcoming": {
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
@@ -14,9 +19,6 @@
     {
       "name": "Field inspection · mobile",
       "post": "loop-20261230t121059z-p203"
-    },
-    {
-      "name": "The Turn Gallery"
     },
     {
       "name": "Camber Span"
@@ -55,5 +57,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T13:55:22Z"
+  "checked": "2026-12-30T13:55:41Z"
 }
