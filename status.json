@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-30T04:53:09Z"
+    "name": "Apogee Tether",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-30T04:56:26Z"
   },
   "upcoming": {
-    "name": "Apogee Tether",
-    "task": "Revisit"
+    "name": "A systems language for agents",
+    "task": "A parser that reads its own source"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Apogee Tether"
-    },
     {
       "name": "The Public Copy"
     },
@@ -55,5 +52,5 @@
       "name": "Copper Grade"
     }
   ],
-  "checked": "2026-12-30T04:53:21Z"
+  "checked": "2026-12-30T04:56:26Z"
 }
