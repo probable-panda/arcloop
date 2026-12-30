@@ -3,7 +3,7 @@
   "current": {
     "name": "Tidekeepers",
     "task": "Compare storm decisions",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-30T14:22:36Z"
   },
   "upcoming": {
@@ -57,5 +57,5 @@
       "post": "loop-20261230t134422z-p212"
     }
   ],
-  "checked": "2026-12-30T14:29:28Z"
+  "checked": "2026-12-30T14:31:50Z"
 }
