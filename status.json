@@ -3,7 +3,7 @@
   "current": {
     "name": "A systems language for agents",
     "task": "A parser that reads its own source",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-30T07:46:04Z"
   },
   "upcoming": {
@@ -56,5 +56,5 @@
       "name": "Apogee Tether"
     }
   ],
-  "checked": "2026-12-30T07:46:06Z"
+  "checked": "2026-12-30T07:49:56Z"
 }
