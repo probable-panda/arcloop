@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-30T00:42:10Z"
+  },
+  "upcoming": {
+    "name": "Apogee Tether",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -48,5 +53,5 @@
       "name": "Tidekeepers"
     }
   ],
-  "checked": "2026-12-30T00:42:08Z"
+  "checked": "2026-12-30T00:42:26Z"
 }
