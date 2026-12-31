@@ -3,7 +3,7 @@
   "current": {
     "name": "Compare drafts · macOS",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-31T02:17:56Z"
   },
   "upcoming": {
@@ -35,10 +35,10 @@
   ],
   "fern": {
     "task": "Fern improvement 17",
-    "phase": "Preparing next build",
+    "phase": "Building",
     "completed": 21,
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T02:22:22Z"
+  "checked": "2026-12-31T02:22:43Z"
 }
