@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Apogee Tether",
-    "task": "Improve a measured limitation",
-    "phase": "Checking publication",
-    "started": "2026-12-31T00:28:18Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Room reservations + Platformer",
     "task": "Workflow trial"
@@ -45,5 +40,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T00:41:14Z"
+  "checked": "2026-12-31T00:42:17Z"
 }
