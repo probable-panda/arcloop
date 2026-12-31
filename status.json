@@ -1,15 +1,18 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Brass Meridian",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T09:41:07Z",
+    "builder": "Gemini 4 Neon High"
+  },
+  "upcoming": {
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Reeds of the Drowned Light"
     },
@@ -38,5 +41,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T09:41:07Z"
+  "checked": "2026-12-31T09:41:25Z"
 }
