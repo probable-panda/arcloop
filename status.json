@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T16:13:17Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T16:21:18Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
   "pending": [
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "fern": {
@@ -37,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T16:18:07Z"
+  "checked": "2026-12-31T16:21:28Z"
 }
