@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T06:35:50Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Compare drafts · macOS",
     "task": "Revisit"
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T06:44:38Z"
+  "checked": "2026-12-31T06:47:11Z"
 }
