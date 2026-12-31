@@ -2,8 +2,8 @@
   "version": 1,
   "current": null,
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -38,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T02:30:57Z"
+  "checked": "2026-12-31T02:31:18Z"
 }
