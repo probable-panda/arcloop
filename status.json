@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T00:49:38Z"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-31T01:20:35Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -27,10 +27,6 @@
       "name": "Compare drafts · macOS"
     },
     {
-      "name": "Field inspection · mobile",
-      "post": "loop-20261231t000011z-p259"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -42,7 +38,7 @@
     "phase": "Building",
     "completed": 17,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2026-12-31T01:18:59Z"
+  "checked": "2026-12-31T01:20:37Z"
 }
