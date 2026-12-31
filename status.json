@@ -1,18 +1,15 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Building",
-    "started": "2026-12-31T13:06:05Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
+    {
+      "name": "Brass Meridian"
+    },
     {
       "name": "Field inspection · mobile"
     },
@@ -38,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T13:14:06Z"
+  "checked": "2026-12-31T13:16:26Z"
 }
