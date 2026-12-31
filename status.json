@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-31T02:33:30Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Inventory + Offline sync",
     "task": "Workflow trial"
@@ -31,6 +26,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "fern": {
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T02:43:07Z"
+  "checked": "2026-12-31T02:45:29Z"
 }
