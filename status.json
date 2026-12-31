@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T15:50:28Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T15:58:44Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -20,6 +20,9 @@
     },
     {
       "name": "Camber Span"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "pending": [
@@ -37,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T15:56:14Z"
+  "checked": "2026-12-31T15:58:49Z"
 }
