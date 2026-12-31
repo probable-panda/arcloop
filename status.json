@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T23:10:56Z"
+    "name": "Compare drafts · macOS",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T23:13:58Z"
   },
   "upcoming": {
-    "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -20,9 +20,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Compare drafts · macOS"
-    },
     {
       "name": "Frame-by-frame animation · iPad"
     },
@@ -40,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T23:11:09Z"
+  "checked": "2026-12-31T23:13:58Z"
 }
