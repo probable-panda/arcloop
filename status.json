@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Compare drafts · macOS",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T10:32:50Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Inventory",
     "task": "Workflow trial"
@@ -17,6 +12,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Compare drafts · macOS"
     }
   ],
   "pending": [
@@ -38,5 +36,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T10:37:18Z"
+  "checked": "2026-12-31T10:39:38Z"
 }
