@@ -10,7 +10,7 @@
     "name": "Field inspection · mobile",
     "task": "Improve a measured limitation"
   },
-  "waiting": "Waiting for publication",
+  "waiting": null,
   "repairs": [
     {
       "name": "Camber Span"
@@ -38,11 +38,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 12",
-    "phase": "Independent review",
-    "completed": 16,
+    "task": "Fern improvement 13",
+    "phase": "Building",
+    "completed": 17,
     "verified": 4,
-    "reports": 1
+    "reports": 2
   },
-  "checked": "2026-12-31T01:13:50Z"
+  "checked": "2026-12-31T01:18:59Z"
 }
