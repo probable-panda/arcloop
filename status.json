@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T22:47:55Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Reeds of the Drowned Light",
     "task": "Revisit"
@@ -40,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T23:03:28Z"
+  "checked": "2026-12-31T23:04:02Z"
 }
