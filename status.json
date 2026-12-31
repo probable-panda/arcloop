@@ -31,11 +31,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 39",
-    "phase": "Independent review",
-    "completed": 43,
+    "task": "Fern improvement 40",
+    "phase": "Preparing next build",
+    "completed": 44,
     "verified": 4,
-    "reports": 0
+    "reports": 1
   },
-  "checked": "2026-12-31T12:15:32Z"
+  "checked": "2026-12-31T12:18:07Z"
 }
