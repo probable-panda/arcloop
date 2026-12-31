@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T11:44:09Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Inventory + Offline sync",
     "task": "Workflow trial"
@@ -20,6 +15,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "pending": [
@@ -37,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T11:52:53Z"
+  "checked": "2026-12-31T11:53:13Z"
 }
