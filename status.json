@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T21:10:38Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T21:18:17Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
   "fern": {
@@ -37,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T21:16:22Z"
+  "checked": "2026-12-31T21:18:28Z"
 }
