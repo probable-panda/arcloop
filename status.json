@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T04:58:39Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Tidekeepers",
     "task": "Revisit"
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T04:58:44Z"
+  "checked": "2026-12-31T05:02:05Z"
 }
