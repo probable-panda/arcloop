@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T19:07:31Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
@@ -28,6 +23,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
   "fern": {
@@ -37,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T19:19:14Z"
+  "checked": "2026-12-31T19:22:04Z"
 }
