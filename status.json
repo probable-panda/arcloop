@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T12:32:02Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T12:51:14Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -24,9 +24,6 @@
   ],
   "pending": [
     {
-      "name": "Frame-by-frame animation · iPad"
-    },
-    {
       "name": "Reeds of the Drowned Light"
     },
     {
@@ -38,7 +35,7 @@
     "phase": "Building",
     "completed": 46,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T12:50:34Z"
+  "checked": "2026-12-31T12:51:23Z"
 }
