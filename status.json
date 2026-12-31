@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T00:36:02Z"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T00:56:35Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial"
+    "name": "Tidekeepers",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -43,7 +43,7 @@
     "phase": "Independent review",
     "completed": 15,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T00:56:20Z"
+  "checked": "2026-12-31T00:56:45Z"
 }
