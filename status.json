@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T00:18:09Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Apogee Tether",
     "task": "Improve a measured limitation"
@@ -36,6 +31,9 @@
     {
       "name": "Field inspection · mobile",
       "post": "loop-20261231t000011z-p259"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "fern": {
@@ -45,5 +43,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T00:22:50Z"
+  "checked": "2026-12-31T00:26:27Z"
 }
