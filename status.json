@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-31T01:20:35Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -31,6 +26,9 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "fern": {
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T01:28:59Z"
+  "checked": "2026-12-31T01:31:19Z"
 }
