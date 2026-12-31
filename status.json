@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T05:42:43Z"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-31T06:23:01Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -17,9 +17,6 @@
     },
     {
       "name": "Brass Meridian"
-    },
-    {
-      "name": "Field inspection · mobile"
     }
   ],
   "pending": [
@@ -41,7 +38,7 @@
     "phase": "Independent review",
     "completed": 35,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2026-12-31T06:22:26Z"
+  "checked": "2026-12-31T06:23:02Z"
 }
