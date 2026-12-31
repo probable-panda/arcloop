@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T11:12:32Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T11:30:14Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -39,7 +37,7 @@
     "phase": "Building",
     "completed": 41,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T11:29:48Z"
+  "checked": "2026-12-31T11:30:21Z"
 }
