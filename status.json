@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T03:57:41Z"
-  },
+  "current": null,
   "upcoming": {
-    "name": "Workflow comparison",
+    "name": "Room reservations + Platformer",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T04:08:25Z"
+  "checked": "2026-12-31T04:11:04Z"
 }
