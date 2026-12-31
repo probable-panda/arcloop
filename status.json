@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T02:17:56Z"
+  },
+  "upcoming": {
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -15,9 +20,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Compare drafts · macOS"
-    },
     {
       "name": "Frame-by-frame animation · iPad"
     },
@@ -38,5 +40,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T02:17:55Z"
+  "checked": "2026-12-31T02:18:13Z"
 }
