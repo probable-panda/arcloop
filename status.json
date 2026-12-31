@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T14:52:31Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Room reservations + Platformer",
     "task": "Workflow trial"
@@ -28,6 +23,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "fern": {
@@ -37,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T15:00:40Z"
+  "checked": "2026-12-31T15:01:29Z"
 }
