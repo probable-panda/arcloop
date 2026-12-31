@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Tidekeepers",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T05:05:41Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -31,6 +26,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Tidekeepers"
     }
   ],
   "fern": {
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T05:11:53Z"
+  "checked": "2026-12-31T05:15:58Z"
 }
