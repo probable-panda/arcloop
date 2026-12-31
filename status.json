@@ -32,10 +32,10 @@
   ],
   "fern": {
     "task": "Fern improvement 50",
-    "phase": "Preparing next build",
+    "phase": "Waiting for disk space",
     "completed": 54,
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T15:30:36Z"
+  "checked": "2026-12-31T15:31:35Z"
 }
