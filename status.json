@@ -1,15 +1,18 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Camber Span",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T19:53:47Z",
+    "builder": "GPT-6.2 Sol"
+  },
+  "upcoming": {
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Camber Span"
-    },
     {
       "name": "Brass Meridian"
     }
@@ -35,5 +38,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T19:53:45Z"
+  "checked": "2026-12-31T19:54:04Z"
 }
