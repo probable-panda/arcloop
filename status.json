@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T04:14:19Z"
-  },
+  "current": null,
   "upcoming": {
-    "name": "Workflow comparison",
+    "name": "Cargo recovery + Room reservations",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T04:14:30Z"
+  "checked": "2026-12-31T04:17:08Z"
 }
