@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T08:26:02Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T08:33:15Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -17,6 +17,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
   "pending": [
@@ -40,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T08:30:46Z"
+  "checked": "2026-12-31T08:33:21Z"
 }
