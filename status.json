@@ -3,7 +3,7 @@
   "current": {
     "name": "Frame-by-frame animation · iPad",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2026-12-31T03:09:03Z"
   },
   "upcoming": {
@@ -40,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T03:10:58Z"
+  "checked": "2026-12-31T03:13:02Z"
 }
