@@ -4,7 +4,8 @@
     "name": "Camber Span",
     "task": "Repair",
     "phase": "Building",
-    "started": "2026-12-31T07:13:15Z"
+    "started": "2026-12-31T07:13:15Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
@@ -40,5 +41,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T07:13:15Z"
+  "checked": "2026-12-31T07:13:34Z"
 }
