@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T22:25:35Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T22:39:53Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Platformer + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Field inspection · mobile"
-    },
     {
       "name": "Camber Span"
     },
@@ -40,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T22:35:55Z"
+  "checked": "2026-12-31T22:40:00Z"
 }
