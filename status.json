@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T12:46:32Z"
+    "name": "Platformer + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T13:03:30Z"
   },
   "upcoming": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -38,7 +38,7 @@
     "phase": "Building",
     "completed": 47,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T13:02:32Z"
+  "checked": "2026-12-31T13:03:35Z"
 }
