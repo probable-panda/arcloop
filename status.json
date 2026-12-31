@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T03:02:54Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Frame-by-frame animation · iPad",
     "task": "Revisit"
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T03:03:05Z"
+  "checked": "2026-12-31T03:05:11Z"
 }
