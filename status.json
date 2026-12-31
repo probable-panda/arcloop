@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T20:11:34Z"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T20:17:54Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -28,6 +28,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "fern": {
@@ -37,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T20:15:44Z"
+  "checked": "2026-12-31T20:18:04Z"
 }
