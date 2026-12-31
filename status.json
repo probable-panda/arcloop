@@ -3,7 +3,7 @@
   "current": {
     "name": "Tidekeepers",
     "task": "Repair",
-    "phase": "Independent review",
+    "phase": "Checking publication",
     "started": "2026-12-31T09:51:43Z"
   },
   "upcoming": {
@@ -40,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T09:55:43Z"
+  "checked": "2026-12-31T09:57:49Z"
 }
