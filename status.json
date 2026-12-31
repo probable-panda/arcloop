@@ -10,7 +10,7 @@
     "name": "Camber Span",
     "task": "Revisit"
   },
-  "waiting": "Waiting for a provider",
+  "waiting": null,
   "repairs": [
     {
       "name": "Camber Span"
@@ -40,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T23:41:26Z"
+  "checked": "2026-12-31T23:46:49Z"
 }
