@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-30T23:54:01Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T00:13:39Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,7 @@
     "phase": "Building",
     "completed": 12,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T00:13:00Z"
+  "checked": "2026-12-31T00:13:50Z"
 }
