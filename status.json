@@ -1,13 +1,13 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T13:14:05Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T13:38:38Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
+    "name": "Workflow comparison",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -38,7 +38,7 @@
     "phase": "Independent review",
     "completed": 49,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T13:37:51Z"
+  "checked": "2026-12-31T13:38:41Z"
 }
