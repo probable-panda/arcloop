@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T02:11:04Z"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-31T02:33:30Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation"
+    "name": "Inventory + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -27,9 +27,6 @@
       "name": "Tidekeepers"
     },
     {
-      "name": "Field inspection · mobile"
-    },
-    {
       "name": "Reeds of the Drowned Light"
     },
     {
@@ -41,7 +38,7 @@
     "phase": "Independent review",
     "completed": 21,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T02:32:45Z"
+  "checked": "2026-12-31T02:33:33Z"
 }
