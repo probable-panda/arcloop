@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T07:53:30Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T07:56:52Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Camber Span"
     }
@@ -43,5 +41,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T07:53:38Z"
+  "checked": "2026-12-31T07:57:00Z"
 }
