@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2026-12-31T00:49:38Z"
+  },
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Improve a measured limitation"
@@ -39,5 +44,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T01:11:36Z"
+  "checked": "2026-12-31T01:11:55Z"
 }
