@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T05:36:07Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
@@ -31,6 +26,9 @@
     },
     {
       "name": "Tidekeepers"
+    },
+    {
+      "name": "Reeds of the Drowned Light"
     }
   ],
   "fern": {
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T05:43:43Z"
+  "checked": "2026-12-31T05:48:06Z"
 }
