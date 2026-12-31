@@ -7,8 +7,8 @@
     "started": "2026-12-31T04:19:58Z"
   },
   "upcoming": {
-    "name": "Workflow comparison",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Resume build"
   },
   "waiting": null,
   "repairs": [
@@ -43,5 +43,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T04:20:27Z"
+  "checked": "2026-12-31T04:23:35Z"
 }
