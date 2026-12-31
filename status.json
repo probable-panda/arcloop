@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T19:22:05Z"
+  },
+  "upcoming": {
+    "name": "Compare drafts · macOS",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -35,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T19:22:04Z"
+  "checked": "2026-12-31T19:22:24Z"
 }
