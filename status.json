@@ -3,7 +3,7 @@
   "current": {
     "name": "Reeds of the Drowned Light",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2026-12-31T15:19:38Z"
   },
   "upcoming": {
@@ -37,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T15:24:56Z"
+  "checked": "2026-12-31T15:25:31Z"
 }
