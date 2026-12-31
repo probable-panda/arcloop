@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T00:08:37Z"
+    "name": "Apogee Tether",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2026-12-31T00:28:18Z"
   },
   "upcoming": {
-    "name": "Apogee Tether",
-    "task": "Improve a measured limitation"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -31,9 +31,6 @@
       "name": "Compare drafts · macOS"
     },
     {
-      "name": "Apogee Tether"
-    },
-    {
       "name": "Field inspection · mobile",
       "post": "loop-20261231t000011z-p259"
     },
@@ -43,10 +40,10 @@
   ],
   "fern": {
     "task": "Fern improvement 9",
-    "phase": "Building",
+    "phase": "Retrospective",
     "completed": 13,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T00:27:37Z"
+  "checked": "2026-12-31T00:28:29Z"
 }
