@@ -1,10 +1,10 @@
 {
   "version": 1,
   "current": {
-    "name": "Offline sync + Platformer",
+    "name": "Platformer + Inventory",
     "task": "Workflow trial",
     "phase": "Testing the workflow",
-    "started": "2026-12-31T03:25:55Z"
+    "started": "2026-12-31T03:27:43Z"
   },
   "upcoming": {
     "name": "Workflow comparison",
@@ -43,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T03:25:59Z"
+  "checked": "2026-12-31T03:27:49Z"
 }
