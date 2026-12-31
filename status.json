@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T01:57:38Z"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T02:28:20Z"
   },
   "upcoming": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial"
+    "name": "Camber Span",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -38,10 +38,10 @@
   ],
   "fern": {
     "task": "Fern improvement 17",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "completed": 21,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2026-12-31T02:28:00Z"
+  "checked": "2026-12-31T02:28:22Z"
 }
