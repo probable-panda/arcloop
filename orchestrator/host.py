@@ -6,7 +6,7 @@ import time
 import traceback
 
 from journal import briefs
-from . import fern, game_models, milestones, projects, proposals, providers, public, replay, status, trial
+from . import fern, fern_games, game_models, milestones, projects, proposals, providers, public, replay, status, trial
 from .records import Busy, Conversations, Paused, Refused, Retry, key, load, lock, now, save
 from .release import Stale, Store
 
@@ -141,11 +141,20 @@ class Coordinator:
         item = self.state.get("catalog", {}).get(name)
         if item and self.repo.read(tip, briefs.path(item)) != briefs.encode(item):
             raise Paused()
-        self.state["active"] = projects.create(self.home, name, self.method(tip), tip,
-                                              self.state.get("product_count", 0) + 1,
-                                              {"id": prior} if prior else None, item,
-                                              game_turn=self.state.get("game_turn", 0),
-                                              milestone=milestones.upcoming(name, old or {}))
+        client = name in projects.start.FERN_GAMES
+        try:
+            self.state["active"] = projects.create(
+                self.home, name, self.method(tip), tip, self.state.get("product_count", 0) + 1,
+                {"id": prior} if prior else None, item, game_turn=self.state.get("game_turn", 0),
+                milestone=milestones.upcoming(name, old or {}),
+                compiler=fern_games.compiler(self.home, self.state) if client else None)
+        except (Refused, OSError, ValueError, KeyError, TypeError):
+            if not client:
+                raise
+            # Persist the consumed handoff even on export failure. The next tick can
+            # import a replacement compiler or do unrelated work immediately.
+            lane["kit_retry"] = time.time() + 3600
+            save(self.home / "fern" / "kit-error.json", dict(time=now(), trace=traceback.format_exc()))
         self.checkpoint()
 
     def product(self, tip):
@@ -193,6 +202,17 @@ class Coordinator:
                 return self.finish_product(result["decision"])
             c.update(stage="prepare", release_base=tip)
             self.checkpoint()
+        if (c["name"] in projects.start.FERN_GAMES and c["stage"] == "prepare"
+                and not c.get("commit")):
+            try:
+                projects.reconcile(self.folder, c)
+            except (Refused, OSError, ValueError, KeyError, TypeError):
+                # Preserve disputed evidence. Nothing has gone to Git, and a damaged
+                # review must never advance the game or enter the compiler inbox.
+                save(self.folder / "withheld.json", dict(time=now(), trace=traceback.format_exc(),
+                                                         checkpoint=c))
+                c.pop("result", None)
+                return self.finish_product("incomplete")
         return self.release()
 
     def finish_product(self, decision, published=False):
@@ -212,7 +232,7 @@ class Coordinator:
             entry["commit"] = c["commit"]
             state["last_dispatch"] = entry["finished"]
         if (decision == "incomplete" and projects.is_game(c["name"], c.get("experiment"))
-                and projects.submission_present(self.folder)):
+                and (projects.submission_present(self.folder) or c.get("compiler"))):
             # Keep disputed evidence visible for inspection. Other briefs can still run.
             entry.update(conflict=True, submitted=True)
         if c.get("result"):
@@ -223,6 +243,7 @@ class Coordinator:
             selected = c["result"]["model"]
             state["game_turn"] = game_models.advance(state.get("game_turn", 0), selected)
         save(self.folder / "decision.json", entry)
+        fern_games.enqueue(state, c)
         ledger[c["name"]] = entry
         state.update(active=None, last_kind="project", product_count=c["serial"], next=0)
         self.checkpoint()
@@ -470,6 +491,8 @@ class Coordinator:
                     self.checkpoint()
                 else:
                     self.begin(tip, policy)
+                    if not self.active:
+                        return "kit-deferred"
             if self.reporter is not None and self.reporter.thread.ident is None:
                 self.reporter.thread.start()
             if self.active["stage"] == "trial" and tip != self.active["base"]:

@@ -35,6 +35,10 @@ GAMES = {
 }
 
 
+# Separate measured editions. The original briefs and comparison runs stay unchanged.
+FERN_GAMES = {"fern-" + k: k for k in ("04-sokoban", "07-echo-vault", "08-night-shift")}
+
+
 def source(name):
     path = ROOT / name
     if path.is_symlink() or path.resolve() != path or not path.is_file():
@@ -58,6 +62,11 @@ def workflow():
 
 
 def brief(key):
+    if key in FERN_GAMES:
+        return ("# Fern edition · separate implementation trial\n\n"
+                "Build an original game in Fern with the supplied compiler. This edition fixes the "
+                "stack while retaining all five requirements and delivery targets. Report language "
+                "and tooling problems, including workarounds, in HANDOFF.md.\n\n" + brief(FERN_GAMES[key]))
     if briefs.ID.fullmatch(key):
         item = briefs.catalog(ROOT).get(key)
         if not item:

@@ -92,7 +92,10 @@ def fern_status(home, state):
             phase = "Awaiting worker update"
         elif beat.get("result") in fern.WAIT:
             phase = fern.WAIT[beat["result"]]
-        return dict(task=step["title"], phase=phase, completed=completed,
+        task = step["title"]
+        if active and active.get("feedback"):
+            task = "Feedback from " + product(state, active["feedback"]["game"])
+        return dict(task=task, phase=phase, completed=completed,
                     verified=len(entry["result"]["verified"]) if entry["result"]["checks"] else 0,
                     reports=count - state["fern"]["cursor"])
     except (Refused, OSError, ValueError, KeyError, TypeError):

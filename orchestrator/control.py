@@ -12,7 +12,7 @@ import sys
 import tempfile
 from uuid import uuid4
 
-from . import fern, host, projects
+from . import fern, fern_games, host, projects
 from journal import briefs
 from .records import key, load, lock, now, save
 
@@ -110,7 +110,7 @@ def qualify():
     if (any(out.returncode for out in outputs) or version != host.build_id() or
             "test_immediate_handoff_and_legacy_delay (" not in text or "test_isolated_feed (" not in text or
             "test_milestone_recovery (" not in text or
-            "test_parallel_recovery (" not in text or
+            "test_parallel_recovery (" not in text or "test_game_feedback_recovery (" not in text or
             "test_admission_to_build (" not in text or
             "test_game_rotation_and_failover (" not in text or
             "test_publish_recover_and_verify_again (" not in text or
@@ -205,7 +205,20 @@ def migrate(state, anchor, resume=None, store=None):
     # A protected renderer update can arrive during a build. The old worker
     # checkpoints the sealed result when it loses its lease on main. Permit
     # that exact handoff only, with its existing independent review intact.
-    if state.get("parked") or (active and not (
+    # A reviewed host release supersedes an unfinished method trial. Keep its exact
+    # checkpoint. tick() records it as stale before any model call or publication.
+    stale = False
+    if (active and not resume and store and active.get("kind") is None
+            and active.get("stage") == "trial" and active.get("runtime") == state["anchor"]
+            and not ({"result", "commit"} & active.keys()) and active["base"] != anchor
+            and re.fullmatch(r"[0-9]{8}t[0-9]{6}z-" + str(state["cursor"]+1), active["id"])):
+        folder = HOME / "cycles" / active["id"]
+        plan = load(folder / "plan.json")
+        stale = bool(plan and key(plan) == active["plan"] and plan.get("base") == active["base"]
+                     and not (folder / "decision.json").exists()
+                     and store.contains(state["anchor"], active["base"])
+                     and store.contains(active["base"], anchor))
+    if state.get("parked") or (active and not stale and not (
             resume and active.get("id") == resume and active.get("kind") == "project"
             and active.get("stage") == "prepare" and active.get("result")
             and active.get("release_base") == anchor and not active.get("commit"))):
@@ -246,7 +259,7 @@ def migrate(state, anchor, resume=None, store=None):
     return updated
 
 
-def upgrade(enable_products, resume, live=None, submissions=None, dedicate=False):
+def upgrade(enable_products, resume, live=None, submissions=None, dedicate=False, games=False):
     """Replace only an idle runtime. Retain the grant, prior receipts, evidence and mirror."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
@@ -297,6 +310,11 @@ def upgrade(enable_products, resume, live=None, submissions=None, dedicate=False
                 else:
                     fern.read(HOME, updated)
                 updated["fern"]["base"] = anchor
+            if games:
+                if not policy.get("fern"):
+                    raise RuntimeError("Fern games need the dedicated compiler worker")
+                fern_games.compiler(HOME, updated)
+                updated["fern"]["games"] = True
             if (HOME / "REVOKED").exists() or load(HOME / "grant.json").get("adopt") is not True:
                 policy["adopt"] = False
             if resume and not policy["products"]:
@@ -335,6 +353,7 @@ def main():
                                            "revoke", "unload", "bootstrap"])
     parser.add_argument("--standing-delegation", action="store_true")
     parser.add_argument("--products", action="store_true")
+    parser.add_argument("--fern-games", action="store_true", help="Run separate Fern editions in the main queue")
     parser.add_argument("--fern", action="store_true", help="Dedicate a worker to the completed Fern pilot on upgrade")
     parser.add_argument("--resume-project")
     parser.add_argument("--live-status", action=argparse.BooleanOptionalAction, default=None)
@@ -343,7 +362,7 @@ def main():
     if args.action == "install":
         install(args.standing_delegation, args.products, args.live_status is True, args.briefs is True)
     elif args.action == "upgrade":
-        upgrade(args.products, args.resume_project, args.live_status, args.briefs, args.fern)
+        upgrade(args.products, args.resume_project, args.live_status, args.briefs, args.fern, args.fern_games)
     elif args.action == "qualify":
         print(json.dumps(qualify(), indent=2))
     elif args.action == "bootstrap":

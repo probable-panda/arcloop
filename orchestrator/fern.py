@@ -6,13 +6,13 @@ import time
 import traceback
 
 from journal import briefs, start
-from . import milestones, projects, providers
+from . import fern_games, milestones, projects, providers
 from .records import Busy, Paused, Refused, key, load, lock, now, save
 
 NAME = start.LANGUAGE_ID
 ID = re.compile(r"[0-9]{8}t[0-9]{6}z-f[1-9][0-9]*")
 RESERVE = 5 * 1024**3
-WAIT = {"provider": "Waiting for the compiler agent", "space": "Waiting for disk space",
+WAIT = {"provider": "Waiting for the compiler agent", "space": "Waiting for 5 GiB free on the workspace drive",
         "error": "Retrying the saved turn", "paused": "Paused", "review": "Checking saved evidence"}
 
 
@@ -84,6 +84,11 @@ def next_report(home, state, tip):
             or plan["previous"] != previous["last_review"] or plan["experiment"] != state["catalog"][NAME]
             or plan["milestone"] != goal(previous["completed_steps"])):
         raise Refused("Compiler report does not follow the last imported revision")
+    if plan.get("feedback"):
+        digest = key(plan["feedback"])
+        ticket = state["fern"].get("inbox", {}).get(digest)
+        if not ticket or ticket["report"] != plan["feedback"] or "resolved" in ticket:
+            raise Refused("Unrecognized game feedback")
     job = dict(plan, plan=entry["plan"], kind="project", stage="prepare", release_base=tip,
                result=entry["result"])
     if projects.reconcile(root, job) != entry["result"] or decision(job) != entry:
@@ -94,10 +99,13 @@ def next_report(home, state, tip):
 def decision(job):
     result = job["result"]
     accepted = milestones.accepted(result)
-    return dict(id=job["id"], name=NAME, serial=job["serial"], plan=job["plan"],
+    entry = dict(id=job["id"], name=NAME, serial=job["serial"], plan=job["plan"],
                 base=job["base"], result=result, decision=result["decision"], submitted=True,
                 last_review=job["id"], finished=result["when"], pending_step=not accepted,
                 completed_steps=job["milestone"]["number"] - int(not accepted))
+    if job.get("feedback") and accepted:
+        entry["resolved"] = key(job["feedback"])
+    return entry
 
 
 def acknowledge(state, job, published):
@@ -111,7 +119,11 @@ def acknowledge(state, job, published):
     if published:
         entry["commit"] = job["commit"]
         state["last_dispatch"] = now()
+    if job.get("feedback") and milestones.accepted(job["result"]):
+        state["fern"]["inbox"][key(job["feedback"])]["resolved"] = job["id"]
     state["products"][NAME] = entry
+    if milestones.accepted(job["result"]):
+        state["fern"].pop("kit_retry", None)
     state["fern"].update(cursor=job["serial"], yield_main=True)
     state["active"] = None
 
@@ -147,7 +159,8 @@ def turn(home, repo, guard, invoke=projects.builder.invoke):
         if set(docs) != names:
             raise Refused("Incomplete workflow")
         job = projects.create(home, NAME, docs, base, len(history)+1, {"id": previous["last_review"]},
-                              item, milestone=step, dedicated=True)
+                              item, milestone=step, dedicated=True,
+                              feedback=fern_games.pending(home, main, history))
         work["active"] = job
         save(path, work)
     if (not ID.fullmatch(job["id"]) or job["serial"] != len(history)+1 or job["name"] != NAME

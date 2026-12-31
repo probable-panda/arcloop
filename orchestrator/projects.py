@@ -13,7 +13,7 @@ import time
 from uuid import uuid4
 
 from journal import briefs, start
-from . import builder, game_models, media, milestones, providers
+from . import builder, fern_games, game_models, media, milestones, providers
 from .records import Refused, key, load, now, parse, save
 
 # These six have actual archived deliveries. See evals/README.md for the records.
@@ -40,10 +40,13 @@ def sources():
 
 
 def order(state):
-    return (*ORDER, *state.get("catalog", {}))
+    clients = start.FERN_GAMES if (state.get("fern") or {}).get("games") else ()
+    return (*clients, *ORDER, *state.get("catalog", {}))
 
 
 def label(state, name):
+    if name in start.FERN_GAMES:
+        return NAMES[start.FERN_GAMES[name]] + " · Fern"
     if name in NAMES:
         return NAMES[name]
     item = state["catalog"][name]
@@ -57,7 +60,9 @@ def choose(state):
     if state.get("parked") or state.get("project_retry", 0) > time.time():
         return None
     ledger = state.get("products", {})
-    names = [n for n in order(state) if not (state.get("fern") and n == start.LANGUAGE_ID)]
+    lane = state.get("fern") or {}
+    names = [n for n in order(state) if not (lane and n == start.LANGUAGE_ID)
+             and not (n in start.FERN_GAMES and lane.get("kit_retry", 0) > time.time())]
     for name in names:
         if name not in ledger:
             return name
@@ -143,7 +148,7 @@ def copy_tree(src, dst):
 
 
 def is_game(name, item):
-    return name in start.GAMES or bool(item and item["kind"] == "game")
+    return name in start.FERN_GAMES or name in start.GAMES or bool(item and item["kind"] == "game")
 
 
 def assignment(c, plan):
@@ -287,7 +292,7 @@ def assess_reply(path, built, inputs, step, baseline, dedicated=False):
             response = client_receipt(path)
             if response["session"] == built["session"]:
                 raise Refused("Reviewer must be fresh")
-            return response, review_answer(response, step)
+            return response, review_answer(response, step, (inputs / "fern").exists())
         except Refused as error:
             if not dedicated:
                 raise
@@ -352,8 +357,10 @@ def seal_roles(built, retro, response, review, route):
 
 
 def create(home, name, docs, base, serial, previous=None, item=None, game_turn=None, milestone=None,
-           dedicated=False):
-    if name not in ORDER and (not item or briefs.identifier(item) != name):
+           dedicated=False, compiler=None, feedback=None):
+    if (name in start.FERN_GAMES) != bool(compiler) or (compiler and item) or (feedback and not dedicated):
+        raise Refused("Invalid Fern assignment")
+    if not compiler and name not in ORDER and (not item or briefs.identifier(item) != name):
         raise Refused("Unregistered project")
     if item and name in ORDER:
         raise Refused("A proposal cannot replace a frozen brief")
@@ -370,8 +377,13 @@ def create(home, name, docs, base, serial, previous=None, item=None, game_turn=N
     (inputs / "brief.md").write_text(brief, encoding="utf8")
     if name == "triage":
         copy_tree(ROOT / STARTER, inputs / "starter")
+    revision = fern_games.install(inputs, compiler) if compiler else None
     plan = dict(id=ident, name=name, serial=serial, base=base, started=now(),
                 inputs=key(manifest(inputs)), previous=previous and previous["id"])
+    if revision:
+        plan["compiler"] = revision
+    if feedback:
+        plan["feedback"] = feedback
     if dedicated:
         plan["dedicated"] = True
     if milestone:
@@ -435,6 +447,8 @@ def workspace(parent, inputs, source):
     work.mkdir(mode=0o700, parents=True)
     copy_tree(inputs / "docs", work / "docs")
     shutil.copyfile(inputs / "brief.md", work / "brief.md")
+    if (inputs / "fern").exists():
+        copy_tree(inputs / "fern", work / "fern")
     (work / "scratch").mkdir()
     if source:
         copy_tree(source, work / "product")
@@ -476,11 +490,12 @@ def check_inputs(work, inputs):
     brief = work / "brief.md"
     if (work.is_symlink() or brief.is_symlink() or not brief.is_file()
             or brief.read_bytes() != (inputs / "brief.md").read_bytes()
-            or manifest(work / "docs") != manifest(inputs / "docs")):
+            or manifest(work / "docs") != manifest(inputs / "docs")
+            or (inputs / "fern").exists() and manifest(work / "fern") != manifest(inputs / "fern")):
         raise Refused("Role changed the pinned brief or workflow")
 
 
-def review_answer(response, step=None):
+def review_answer(response, step=None, client=False):
     try:
         verdict = parse(response["text"])
     except (ValueError, RecursionError) as error:
@@ -488,6 +503,9 @@ def review_answer(response, step=None):
     allowed = ("PASS", "CHANGES", "BLOCKED")
     verified = verdict.get("verified")
     fields = {"quality", "correctness", "verified", "findings"}
+    if client:
+        fields.add("fern_feedback")
+        fern_games.validate_feedback(verdict)
     if step:
         fields.update(("milestone", "unrelated_block"))
         if verdict.get("milestone") not in allowed or type(verdict.get("unrelated_block")) is not bool:
@@ -541,6 +559,8 @@ def progress(root, chain, c):
                 raise Refused("Out of sequence milestone")
             baseline = baseline or previous
             passed = earned(review, dict(baseline, verified=required), current["path"], current["digest"])
+            if plan.get("compiler") and not fern_games.has_source(current["path"]):
+                passed = False
             if result.get("advanced") is not passed or result.get("milestone") != review["milestone"]:
                 raise Refused("Changed milestone decision")
             if passed:
@@ -587,6 +607,11 @@ def prior_submission(root, c, reviewer=None, legacy=None, *, track=None):
                 or decision["result"].get("digest") != last["digest"]
                 or len(responses) != 1):
             raise Refused("Missing or mismatched prior submission")
+        if plan.get("name") in start.FERN_GAMES:
+            if not plan.get("compiler") or key(manifest(prev / "inputs")) != plan["inputs"]:
+                raise Refused("Changed historical Fern kit")
+            check_inputs(prev / last["work"], prev / "inputs")
+            check_inputs(responses[0].parent / "work", prev / "inputs")
         raw = client_receipt(responses[0])
         retro = client_receipt(prev / "retro.json")
         # Continuity across links is checked below. Check each archived client's own
@@ -597,7 +622,7 @@ def prior_submission(root, c, reviewer=None, legacy=None, *, track=None):
             raise Refused("Changed historical model")
         session = findings["session"]
         if (decision.get("result", {}).get("receipts") != seal or raw["session"] != session
-                or review_answer(raw, plan.get("milestone"))["findings"] != findings["findings"]
+                or review_answer(raw, plan.get("milestone"), bool(plan.get("compiler")))["findings"] != findings["findings"]
                 or session in sessions or session in (reviewer, last["session"])):
             raise Refused("Changed prior evidence or reused reviewer")
         sessions.add(session)
@@ -656,6 +681,7 @@ def submit(home, c, guard, invoke=builder.invoke):
                        + json.dumps(findings["findings"]))
         if step:
             prompt += milestones.instruction(step)
+        prompt += fern_games.instruction(plan)
         skipped = []
         for model in choices:
             work = workspace(root / "builder", inputs, source)
@@ -732,6 +758,7 @@ def submit(home, c, guard, invoke=builder.invoke):
             work = reviewer_copy()
             save(root / "phase.json", dict(role="review", when=now(), model=built.get("model")))
             request = REVIEW + (milestones.instruction(step, review=True) if step else "")
+            request += fern_games.instruction(plan, review=True)
             image = media.candidate(snapshot)
             if image:
                 try:
@@ -767,7 +794,12 @@ def reconcile(root, c, legacy=None, *, captures=None):
             or retro["session"] != built["session"] or not retro["text"].strip() or retro.get("tools", retro["commands"])
             or review["session"] == built["session"]):
         raise Refused("Missing or mismatched project evidence")
-    if c["name"] not in ORDER:
+    client = c["name"] in start.FERN_GAMES
+    if client:
+        if (not plan.get("compiler") or not (root / "inputs/fern").is_dir()
+                or (root / "inputs/brief.md").read_bytes() != start.brief(c["name"]).encode()):
+            raise Refused("Missing Fern trial inputs")
+    elif c["name"] not in ORDER:
         item = plan.get("experiment")
         if (not item or briefs.identifier(item) != c["name"] or
                 (root / "inputs/brief.md").read_bytes() != start.experimental(item).encode()):
@@ -795,7 +827,7 @@ def reconcile(root, c, legacy=None, *, captures=None):
         raise Refused("Reviewer changed the submission")
     matched = client_receipt(replies[0])
     step = validate_step(c, plan)
-    report = review_answer(matched, step)
+    report = review_answer(matched, step, client)
     if (("response_key" in review and review["response_key"] != key(matched))
             or any(review[k] != report[k] for k in ("correctness", "quality", "findings"))
             or review.get("milestone") != report.get("milestone")
@@ -825,6 +857,12 @@ def reconcile(root, c, legacy=None, *, captures=None):
         result.update(milestone=review["milestone"], advanced=advanced)
         if not advanced and result["decision"] == "verified":
             result["decision"] = "repair"
+    if client:
+        result["fern_feedback"] = report["fern_feedback"]
+        if not fern_games.has_source(snapshot):
+            result["decision"] = "repair"
+            if step:
+                result["advanced"] = False
     if model:
         result["model"] = model
     if "response_key" in review and report.get("publish_screenshot") is True and review["succeeded"]:

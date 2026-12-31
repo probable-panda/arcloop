@@ -280,3 +280,149 @@ class FernWorker(unittest.TestCase):
         self.assertEqual(self.main.state["product_count"], 7)
         self.assertEqual(self.main.tick(), "blocked")
         self.assertEqual(self.main.state["fern"]["cursor"], 1)
+
+    def native(self, work, prompt, sid, guard, **kwargs):
+        from orchestrator import fern_games
+        result = self.invoke(work, prompt, sid, guard, **kwargs)
+        if prompt.startswith(projects.BUILD):
+            for name in fern_games.KIT:
+                p = work / "product" / name
+                p.parent.mkdir(exist_ok=True)
+                p.write_text("compiler" + str(len(self.p.calls)))
+                if name in ("run", "native/fern"):
+                    p.chmod(0o700)
+        return result
+
+    def enable_games(self):
+        self.assertEqual(self.turn(self.native), "complete")
+        self.assertEqual(self.main.tick(), "blocked")
+        self.main.state["fern"]["games"] = True
+        self.main.checkpoint()
+
+    def test_game_feedback_recovery(self):
+        from orchestrator import fern_games
+        self.enable_games()
+        self.assertEqual(projects.choose(self.main.state), "fern-04-sokoban")
+        evidence = "private example from the compiler"
+        def game(work, prompt, sid, guard, **kwargs):
+            if prompt == projects.RETRO:
+                return self.p.invoke(work, prompt, sid, guard, **kwargs)
+            self.assertEqual(set(projects.manifest(work / "fern")), set(fern_games.KIT))
+            self.assertIn(start.brief("04-sokoban"), (work / "brief.md").read_text())
+            if prompt.startswith(projects.BUILD):
+                (work / "product/client.fern").write_text("def main():\n    return 12\n")
+                return self.p.invoke(work, prompt, sid, guard, **kwargs)
+            self.assertIn("fern_feedback", prompt)
+            reply = self.p.invoke(work, projects.REVIEW, sid, guard)
+            body = dict(json.loads(reply["text"]), fern_feedback=evidence, correctness="CHANGES")
+            return dict(reply, text=json.dumps(body))
+        self.main.build = game
+        self.assertEqual(self.main.tick(), "repair")
+        entry = self.main.state["products"]["fern-04-sokoban"]
+        post = self.main.repo.read(entry["commit"], "journal/posts/loop-" + entry["id"] + ".md")
+        self.assertIn("Fern compiler from milestone 6", post)
+        self.assertNotIn(evidence, post)
+        self.assertNotIn(evidence, str(status.snapshot(self.home, True)))
+        self.assertEqual(projects.choose(self.main.state), "fern-07-echo-vault")
+        def feedback(work, prompt, sid, guard, **kwargs):
+            if prompt != projects.RETRO:
+                self.assertIn(evidence, prompt)
+            return self.native(work, prompt, sid, guard, **kwargs)
+        self.verdict = "CHANGES"
+        self.turn(feedback)
+        self.verdict = "PASS"
+        self.turn(feedback)
+        work = fern.read(self.home, self.main.state)
+        self.assertNotIn("resolved", work["history"][-1])
+        self.assertIsNone(fern_games.pending(self.home, self.main.state, work["history"]))
+        with patch.dict(work["history"][-1], resolved="forged"):
+            self.assertIsNone(fern_games.pending(self.home, self.main.state, work["history"]))
+        self.assertEqual(self.main.tick(), "repair")
+        self.main.state["fern"]["yield_main"] = False
+        self.main.checkpoint()
+        self.assertEqual(self.main.tick(), "blocked")
+        lane = self.main.state["fern"]
+        self.assertEqual(next(iter(lane["inbox"].values()))["resolved"], work["history"][-1]["id"])
+        self.assertIsNone(fern_games.pending(self.home, self.main.state, work["history"]))
+        self.assertEqual(fern_games.compiler(self.home, self.main.state)[1]["step"], 7)
+        root = self.home / "projects" / entry["id"]
+        (root / "inputs/fern/run").write_text("altered")
+        with self.assertRaisesRegex(records.Refused, "historical Fern"):
+            projects.prior_submission(root, dict(name=entry["name"], previous=entry["id"]))
+
+    def test_kit_recovery_and_isolation(self):
+        from orchestrator import fern_games
+        self.enable_games()
+        source = fern_games.compiler(self.home, self.main.state)
+        c = projects.create(self.home, "fern-04-sokoban", self.f.docs, self.f.base, 7,
+                            game_turn=2, compiler=source)
+        self.assertEqual(c["compiler"]["step"], 6)
+        def modify(work, prompt, sid, guard, **kwargs):
+            (work / "fern/native/fern").write_text("wrong")
+            return self.p.invoke(work, prompt, sid, guard, **kwargs)
+        with self.assertRaisesRegex(records.Refused, "pinned"):
+            self.p.submit(c, modify)
+        self.assertNotEqual((source[0] / "native/fern").read_text(), "wrong")
+        (source[0] / "native/fern").write_text("changed")
+        with self.assertRaises(records.Refused):
+            fern_games.compiler(self.home, self.main.state)
+
+    def test_method_upgrade_only_when_stale(self):
+        self.main.start(self.f.base)
+        old = self.main.state
+        self.f.publish("updated runtime")
+        tip = self.f.store.head()
+        with patch.object(control, "HOME", self.home):
+            with self.assertRaises(RuntimeError):
+                control.migrate(old, self.f.base, store=self.f.store)
+            for change in (dict(plan="wrong"), dict(commit="unknown"), dict(stage="prepare")):
+                with patch.dict(old["active"], change), self.assertRaises(RuntimeError):
+                    control.migrate(old, tip, store=self.f.store)
+            migrated = control.migrate(old, tip, store=self.f.store)
+        self.assertEqual(migrated["active"], old["active"])
+        self.f.grant.update(anchor=tip)
+        records.save(self.main.state_file, migrated)
+        self.assertEqual(self.main.tick(), "stale")
+
+    def test_missing_kit_does_not_block_import(self):
+        from orchestrator import fern_games
+        def incomplete(work, prompt, *args, **kwargs):
+            result = self.native(work, prompt, *args, **kwargs)
+            if prompt.startswith(projects.BUILD):
+                (work / "product/linux.h").unlink()
+            return result
+        self.turn(incomplete)
+        self.assertEqual(self.main.tick(), "blocked")
+        self.main.state["fern"]["games"] = True
+        self.main.checkpoint()
+        self.turn(self.native)
+        self.assertEqual(self.main.tick(), "kit-deferred")
+        saved = records.load(self.main.state_file)
+        self.assertFalse(saved["fern"].get("yield_main"))
+        self.assertEqual(projects.choose(saved), projects.ORDER[0])
+        self.assertFalse(list((self.home / "projects").glob("*-p7")))
+        self.assertEqual(self.main.tick(), "blocked")
+        self.assertEqual(self.main.state["fern"]["cursor"], 2)
+        self.assertEqual(projects.choose(self.main.state), "fern-04-sokoban")
+        self.assertEqual(fern_games.compiler(self.home, self.main.state)[1]["step"], 7)
+
+    def test_prepared_game_dispute(self):
+        self.enable_games()
+        def game(work, prompt, sid, guard, **kwargs):
+            if prompt.startswith(projects.REVIEW):
+                r = self.p.invoke(work, projects.REVIEW, sid, guard)
+                return dict(r, text=json.dumps(dict(json.loads(r["text"]), fern_feedback="private")))
+            if prompt.startswith(projects.BUILD):
+                (work / "product/game.fern").write_text("def main():\n    return 0\n")
+            return self.p.invoke(work, prompt, sid, guard, **kwargs)
+        self.main.build = game
+        with patch.object(self.main, "release", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            self.main.tick()
+        root = self.main.folder
+        self.assertEqual(self.main.active["stage"], "prepare")
+        (root / "inputs/fern/run").write_text("changed")
+        self.assertEqual(self.main.tick(), "incomplete")
+        self.assertTrue(self.main.state["products"]["fern-04-sokoban"]["conflict"])
+        self.assertNotIn("inbox", self.main.state["fern"])
+        self.assertTrue((root / "withheld.json").exists())
+        self.assertEqual(projects.choose(self.main.state), "fern-07-echo-vault")

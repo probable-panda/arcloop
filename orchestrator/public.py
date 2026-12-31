@@ -202,8 +202,12 @@ def project_article(c, result):
         project = item["title"]
         title, labels = project + " · First build", item["requirements"]
     else:
-        title, labels = CASES[name]
-        project = NAMES[name]
+        family = start.FERN_GAMES.get(name, name)
+        title, labels = CASES[family]
+        project = NAMES[family]
+        if name in start.FERN_GAMES:
+            project += " · Fern"
+            title = project + " · First build"
     decision = result["decision"]
     word = {"verified": "Passed independent review", "blocked": "Verification remains open",
             "repair": "Sent back for repairs"}[decision]
@@ -215,6 +219,9 @@ def project_article(c, result):
                 published=result["when"],
                 cover="loop.svg", alt="The ArcLoop mark", workflow=c["base"][:10],
                 models=[LABELS["codex"]])
+    if name in start.FERN_GAMES:
+        meta["game"] = NAMES[start.FERN_GAMES[name]]
+        meta["project"].append("Fern")
     step = c.get("milestone")
     if step:
         progress = "Milestone passed" if milestones.accepted(result) else "Milestone still open"
@@ -242,6 +249,15 @@ def project_article(c, result):
         body[start_at:start_at+1] = [step["goal"], progress + ". The builder continued from the prior submission "
                      "and reflected in the same session. A fresh reviewer checked the milestone "
                      "separately from the five original requirements."]
+    if name in start.FERN_GAMES:
+        body.insert(-1, f"This edition uses the Fern compiler from milestone {c['compiler']['step']}. "
+                    + ("The independent review sent a language or tooling report to the Fern queue."
+                       if result.get("fern_feedback") else "The reviewer reported no Fern issues."))
+    if c.get("feedback"):
+        game = NAMES[start.FERN_GAMES[c["feedback"]["game"]]]
+        body.insert(-1, f"This turn addressed feedback from {game}. "
+                    + ("The independent reviewer accepted the change." if milestones.accepted(result)
+                       else "The report remains open."))
     for i in range(1, 6):
         label = labels[i-1] if labels else f"Requirement {i}"
         status = "Verified" if result["checks"] and i in result["verified"] else "Still open"
