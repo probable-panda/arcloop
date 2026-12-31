@@ -1,14 +1,9 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-31T06:08:35Z"
-  },
+  "current": null,
   "upcoming": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -17,6 +12,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "pending": [
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T06:18:57Z"
+  "checked": "2026-12-31T06:20:01Z"
 }
