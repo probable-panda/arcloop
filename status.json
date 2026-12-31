@@ -1,18 +1,20 @@
 {
   "version": 1,
   "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Retrospective",
-    "started": "2026-12-31T17:32:05Z",
-    "builder": "Gemini 4 Neon High"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T17:36:05Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
+    "name": "Workflow comparison",
     "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
+    {
+      "name": "Brass Meridian"
+    },
     {
       "name": "Camber Span"
     }
@@ -38,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T17:35:28Z"
+  "checked": "2026-12-31T17:36:17Z"
 }
