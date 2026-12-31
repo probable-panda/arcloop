@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-31T14:52:31Z"
   },
   "upcoming": {
@@ -37,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T14:59:01Z"
+  "checked": "2026-12-31T14:59:20Z"
 }
