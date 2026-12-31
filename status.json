@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T16:01:08Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -21,6 +15,9 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -38,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T16:06:23Z"
+  "checked": "2026-12-31T16:09:31Z"
 }
