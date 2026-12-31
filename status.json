@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T03:09:03Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -31,6 +26,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "fern": {
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T03:13:02Z"
+  "checked": "2026-12-31T03:15:23Z"
 }
