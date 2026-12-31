@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T14:27:47Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T14:52:31Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Field inspection · mobile"
-    },
     {
       "name": "Camber Span"
     },
@@ -38,7 +35,7 @@
     "phase": "Independent review",
     "completed": 53,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T14:51:43Z"
+  "checked": "2026-12-31T14:52:32Z"
 }
