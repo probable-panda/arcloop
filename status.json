@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T21:38:23Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T21:44:35Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -18,6 +17,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -38,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T21:41:49Z"
+  "checked": "2026-12-31T21:44:39Z"
 }
