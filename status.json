@@ -1,20 +1,17 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T06:58:38Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T07:13:15Z"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Camber Span"
-    },
     {
       "name": "Brass Meridian"
     }
@@ -43,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T07:08:53Z"
+  "checked": "2026-12-31T07:13:15Z"
 }
