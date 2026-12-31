@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-31T04:44:07Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -31,14 +26,17 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "fern": {
     "task": "Fern improvement 25",
-    "phase": "Building",
+    "phase": "Retrospective",
     "completed": 29,
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T04:51:35Z"
+  "checked": "2026-12-31T04:55:46Z"
 }
