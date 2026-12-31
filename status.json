@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T10:54:40Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Frame-by-frame animation · iPad",
     "task": "Revisit"
@@ -36,10 +31,10 @@
   ],
   "fern": {
     "task": "Fern improvement 35",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "completed": 39,
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T11:06:30Z"
+  "checked": "2026-12-31T11:06:51Z"
 }
