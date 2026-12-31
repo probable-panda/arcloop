@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Tidekeepers",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T00:59:17Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Improve a measured limitation"
@@ -32,6 +27,9 @@
     },
     {
       "name": "Frame-by-frame animation · iPad"
+    },
+    {
+      "name": "Tidekeepers"
     }
   ],
   "fern": {
@@ -41,5 +39,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T01:11:03Z"
+  "checked": "2026-12-31T01:11:36Z"
 }
