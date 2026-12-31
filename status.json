@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2026-12-31T01:16:37Z"
+  },
   "upcoming": {
     "name": "Reeds of the Drowned Light",
     "task": "Revisit"
@@ -38,5 +43,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T01:47:28Z"
+  "checked": "2026-12-31T01:48:21Z"
 }
