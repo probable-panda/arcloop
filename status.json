@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T14:08:09Z"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T14:35:13Z"
   },
   "upcoming": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -38,7 +38,7 @@
     "phase": "Building",
     "completed": 52,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T14:34:50Z"
+  "checked": "2026-12-31T14:35:24Z"
 }
