@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T20:58:53Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Reeds of the Drowned Light",
     "task": "Revisit"
@@ -40,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T21:09:17Z"
+  "checked": "2026-12-31T21:10:37Z"
 }
