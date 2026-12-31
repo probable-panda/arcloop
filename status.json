@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Platformer + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T18:58:41Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T19:07:31Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -20,9 +20,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Reeds of the Drowned Light"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -40,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T19:03:57Z"
+  "checked": "2026-12-31T19:07:33Z"
 }
