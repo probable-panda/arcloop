@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T14:35:13Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Revisit"
@@ -40,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T14:43:44Z"
+  "checked": "2026-12-31T14:48:21Z"
 }
