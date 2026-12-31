@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Improve a measured limitation",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-31T06:08:35Z"
   },
   "upcoming": {
@@ -40,5 +40,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T06:16:14Z"
+  "checked": "2026-12-31T06:16:33Z"
 }
