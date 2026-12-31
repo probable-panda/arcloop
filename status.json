@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Field inspection · mobile",
-    "task": "Improve a measured limitation",
-    "phase": "Independent review",
-    "started": "2026-12-31T07:35:30Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T07:44:49Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -31,6 +31,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Field inspection · mobile"
     }
   ],
   "fern": {
@@ -40,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T07:41:40Z"
+  "checked": "2026-12-31T07:44:59Z"
 }
