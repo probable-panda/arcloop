@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T04:30:10Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Tidekeepers",
     "task": "Revisit"
@@ -41,7 +36,7 @@
     "phase": "Building",
     "completed": 30,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2026-12-31T05:05:01Z"
+  "checked": "2026-12-31T05:05:39Z"
 }
