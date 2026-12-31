@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T11:20:35Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Brass Meridian",
     "task": "Revisit"
@@ -41,5 +36,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T11:25:32Z"
+  "checked": "2026-12-31T11:26:05Z"
 }
