@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2026-12-31T11:37:37Z"
+    "name": "Inventory + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T11:56:37Z"
   },
   "upcoming": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial"
+    "name": "Reeds of the Drowned Light",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -38,7 +38,7 @@
     "phase": "Building",
     "completed": 43,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2026-12-31T11:55:51Z"
+  "checked": "2026-12-31T11:56:40Z"
 }
