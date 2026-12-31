@@ -1,20 +1,22 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T02:52:17Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T03:02:54Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -35,11 +37,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 18",
-    "phase": "Independent review",
-    "completed": 22,
+    "task": "Fern improvement 19",
+    "phase": "Building",
+    "completed": 23,
     "verified": 4,
-    "reports": 0
+    "reports": 1
   },
-  "checked": "2026-12-31T03:00:28Z"
+  "checked": "2026-12-31T03:03:05Z"
 }
