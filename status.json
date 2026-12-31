@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T09:30:14Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T09:37:06Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -31,6 +31,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "fern": {
@@ -40,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T09:34:26Z"
+  "checked": "2026-12-31T09:37:16Z"
 }
