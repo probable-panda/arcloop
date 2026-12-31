@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T04:19:58Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T03:16:34Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Resume build"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Camber Span"
     }
@@ -43,5 +41,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T04:30:10Z"
+  "checked": "2026-12-31T04:31:14Z"
 }
