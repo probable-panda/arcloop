@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Inventory + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T02:46:41Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Camber Span",
     "task": "Revisit"
@@ -37,11 +32,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 17",
-    "phase": "Independent review",
-    "completed": 21,
+    "task": "Fern improvement 18",
+    "phase": "Building",
+    "completed": 22,
     "verified": 4,
-    "reports": 0
+    "reports": 1
   },
-  "checked": "2026-12-31T02:46:47Z"
+  "checked": "2026-12-31T02:49:07Z"
 }
