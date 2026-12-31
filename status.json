@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T12:31:21Z",
-    "builder": "GPT-6.2 Sol"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -18,6 +12,9 @@
     },
     {
       "name": "Field inspection · mobile"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -38,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T12:37:27Z"
+  "checked": "2026-12-31T12:37:47Z"
 }
