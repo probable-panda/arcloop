@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T22:06:54Z"
+    "name": "Brass Meridian",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T22:19:28Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Revisit"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Field inspection · mobile"
     },
@@ -40,5 +38,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T22:17:17Z"
+  "checked": "2026-12-31T22:19:39Z"
 }
