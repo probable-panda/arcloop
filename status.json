@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Tidekeepers",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T05:05:41Z"
+  },
+  "upcoming": {
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -15,9 +20,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Tidekeepers"
-    },
     {
       "name": "Reeds of the Drowned Light"
     },
@@ -38,5 +40,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T05:05:39Z"
+  "checked": "2026-12-31T05:05:59Z"
 }
