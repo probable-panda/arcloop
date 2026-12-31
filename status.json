@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2026-12-31T10:36:57Z"
+  },
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -36,5 +41,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T10:50:23Z"
+  "checked": "2026-12-31T10:51:30Z"
 }
