@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T10:39:41Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T10:42:50Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Camber Span"
-    },
     {
       "name": "Brass Meridian"
     },
@@ -41,5 +39,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T10:42:27Z"
+  "checked": "2026-12-31T10:43:03Z"
 }
