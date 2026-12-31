@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T03:16:34Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Improve a measured limitation"
@@ -15,6 +9,9 @@
   "repairs": [
     {
       "name": "Camber Span"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -41,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T04:38:18Z"
+  "checked": "2026-12-31T04:41:28Z"
 }
