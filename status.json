@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T16:09:32Z"
+    "name": "Field inspection · mobile",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T16:13:17Z"
   },
   "upcoming": {
-    "name": "Field inspection · mobile",
-    "task": "Revisit"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -27,9 +27,6 @@
   ],
   "pending": [
     {
-      "name": "Field inspection · mobile"
-    },
-    {
       "name": "Compare drafts · macOS"
     }
   ],
@@ -40,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T16:09:53Z"
+  "checked": "2026-12-31T16:13:28Z"
 }
