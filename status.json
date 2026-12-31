@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T09:10:47Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2026-12-31T09:18:05Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -21,6 +20,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -41,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T09:15:27Z"
+  "checked": "2026-12-31T09:18:18Z"
 }
