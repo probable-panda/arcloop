@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T19:59:57Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T20:11:34Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -20,9 +20,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Frame-by-frame animation · iPad"
-    },
     {
       "name": "Field inspection · mobile"
     },
@@ -40,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T20:10:17Z"
+  "checked": "2026-12-31T20:11:36Z"
 }
