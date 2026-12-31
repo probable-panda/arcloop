@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T20:17:54Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Brass Meridian",
     "task": "Revisit"
@@ -40,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T20:18:04Z"
+  "checked": "2026-12-31T20:22:41Z"
 }
