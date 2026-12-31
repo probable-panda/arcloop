@@ -3,12 +3,12 @@
   "current": {
     "name": "Tidekeepers",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2026-12-31T09:51:43Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -40,5 +40,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T09:55:24Z"
+  "checked": "2026-12-31T09:55:43Z"
 }
