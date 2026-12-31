@@ -2,8 +2,8 @@
   "version": 1,
   "current": null,
   "upcoming": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -35,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T15:50:08Z"
+  "checked": "2026-12-31T15:50:27Z"
 }
