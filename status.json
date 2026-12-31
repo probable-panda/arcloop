@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T13:20:46Z"
-  },
+  "current": null,
   "upcoming": {
-    "name": "Workflow comparison",
+    "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -40,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T13:31:55Z"
+  "checked": "2026-12-31T13:34:33Z"
 }
