@@ -7,8 +7,8 @@
     "started": "2026-12-31T07:20:58Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Field inspection · mobile",
+    "task": "Improve a measured limitation"
   },
   "waiting": null,
   "repairs": [
@@ -43,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T07:30:22Z"
+  "checked": "2026-12-31T07:32:42Z"
 }
