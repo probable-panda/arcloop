@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Offline sync + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T01:33:38Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Reeds of the Drowned Light",
     "task": "Revisit"
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2026-12-31T01:44:37Z"
+  "checked": "2026-12-31T01:47:28Z"
 }
