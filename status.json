@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2026-12-31T19:40:55Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Camber Span",
     "task": "Revisit"
@@ -40,5 +35,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T19:51:26Z"
+  "checked": "2026-12-31T19:53:45Z"
 }
