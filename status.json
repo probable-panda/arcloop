@@ -1,15 +1,17 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2026-12-31T12:15:14Z"
+  },
+  "upcoming": {
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Compare drafts · macOS"
-    },
     {
       "name": "Camber Span"
     },
@@ -35,5 +37,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2026-12-31T12:15:13Z"
+  "checked": "2026-12-31T12:15:32Z"
 }
