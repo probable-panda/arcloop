@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2026-12-31T12:51:14Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Platformer + Inventory",
     "task": "Workflow trial"
@@ -20,6 +15,9 @@
     },
     {
       "name": "Camber Span"
+    },
+    {
+      "name": "Frame-by-frame animation · iPad"
     }
   ],
   "pending": [
@@ -37,5 +35,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T12:58:31Z"
+  "checked": "2026-12-31T12:59:20Z"
 }
