@@ -3,7 +3,7 @@
   "current": {
     "name": "Apogee Tether",
     "task": "Improve a measured limitation",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2026-12-31T00:28:18Z"
   },
   "upcoming": {
@@ -45,5 +45,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2026-12-31T00:40:55Z"
+  "checked": "2026-12-31T00:41:14Z"
 }
