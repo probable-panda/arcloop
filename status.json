@@ -10,7 +10,7 @@
     "name": "Reeds of the Drowned Light",
     "task": "Revisit"
   },
-  "waiting": "Waiting for a provider",
+  "waiting": null,
   "repairs": [
     {
       "name": "Camber Span"
@@ -46,11 +46,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 61",
-    "phase": "Awaiting worker update",
-    "completed": 65,
+    "task": "Fern improvement 62",
+    "phase": "Building",
+    "completed": 66,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T04:59:57Z"
+  "checked": "2027-01-01T05:05:04Z"
 }
