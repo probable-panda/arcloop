@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Echo Vault · Fern",
-    "task": "First build",
-    "phase": "Checking publication",
-    "started": "2027-01-01T01:17:21Z",
-    "builder": "GPT-6.1 Terra"
-  },
+  "current": null,
   "upcoming": {
     "name": "Night Shift · Fern",
     "task": "First build"
@@ -22,6 +16,10 @@
     {
       "name": "Crate puzzles · Fern",
       "post": "loop-20270101t002015z-p329"
+    },
+    {
+      "name": "Echo Vault · Fern",
+      "post": "loop-20270101t011721z-p330"
     }
   ],
   "pending": [
@@ -45,5 +43,5 @@
     "verified": 4,
     "reports": 3
   },
-  "checked": "2027-01-01T01:24:32Z"
+  "checked": "2027-01-01T01:25:36Z"
 }
