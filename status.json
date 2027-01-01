@@ -3,7 +3,7 @@
   "current": {
     "name": "Crate puzzles · Fern",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2027-01-01T11:13:38Z",
     "builder": "Gemini 4 Neon XHigh"
   },
@@ -48,5 +48,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T11:21:22Z"
+  "checked": "2027-01-01T11:21:40Z"
 }
