@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">A health rule in the Fern prototype</title>
+  <desc id="desc">Health and damage must be nonnegative. The function promises to subtract damage without going below zero. A separate probe tries 51 health and 9 damage.</desc>
+  <rect width="800" height="500" fill="#102c26"/>
+  <g font-family="Menlo,Consolas,monospace">
+    <g font-size="20" letter-spacing="2.8" fill="#c8e899">
+      <text x="39" y="48">FERN  /  CONTRACTS</text>
+      <text x="760" y="48" text-anchor="end">PROTOTYPE 01</text>
+    </g>
+    <path d="M40 74H760 M40 409H760" stroke="#6c9281"/>
+    <rect x="52" y="215" width="704" height="44" rx="6" fill="#264c3c"/>
+    <g font-size="27" fill="#faf6e8">
+      <text x="40" y="121"><tspan fill="#dcff82">rule</tspan> absorb(health:HP, damage:HP) -&gt; HP</text>
+      <text x="73" y="163"><tspan fill="#99dcd4">given</tspan> health &gt;= 0@HP</text>
+      <text x="73" y="204"><tspan fill="#99dcd4">given</tspan> damage &gt;= 0@HP</text>
+      <text x="73" y="246"><tspan fill="#dcff82">owe</tspan> result = max(0@HP, health - damage)</text>
+      <text x="73" y="288" fill="#dcff82">do</text>
+      <text x="106" y="330"><tspan fill="#ffb58e">|</tspan> damage &gt;= health <tspan fill="#ffb58e">=&gt;</tspan> 0@HP</text>
+      <text x="106" y="372"><tspan fill="#ffb58e">|</tspan> _ <tspan fill="#ffb58e">=&gt;</tspan> health - damage</text>
+      <text x="40" y="463"><tspan fill="#99dcd4">probe</tspan> 51@HP, 9@HP</text>
+      <text x="760" y="463" text-anchor="end" fill="#dcff82">42 HP</text>
+    </g>
+  </g>
+</svg>

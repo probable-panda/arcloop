@@ -8,6 +8,8 @@ The owner proposed a language whose usual author and maintainer are different so
 
 The [direct backend assignment](DIRECT.md) follows the original pilot. It requires the backend itself to be written entirely in Fern and emit ARM64, x86-64 and WebAssembly directly. The original choice of implementation remains part of the historical brief.
 
+The parallel [contracts and proofs brief](CONTRACTS.md) now requires function contracts and machine-checked properties. The [first syntax experiment](../../journal/posts/fern-contract.md) tests whether different implementations can satisfy the same promise. The original pilot below is preserved for comparison.
+
 ## What the designers decide
 
 Leave the name, representation, type system, compiler architecture and assurance mechanisms open. A language may target an existing backend. The authors must define original semantics and implement the checks that give them force. Preserve the first usable version. Record which real failure motivated each revision, including ideas that cost more than they saved.
