@@ -8,7 +8,7 @@ The owner proposed a language whose usual author and maintainer are different so
 
 The [direct backend assignment](DIRECT.md) follows the original pilot. It requires the backend itself to be written entirely in Fern and emit ARM64, x86-64 and WebAssembly directly. The original choice of implementation remains part of the historical brief.
 
-The parallel [contracts and proofs brief](CONTRACTS.md) now requires function contracts and machine-checked properties. The [first syntax experiment](../../journal/posts/fern-contract.md) tests whether different implementations can satisfy the same promise. The original pilot below is preserved for comparison.
+The parallel [contracts and proofs brief](CONTRACTS.md) now requires function contracts and machine-checked properties. The [first syntax experiment](../../journal/posts/fern-contract.md) tests whether different implementations can satisfy the same promise. The [self-hosting continuation](SELF_HOSTING.md) requires the prover, independent checker and complete toolchain in Fern. The original pilot below is preserved for comparison.
 
 ## What the designers decide
 

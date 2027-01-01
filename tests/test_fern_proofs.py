@@ -21,11 +21,12 @@ class ProofWorker(unittest.TestCase):
         (root / "seed/main.fern").write_text("initial")
         (root / "direct").mkdir()
         (root / "direct/web.fern").write_text("independent")
-        plan = dict(titles=fp.TITLES, source="fixture",
+        plan = dict(titles=fp.TITLES, direction=fp.direction_key(), source="fixture",
                     seed=records.key(projects.manifest(root / "seed")),
                     inputs=records.key(projects.manifest(root / "inputs")))
         records.save(root / "plan.json", plan)
         self.events = []
+        self.requirements = []
         self.mode = ""
         self.count = self.reviews = 0
         reserve = patch.object(fp.fern, "RESERVE", 1)
@@ -45,7 +46,7 @@ class ProofWorker(unittest.TestCase):
             if self.count == 2 and self.mode == "retry":
                 self.assertIn("wrong result", prompt)
                 self.assertIn("Milestone 1.", prompt)
-            if "Milestone 5." in prompt:
+            if fp.BRIDGE in prompt:
                 self.assertEqual((work / "backend/web.fern").read_text(), "independent")
             if self.mode == "fixture" and self.count == 1:
                 (work / "product/test_foo.py").write_text("test")
@@ -54,8 +55,19 @@ class ProofWorker(unittest.TestCase):
             sample = work / "product/contracts/EXAMPLE.md"
             sample.parent.mkdir(exist_ok=True)
             sample.write_text(" " if self.mode == "docs" and self.count == 1 else "example")
+            if fp.DIRECTION in prompt:
+                self.assertIn("rule, given", prompt)
+                if self.count == 5 and self.mode == "python-only":
+                    (sample.parent / "checker.py").write_text("python")
+                    (sample.parent / "test_checker.fern").write_text("test")
+                else:
+                    (sample.parent / "checker.fern").write_text(str(self.count))
             return dict(session="author", commands=1, succeeded=1, text="implemented")
         self.assertTrue(prompt.startswith(fp.REVIEW))
+        if fp.DIRECTION in prompt:
+            self.assertIn(fp.AUDIT, prompt)
+            if "Milestone 10." in prompt:
+                self.assertIn("two seed-free rebuilds", prompt)
         self.assertIsNone(session)
         self.assertTrue((work / "baseline/main.fern").exists())
         self.events.append("review")
@@ -75,7 +87,10 @@ class ProofWorker(unittest.TestCase):
                     text=json.dumps(verdict), succeeded=1, commands=1)
 
     def replay(self):
-        def backend():
+        def backend(minimum):
+            self.requirements.append(minimum)
+            if minimum == 6 and self.mode == 'no-seed':
+                return None
             return None if self.mode == "missing" else (
                 self.root / "direct", records.key(projects.manifest(self.root / "direct")))
         return fp.replay(self.root, self.invoke, lambda: None, backend)
@@ -87,16 +102,16 @@ class ProofWorker(unittest.TestCase):
         self.assertEqual(self.events, ["build", "retrospective", "review"])
         self.assertEqual(self.replay(), "reviewed")
         self.assertEqual(self.events[3], "review")
-        self.assertEqual((self.count, self.reviews), (5, 6))
+        self.assertEqual((self.count, self.reviews), (10, 11))
         self.assertEqual(self.replay(), "reviewed")
-        self.assertEqual((self.count, self.reviews), (5, 6))
+        self.assertEqual((self.count, self.reviews), (10, 11))
         self.assertEqual((self.root / "seed/main.fern").read_text(), "initial")
         self.assertEqual((self.root / "direct/web.fern").read_text(), "independent")
 
     def repair(self, mode):
         self.mode = mode
         self.assertEqual(self.replay(), "reviewed")
-        self.assertEqual(self.count, 6)
+        self.assertEqual(self.count, 11)
         self.assertFalse(records.load(self.root / "0001/decision.json")["accepted"])
         self.assertTrue(records.load(self.root / "0002/decision.json")["accepted"])
 
@@ -121,11 +136,15 @@ class ProofWorker(unittest.TestCase):
     def test_pending_direct_compiler_no_duplicate_work(self):
         self.mode = "missing"
         self.assertEqual(self.replay(), "awaiting-direct")
-        self.assertEqual(self.count, 4)
+        self.assertEqual(self.count, 8)
         self.assertFalse((self.root / "handoff.json").exists())
+        self.mode = "no-seed"
+        self.assertEqual(self.replay(), "awaiting-direct")
+        self.assertEqual(self.count, 9)
         self.mode = ""
         self.assertEqual(self.replay(), "reviewed")
-        self.assertEqual(self.count, 5)
+        self.assertEqual(self.count, 10)
+        self.assertEqual(self.requirements, [5, 5, 6, 6])
 
     def test_changed_review_copy_cannot_advance(self):
         self.mode = "forge"
@@ -134,14 +153,14 @@ class ProofWorker(unittest.TestCase):
         self.assertFalse((self.root / "0001/decision.json").exists())
         self.mode = ""
         self.assertEqual(self.replay(), "reviewed")
-        self.assertEqual(self.count, 5)
+        self.assertEqual(self.count, 10)
 
     def test_deleted_history_is_not_rebuilt(self):
         self.replay()
         (self.root / "0002/decision.json").unlink()
         with self.assertRaises(records.Refused):
             self.replay()
-        self.assertEqual(self.count, 5)
+        self.assertEqual(self.count, 10)
 
     def test_space_and_pause(self):
         with patch.object(fp.fern, "RESERVE", 2**63):
@@ -167,4 +186,55 @@ class ProofWorker(unittest.TestCase):
         (self.root / "0002").rename(self.root / "gone")
         with self.assertRaises(records.Refused):
             self.replay()
-        self.assertEqual(self.count, 5)
+        self.assertEqual(self.count, 10)
+
+
+    def test_self_hosting_rejects_host_only_changes_even_after_positive_review(self):
+        self.mode = "python-only"
+        self.assertEqual(self.replay(), "reviewed")
+        self.assertEqual(self.count, 11)
+        self.assertFalse(records.load(self.root / "0005/decision.json")["accepted"])
+        self.assertTrue(records.load(self.root / "0006/decision.json")["accepted"])
+        self.assertEqual(records.load(self.root / "0006/request.json")["stage"], 4)
+
+    def legacy(self):
+        plan = records.load(self.root / "plan.json")
+        plan.pop("direction")
+        plan["titles"] = list(fp.ORIGINAL)
+        records.save(self.root / "plan.json", plan)
+        return plan
+
+    def test_extend_after_original_work_without_repeating_it(self):
+        def interrupt(work, prompt, session, gate):
+            if prompt.startswith(fp.REVIEW) and self.count == 4:
+                raise providers.Unavailable()
+            return self.invoke(work, prompt, session, gate)
+
+        with self.assertRaises(providers.Unavailable):
+            fp.replay(self.root, interrupt, lambda: None)
+        old = self.legacy()
+        plan = self.root / "0004/request.json"
+        before = plan.read_bytes()
+        fp.extend_plan(self.root)
+        self.assertEqual(records.load(self.root / "plan.v1.json"), old)
+        self.assertEqual(self.replay(), "reviewed")
+        self.assertEqual(plan.read_bytes(), before)
+        self.assertEqual(self.count, 10)
+        self.assertEqual(self.reviews, 10)
+        self.assertEqual(records.load(self.root / "0005/request.json")["direction"], fp.direction_key())
+        records.save(self.root / "plan.v1.json", dict(old, source="changed"))
+        with self.assertRaises(records.Refused):
+            self.replay()
+
+    def test_no_replacement_of_an_issued_handoff(self):
+        self.legacy()
+        records.save(self.root / "0005/request.json", dict(stage=4))
+        with self.assertRaises(records.Refused):
+            fp.extend_plan(self.root)
+        self.assertFalse((self.root / "plan.v1.json").exists())
+
+    def test_changed_direction_fails_closed(self):
+        with patch.object(fp, "DIRECTION", "changed"):
+            with self.assertRaises(records.Refused):
+                self.replay()
+        self.assertEqual(self.count, 0)

@@ -14,8 +14,105 @@ if __name__ == "__main__":
 from orchestrator import builder, fern, host, milestones, projects, providers
 from orchestrator.records import Busy, Paused, Refused, key, load, lock, now, save
 
-TITLES = ("A checked function", "Independent checking", "Calls and effects",
-          "Loops and termination", "Compiler and client handoff")
+ORIGINAL = ("A checked function", "Independent checking", "Calls and effects",
+            "Loops and termination", "Compiler and client handoff")
+PREFIX = len(ORIGINAL) - 1
+HOSTING = (
+    ("Proof kernel in Fern", """
+Implement the proof checker's decision procedure in real Fern source. Exercise
+signed 32-bit comparisons, wrapping arithmetic, ordered branches, satisfiability
+and a concrete counterexample. Independently compare varied unseen obligations
+against an oracle, including sign and overflow boundaries. No host-side decision,
+arithmetic or result oracle may participate in the Fern implementation. This
+first step may use a documented bootstrap to execute Fern and an explicit
+intermediate form. Do not claim raw source replay yet."""),
+    ("Standalone proof checker in Fern", """
+Take untrusted .frule source and certificate bytes as separate inputs. Parse,
+type-check and bind the exact source, assumptions and semantics, reconstruct
+the obligations and verify the answer independently, entirely in Fern. With
+the producer and Python proof modules unavailable, accept new valid programs
+and reject stale, edited, malformed and swapped evidence, including a plausible
+certificate for a false conclusion. No pre-parsed host trees or trusted success
+flags. Report limits and fail closed when exhausted."""),
+    ("Module and loop proofs in Fern", """
+Extend independent Fern replay to the reviewed module, call, effect, invariant
+and termination features. Bind every dependency. Check indirect writes, bad
+caller obligations, false invariants, unreachable targets and wrapping. Preserve
+the distinction between partial correctness, termination, runtime enforcement
+and unresolved work. Recheck earlier examples without any Python checker."""),
+    ("Contract compiler and prover in Fern", """
+Move the remaining contract frontend, type and effect analysis, proof production,
+evidence format, diagnostics and lowering into Fern. Compile, prove and independently
+replay unfamiliar clients through one documented interface without the Python
+implementations. The checker must catch incorrect proof output even if generation
+is faulty. Preserve the contract syntax, nominal units, source locations and repair
+behavior. Identify every remaining bootstrap dependency."""),
+    (ORIGINAL[-1], """
+Deliver the original compiler and client handoff in brief.md, previously step 5.
+Connect the Fern proof tools to the reviewed direct compiler in backend/. Build
+a checked game rule and an unfamiliar edit with source diagnostics. Demonstrate
+actual execution and independent certificate replay. Keep direct code generation
+and complete proof processing in Fern. Preserve legacy clients as controls.
+Record all trust boundaries, missing target runs and reproducible instructions."""),
+    ("Rebuild the entire toolchain in Fern", """
+Deliver a standalone self-hosting distribution from Fern sources, including
+the driver, compiler frontend, prover, independent checker, evidence handling,
+direct backends, linker and runtime support. Starting with the reviewed direct
+seed, build generation one. Remove the seed, old outputs and external language
+tools. In fresh directories use generation one to build two, then two to build
+three. Compare generations two and three byte for byte under identical inputs
+and investigate differences. Test every generation with unfamiliar positive
+and negative contracts, tampered proofs and changed compiler sources. Show
+independent replay still works with the proof producer removed. Rebuild,
+prove and check a changed client for ARM64 macOS, x86-64 Linux and browser
+WebAssembly from each supported development host offline. Inspect actual
+formats, test execution separately and label unrun hardware. Record the
+dependency inventory, deterministic build recipe and integration packet.
+No Python, C, Clang, LLVM, host interpreter, external assembler, linker, solver
+or generator may be required in the self-hosted build, prove or replay path.
+Only documented system interfaces, initial program launch, platform signing
+and target execution environments may remain external. A self-rebuild does
+not prove the machine code correct or the checker sound."""),
+)
+TITLES = ORIGINAL[:PREFIX] + tuple(title for title, _ in HOSTING)
+DIRECTION = """
+The owner approved the new syntax. Preserve significant indentation, rule, given,
+owe, do, the ordered | ... => arms, typed literals and probe. Extend this style.
+This instruction replaces the old schedule from step 5 onward. The entire
+toolchain must become self-hosting. The proof checker is the first priority.
+Implement the assigned change in substantive .fern source under contracts/.
+Historical controls and external test oracles must be separate from the new path.
+Before the final bootstrap, a disclosed seed may compile or interpret Fern.
+No C or Clang in the direct path. Host glue may carry bytes but must never
+interpret contracts, make proof decisions or certify program behavior.
+Report tested behavior, proof scope and trusted dependencies separately.
+"""
+AUDIT = """
+Inspect the changed Fern source and exercise it on unseen inputs in clean copies.
+Check every dependency down to process launches. Exclude external implementations
+of the assigned feature, try a false claim and a subsequent valid repair, and
+demonstrate that modifying the Fern implementation changes the result. A wrapper
+around the old tool, a stub, cached output or an untested claim cannot pass.
+For the final milestone reproduce the two seed-free rebuilds and verify the
+entire toolchain independently. Report precise commands and remaining assumptions.
+"""
+
+
+def assignment(stage, review=False):
+    text = f"\nMilestone {stage + 1}. {TITLES[stage]}.\n"
+    if stage >= PREFIX:
+        text += DIRECTION + "\n".join(f"{i}. {title}" for i, (title, _) in
+                                       enumerate(HOSTING, PREFIX + 1))
+        text += "\nCurrent delivery only.\n" + HOSTING[stage - PREFIX][1]
+        if review:
+            text += AUDIT
+    return text
+
+
+def direction_key():
+    return key([assignment(i, review) for i in range(PREFIX, len(TITLES)) for review in (False, True)])
+
+
 BUILD = """You are the dedicated Fern contracts, proofs and syntax implementer. Read
 docs/WORKFLOW.md and brief.md. Implement the assigned milestone in the product/ copy
 of Fern now. Use product/ for all deliverables including a current worked syntax
@@ -62,14 +159,43 @@ def seed(root, repo):
         shutil.copyfile(repo / "docs" / page, inputs / "docs" / page)
     shutil.copyfile(repo / "evals/language/CONTRACTS.md", inputs / "brief.md")
     save(root / "plan.json", dict(when=now(), source=entry["id"], seed=digest,
-                                  inputs=key(projects.manifest(inputs)), titles=TITLES))
+                                  inputs=key(projects.manifest(inputs)), titles=TITLES,
+                                  direction=direction_key()))
+
+
+def extend_plan(root):
+    """Run under the companion lock. Preserve earlier assignments and their receipts."""
+    plan = load(root / "plan.json")
+    check(plan["titles"] == list(ORIGINAL) and "direction" not in plan
+          and key(projects.manifest(root / "inputs")) == plan["inputs"],
+          "Expected the original five-step plan")
+    check(not (root / "handoff.json").exists(), "Completed handoff needs a separate continuation")
+    for folder in root.iterdir():
+        if folder.name.isdigit():
+            request = load(folder / "request.json")
+            check(0 <= request["stage"] < PREFIX, "Cannot replace an issued handoff")
+    prior = root / "plan.v1.json"
+    check(load(prior, plan) == plan, "Conflicting original plan")
+    if not prior.exists():
+        save(prior, plan)
+    save(root / "plan.json", dict(plan, titles=TITLES, direction=direction_key(), original=key(plan)))
+
+
+def check_plan(root, plan):
+    check(plan["titles"] == list(TITLES) and plan.get("direction") == direction_key()
+          and key(projects.manifest(root / "inputs")) == plan["inputs"], "Changed brief or workflow")
+    if "original" in plan or (root / "plan.v1.json").exists():
+        old = load(root / "plan.v1.json")
+        check(old and old["titles"] == list(ORIGINAL) and
+              plan == dict(old, titles=list(TITLES), direction=direction_key(), original=key(old)),
+              "Changed original plan")
 
 
 def build(folder, source, stage, session, findings, invoke, gate):
     work = projects.workspace(folder / "builder", folder / "inputs", source)
     rel = str(work.relative_to(folder))
     save(folder / "phase.json", dict(role="build", when=now(), directory=rel))
-    prompt = BUILD + f"\nMilestone {stage + 1}. {TITLES[stage]}.\n"
+    prompt = BUILD + assignment(stage)
     if (folder / "backend").exists():
         projects.copy_tree(folder / "backend", work / "backend")
         prompt += BRIDGE
@@ -116,13 +242,13 @@ backend. Include integration instructions, exact source dependencies and a repea
 """
 
 
-def direct():
+def direct(minimum):
     """Only use snapshots that passed their assigned direct milestone."""
     main = load(host.HOME / "state.json")
     history = fern.read(host.HOME, main)["history"]
     for n in range(len(history), 0, -1):
         item = fern.checked(host.HOME, history[n-1], n)
-        if item["completed_steps"] < main["fern"]["direct_start"]:
+        if item["completed_steps"] < main["fern"]["direct_start"] + minimum - 1:
             break
         if not item["pending_step"] and item["result"]["quality"] == "PASS":
             source = host.HOME / "projects" / item["id"]
@@ -139,7 +265,7 @@ def verified(folder, built, baseline, stage, invoke, gate, seen):
     if not replies:
         work = projects.workspace(folder / "reviewer", inputs, folder / built["snapshot"])
         projects.copy_tree(baseline["path"], work / "baseline")
-        prompt = REVIEW + f"\nMilestone {stage + 1}. {TITLES[stage]}.\n"
+        prompt = REVIEW + assignment(stage, review=True)
         if (folder / "backend").exists():
             projects.copy_tree(folder / "backend", work / "backend")
             prompt += BRIDGE
@@ -178,8 +304,7 @@ def replay(root, invoke=builder.invoke, gate=guard, backend=direct):
     """Resume work in order. A completed milestone needs a sealed, independently tested build."""
     gate()
     plan = load(root / "plan.json")
-    check(plan["titles"] == list(TITLES) and key(projects.manifest(root / "inputs")) == plan["inputs"],
-          "Changed brief or workflow")
+    check_plan(root, plan)
     stage, serial = 0, 0
     previous = session = findings = None
     reviewers = set()
@@ -191,15 +316,20 @@ def replay(root, invoke=builder.invoke, gate=guard, backend=direct):
         folder = root / f"{serial:04d}"
         check(key(projects.manifest(source)) == digest, "Changed starting files")
         request = dict(stage=stage, source=digest, previous=previous)
-        final = stage == len(TITLES)-1
+        if stage >= PREFIX:
+            request["direction"] = plan["direction"]
+        # Direct step 5 supports full programs. Step 6 can rebuild the compiler.
+        minimum = {len(TITLES)-2: 5, len(TITLES)-1: 6}.get(stage)
         if not folder.exists():
             check(not any(p.name.isdigit() and int(p.name) > serial for p in root.iterdir()),
                   "Missing assignment history")
             check(not (root / "handoff.json").exists(), "Incomplete history")
             if shutil.disk_usage(root).free < fern.RESERVE:
                 return "space"
-            ref = backend() if final else None
-            if final and not ref:
+            ref = backend(minimum) if minimum else None
+            if minimum and not ref:
+                save(root / "current.json", dict(attempt=serial, title=TITLES[stage],
+                                                  waiting_for_direct=minimum, when=now()))
                 return "awaiting-direct"
             with tempfile.TemporaryDirectory(dir=root) as tmp:
                 pending = Path(tmp) / "pending"
@@ -212,11 +342,11 @@ def replay(root, invoke=builder.invoke, gate=guard, backend=direct):
                     request["backend"] = expected
                 save(pending / "request.json", request)
                 pending.rename(folder)
-        if final:
+        if minimum:
             request["backend"] = key(projects.manifest(folder / "backend"))
         check(load(folder / "request.json") == request and
               key(projects.manifest(folder / "inputs")) == plan["inputs"] and
-              (folder / "backend").exists() == final, "Assignment changed")
+              (folder / "backend").exists() == bool(minimum), "Assignment changed")
         decision = load(folder / "decision.json")
         if decision is None:
             check(not (root / f"{serial+1:04d}").exists() and not (root / "handoff.json").exists(),
@@ -255,8 +385,13 @@ def replay(root, invoke=builder.invoke, gate=guard, backend=direct):
         sample = "contracts/EXAMPLE.md"
         original = projects.manifest(baseline["path"])
         check(key(original) == baseline["digest"], "Changed accepted baseline")
+        if stage >= PREFIX:
+            implementation = {p: data for p, data in files.items()
+                              if p.startswith("contracts/") and p.endswith(".fern")}
+        else:
+            implementation = files
         if (sample not in files or not (snapshot / sample).read_bytes().strip()
-                or not milestones.source_delta(original, files)):
+                or not milestones.source_delta(original, implementation)):
             passed = False
             findings += "\nInclude the current contracts/EXAMPLE.md and a substantive implementation change."
         receipt = dict(request=key(request), submission=key(built), retro=key(retro),
@@ -272,7 +407,7 @@ def replay(root, invoke=builder.invoke, gate=guard, backend=direct):
             stage += 1
             findings = None
     handoff = dict(chain=previous, stages=len(TITLES), snapshot=str(source.relative_to(root)),
-                   digest=digest, direct=request["backend"], seed=plan["source"])
+                   digest=digest, direct=request["backend"], seed=plan["source"], direction=plan["direction"])
     check(load(root / "handoff.json", handoff) == handoff, "Changed handoff")
     if not (root / "handoff.json").exists():
         gate()
@@ -298,7 +433,9 @@ def run(root):
                 if (root / "handoff.json").exists():
                     # After successful validation the periodic wake only checks the final
                     # artifact. A lost terminal heartbeat requires a full offline replay.
+                    check_plan(root, load(root / "plan.json"))
                     handoff = load(root / "handoff.json")
+                    check(handoff.get("direction") == direction_key(), "Stale toolchain handoff")
                     last_beat = load(root / "heartbeat.json", {})
                     if last_beat.get("result") == "reviewed" and last_beat.get("seal") == key(handoff):
                         guard()

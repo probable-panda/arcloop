@@ -1,6 +1,6 @@
 # Dedicated Fern contracts worker
 
-The [assignment](../evals/language/CONTRACTS.md) has five stages. The [companion](fern_proofs.py) runs on the owner Mac in parallel with the [direct backend](../evals/language/DIRECT.md) and the main ArcLoop queue. It receives a private snapshot of an accepted compiler, the brief and nine workflow files. It has no Git, Pages or compiler promotion step. Leave the existing queues, saved builds and game kit intact.
+The first four stages of the [original assignment](../evals/language/CONTRACTS.md) lead into the [self-hosting continuation](../evals/language/SELF_HOSTING.md) for ten stages in all. The [companion](fern_proofs.py) runs on the owner Mac in parallel with the [direct backend](../evals/language/DIRECT.md) and the main ArcLoop queue. It receives a private snapshot of an accepted compiler, the brief and nine workflow files. It has no Git, Pages or compiler promotion step. Leave the existing queues, saved builds and game kit intact.
 
 ## Follow the work
 
@@ -14,13 +14,20 @@ from pathlib import Path
 import json, sys
 root = Path(sys.argv[1])
 i = json.loads((root / 'current.json').read_text())['attempt']
-print((root / f'{i:04d}/phase.json').read_text())
+phase = root / f'{i:04d}/phase.json'
+print(phase.read_text() if phase.exists() else "Waiting for the next assignment")
 PY
 ```
 
 The first workspace ran on the project volume. The login service could not open its lock on that volume. It resumed a checked copy on the Mac's internal drive from the first builder's retrospective. The separate archive on the project volume is historical. This worker waits before a new attempt when the workspace drive has less than 5 GiB free.
 
 A passing stage needs changed implementation files, a worked example, the builder's same-session retrospective, a fresh reviewer who ran commands, passing quality and correctness, and all five review checks. Failed revisions go back to the same builder. Reviewers compare repairs to the last accepted version. Provider interruptions retry the unfinished role. An incomplete or changed sealed record fails closed. A final handoff records the reviewed compiler path, digest, direct reference and decision chain. Validate the combined toolchain separately before promoting a game kit.
+
+## Continuing the five-stage pilot
+
+The migration keeps the issued assignments, private snapshots, session and original inputs intact. At an idle role boundary with the worker locked, `extend_plan` archives the original plan in `plan.v1.json` and pins the new directions for the builder and reviewer. It refuses to replace an already issued handoff. Fresh seeds use the new plan directly. Jobs from step five onward require a changed Fern implementation under `contracts/`. A Python helper, a test fixture or a demonstration by itself cannot advance them.
+
+Steps five through eight can use the seed without waiting for native backend work. The final two steps require accepted direct milestones five and six respectively. `awaiting-direct` records that dependency in `current.json` and retries without rerunning completed work. Keep the original compiler kit in service until combined integration is reviewed.
 
 ## Operations
 
