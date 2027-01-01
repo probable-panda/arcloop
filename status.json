@@ -1,11 +1,16 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2026-12-31T23:48:30Z"
   },
-  "waiting": "Paused",
+  "upcoming": {
+    "name": "Crate puzzles · Fern",
+    "task": "First build"
+  },
+  "waiting": null,
   "repairs": [
     {
       "name": "Brass Meridian"
@@ -29,11 +34,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 50",
-    "phase": "Independent review",
-    "completed": 54,
+    "task": "Fern improvement 51",
+    "phase": "Building",
+    "completed": 55,
     "verified": 4,
-    "reports": 0
+    "reports": 1
   },
-  "checked": "2027-01-01T00:02:54Z"
+  "checked": "2027-01-01T00:14:53Z"
 }
