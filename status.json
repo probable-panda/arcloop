@@ -3,7 +3,7 @@
   "current": {
     "name": "Fern",
     "task": "Journal report",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2027-01-01T14:23:17Z"
   },
   "upcoming": {
@@ -43,11 +43,11 @@
     }
   ],
   "fern": {
-    "task": "Direct ARM64 from Fern",
-    "phase": "Awaiting worker update",
-    "completed": 99,
+    "task": "Direct x86-64 from Fern",
+    "phase": "Building",
+    "completed": 100,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T16:20:43Z"
+  "checked": "2027-01-01T16:21:03Z"
 }
