@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-01T20:07:42Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Camber Span",
     "task": "Revisit"
@@ -50,5 +45,5 @@
     "verified": 4,
     "reports": 3
   },
-  "checked": "2027-01-01T20:07:53Z"
+  "checked": "2027-01-01T20:09:58Z"
 }
