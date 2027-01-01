@@ -3,7 +3,7 @@
   "current": {
     "name": "Camber Span",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Independent review",
     "started": "2027-01-01T06:21:00Z",
     "builder": "GPT-6.2 Sol"
   },
@@ -44,11 +44,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 65",
-    "phase": "Independent review",
-    "completed": 69,
+    "task": "Fern improvement 66",
+    "phase": "Building",
+    "completed": 70,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T06:21:02Z"
+  "checked": "2027-01-01T06:24:37Z"
 }
