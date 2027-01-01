@@ -1,14 +1,15 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-01T22:55:20Z"
+    "name": "Brass Meridian",
+    "task": "Improve a measured limitation",
+    "phase": "Building",
+    "started": "2027-01-01T23:30:45Z",
+    "builder": "Gemini 4 Neon High"
   },
   "upcoming": {
-    "name": "Brass Meridian",
-    "task": "Improve a measured limitation"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -17,10 +18,6 @@
     },
     {
       "name": "Night Shift · Fern"
-    },
-    {
-      "name": "Brass Meridian",
-      "post": "loop-20270101t215609z-p364"
     }
   ],
   "pending": [
@@ -49,7 +46,7 @@
     "phase": "Building",
     "completed": 104,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2027-01-01T23:27:04Z"
+  "checked": "2027-01-01T23:30:55Z"
 }
