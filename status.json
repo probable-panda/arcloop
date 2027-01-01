@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2027-01-01T14:23:17Z"
+  },
   "upcoming": {
     "name": "Compare drafts · macOS",
     "task": "Revisit"
@@ -44,5 +49,5 @@
     "verified": 4,
     "reports": 5
   },
-  "checked": "2027-01-01T16:11:47Z"
+  "checked": "2027-01-01T16:14:08Z"
 }
