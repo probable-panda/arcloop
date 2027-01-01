@@ -4,7 +4,8 @@
     "name": "Crate puzzles · Fern",
     "task": "Repair",
     "phase": "Building",
-    "started": "2027-01-01T11:13:38Z"
+    "started": "2027-01-01T11:13:38Z",
+    "builder": "Gemini 4 Neon XHigh"
   },
   "upcoming": {
     "name": "Platformer + Inventory",
@@ -47,5 +48,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T11:13:41Z"
+  "checked": "2027-01-01T11:13:59Z"
 }
