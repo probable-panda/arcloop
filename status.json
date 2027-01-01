@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-01T20:26:04Z"
+    "name": "Cargo recovery + Inventory",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-01T21:30:32Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Inventory",
-    "task": "Workflow trial"
+    "name": "Brass Meridian",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -48,7 +48,7 @@
     "phase": "Building",
     "completed": 104,
     "verified": 4,
-    "reports": 4
+    "reports": 3
   },
-  "checked": "2027-01-01T21:28:04Z"
+  "checked": "2027-01-01T21:30:38Z"
 }
