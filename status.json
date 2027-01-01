@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2027-01-01T14:39:15Z"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-01T16:36:24Z"
   },
   "upcoming": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial"
+    "name": "Crate puzzles · Fern",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,7 @@
     "phase": "Independent review",
     "completed": 100,
     "verified": 4,
-    "reports": 5
+    "reports": 4
   },
-  "checked": "2027-01-01T16:35:50Z"
+  "checked": "2027-01-01T16:36:38Z"
 }
