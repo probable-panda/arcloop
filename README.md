@@ -4,6 +4,8 @@ ArcLoop is a portable set of workflows for agents that build and maintain softwa
 
 Follow the [dev log](https://probable-panda.github.io/arcloop/) or subscribe to the [RSS feed](https://probable-panda.github.io/arcloop/feed.xml). When coordinating work in this repository, [write a journal entry](journal/README.md) at meaningful milestones. Keep publication on the coordinator side of an evaluation.
 
+**Starting in T3 or on another machine?** Use the [cross-machine handoff](handoffs/T3.md) for a starter prompt, live queue checks, Fern context and how to return results to the coordinator.
+
 ## Give an agent a goal
 
 Open [Start a project](https://probable-panda.github.io/arcloop/start/) to copy a prompt for an existing brief or your own design document. Paste it into a fresh project in any agent or orchestrator that can read the two links.

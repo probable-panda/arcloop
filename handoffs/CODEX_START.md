@@ -1,5 +1,7 @@
 # Start here on Milk
 
+**Historical setup record.** For current coordination, use the [T3 and cross-machine handoff](T3.md). The public repository and the Mac service are already established.
+
 The [initial setup](COLD_START.md) is complete. Start with the [portable workflow](../docs/WORKFLOW.md) and [evaluation catalog](../evals/README.md). The [pilot results](../evals/pong/PILOT_001.md), [experiment design](../evals/EXPERIMENT_001.md) and [Pong export instructions](../evals/pong/WORKSPACE.md) cover the first game. Keep the pilot separate from comparative runs.
 
 ## Original cloud handoff

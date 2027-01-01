@@ -1,5 +1,7 @@
 # Cold-start review — 2026-12-27
 
+**Historical setup record.** For current coordination, use the [T3 and cross-machine handoff](T3.md). The public repository and the Mac service are already established.
+
 This records the initial pickup. The [first pilot](../evals/pong/PILOT_001.md) supersedes the setup status and next action below.
 
 Downloaded package: `~/Downloads/arcloop-milk-handoff`, matching the initial local documents byte for byte (excluding Finder metadata and Git). Read all handoff, methodology, experiment and eight game brief documents. GitHub verified `probable-panda/arcloop` exists, PRIVATE, empty; local origin matches. No old repository was modified. Initial sandbox network request failed; approved network access verified the target.

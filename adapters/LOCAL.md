@@ -40,6 +40,8 @@ Use the same model and tool restrictions for the follow-up. Verify the returned 
 
 ## T3 Code on a local host
 
+Read the [cross-machine handoff](../handoffs/T3.md) before choosing a task.
+
 Use a fresh project rooted at the exported project directory for each measured builder. T3's ArcLoop project is for work on the method itself. Scope the builder's file access to the project directory and record any limitations. Keep model choice separate from stack choice and hold provider, model and settings constant within a methodology comparison.
 
 The [T3 CLI](https://t3.codes/docs/outside-agents) can register the project directory with `t3 project add` and start a new thread with `t3 thread start`. Specify the provider, model and options, use `--local` in the exported directory and pass the exact prompt on stdin. Save the thread ID and usage evidence outside the project. Check provider memory and globally installed skills before treating a thread as isolated. A new thread does not guarantee an empty provider profile.
