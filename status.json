@@ -3,7 +3,7 @@
   "current": {
     "name": "Crate puzzles · Fern",
     "task": "Improve a measured limitation",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2027-01-01T19:32:50Z",
     "builder": "Gemini 4 Neon XHigh"
   },
@@ -47,5 +47,5 @@
     "verified": 4,
     "reports": 5
   },
-  "checked": "2027-01-01T19:42:20Z"
+  "checked": "2027-01-01T19:42:39Z"
 }
