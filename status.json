@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2027-01-01T20:11:06Z"
+  },
   "upcoming": {
     "name": "Frame-by-frame animation · iPad",
     "task": "Revisit"
@@ -45,5 +50,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T21:12:23Z"
+  "checked": "2027-01-01T21:14:57Z"
 }
