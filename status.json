@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-01T18:43:25Z"
+    "name": "Echo Vault · Fern",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-01T19:58:55Z",
+    "builder": "GPT-6.1 Terra"
   },
   "upcoming": {
-    "name": "Echo Vault · Fern",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Echo Vault · Fern"
-    },
     {
       "name": "Camber Span"
     },
@@ -48,7 +46,7 @@
     "phase": "Building",
     "completed": 104,
     "verified": 4,
-    "reports": 5
+    "reports": 4
   },
-  "checked": "2027-01-01T19:56:53Z"
+  "checked": "2027-01-01T19:58:59Z"
 }
