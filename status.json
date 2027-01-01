@@ -3,7 +3,7 @@
   "current": {
     "name": "Camber Span",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2027-01-01T12:38:21Z",
     "builder": "GPT-6.2 Sol"
   },
@@ -47,5 +47,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T12:38:23Z"
+  "checked": "2027-01-01T12:41:14Z"
 }
