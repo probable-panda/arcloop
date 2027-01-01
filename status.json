@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2027-01-01T20:14:47Z",
-    "builder": "GPT-6.2 Sol"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial"
@@ -39,6 +33,9 @@
     {
       "name": "Crate puzzles · Fern",
       "post": "loop-20270101t193249z-p358"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "fern": {
@@ -48,5 +45,5 @@
     "verified": 4,
     "reports": 3
   },
-  "checked": "2027-01-01T20:19:12Z"
+  "checked": "2027-01-01T20:20:30Z"
 }
