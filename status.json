@@ -43,11 +43,11 @@
     }
   ],
   "fern": {
-    "task": "Direct WebAssembly from Fern",
-    "phase": "Awaiting worker update",
-    "completed": 98,
+    "task": "Direct ARM64 from Fern",
+    "phase": "Building",
+    "completed": 99,
     "verified": 4,
-    "reports": 4
+    "reports": 5
   },
-  "checked": "2027-01-01T15:58:26Z"
+  "checked": "2027-01-01T15:59:30Z"
 }
