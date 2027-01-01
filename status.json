@@ -3,7 +3,7 @@
   "current": {
     "name": "Fern",
     "task": "Journal report",
-    "phase": "Preparing report",
+    "phase": "Checking publication",
     "started": "2027-01-01T05:00:14Z"
   },
   "upcoming": {
@@ -52,5 +52,5 @@
     "verified": 4,
     "reports": 6
   },
-  "checked": "2027-01-01T06:43:56Z"
+  "checked": "2027-01-01T06:46:00Z"
 }
