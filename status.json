@@ -1,13 +1,13 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-01T18:04:22Z"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-01T19:09:39Z"
   },
   "upcoming": {
-    "name": "Offline sync + Platformer",
+    "name": "Workflow comparison",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -44,7 +44,7 @@
     "phase": "Independent review",
     "completed": 104,
     "verified": 4,
-    "reports": 4
+    "reports": 3
   },
-  "checked": "2027-01-01T19:07:42Z"
+  "checked": "2027-01-01T19:09:48Z"
 }
