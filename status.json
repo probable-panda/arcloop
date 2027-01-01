@@ -7,8 +7,8 @@
     "started": "2027-01-01T18:17:00Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Crate puzzles · Fern",
+    "task": "Resume build"
   },
   "waiting": null,
   "repairs": [
@@ -46,5 +46,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T19:17:22Z"
+  "checked": "2027-01-01T19:17:56Z"
 }
