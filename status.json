@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-01T18:30:03Z"
+    "name": "Platformer + Recording publisher",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-01T19:51:52Z"
   },
   "upcoming": {
-    "name": "Platformer + Recording publisher",
-    "task": "Workflow trial"
+    "name": "Echo Vault · Fern",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -48,7 +48,7 @@
     "phase": "Independent review",
     "completed": 104,
     "verified": 4,
-    "reports": 5
+    "reports": 4
   },
-  "checked": "2027-01-01T19:49:21Z"
+  "checked": "2027-01-01T19:51:55Z"
 }
