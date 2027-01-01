@@ -43,11 +43,11 @@
     }
   ],
   "fern": {
-    "task": "Fern improvement 93",
-    "phase": "Awaiting worker update",
-    "completed": 97,
+    "task": "Fern improvement 94",
+    "phase": "Preparing next build",
+    "completed": 98,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T15:34:37Z"
+  "checked": "2027-01-01T15:34:57Z"
 }
