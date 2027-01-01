@@ -3,7 +3,7 @@
   "current": {
     "name": "Fern",
     "task": "Journal report",
-    "phase": "Publishing",
+    "phase": "Checking publication",
     "started": "2027-01-01T12:03:28Z"
   },
   "upcoming": {
@@ -43,11 +43,11 @@
     }
   ],
   "fern": {
-    "task": "Feedback from Night Shift · Fern",
-    "phase": "Independent review",
-    "completed": 91,
+    "task": "Fern improvement 88",
+    "phase": "Building",
+    "completed": 92,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T13:48:40Z"
+  "checked": "2027-01-01T13:48:59Z"
 }
