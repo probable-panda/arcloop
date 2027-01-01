@@ -40,11 +40,11 @@
     }
   ],
   "fern": {
-    "task": "Feedback from Crate puzzles · Fern",
-    "phase": "Independent review",
-    "completed": 72,
+    "task": "Fern improvement 69",
+    "phase": "Building",
+    "completed": 73,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T07:15:14Z"
+  "checked": "2027-01-01T07:15:32Z"
 }
