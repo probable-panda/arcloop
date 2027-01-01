@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Crate puzzles · Fern",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2027-01-01T06:47:03Z",
-    "builder": "Gemini 4 Neon XHigh"
-  },
+  "current": null,
   "upcoming": {
     "name": "Cargo recovery + Inventory",
     "task": "Workflow trial"
@@ -23,6 +17,9 @@
     },
     {
       "name": "Brass Meridian"
+    },
+    {
+      "name": "Crate puzzles · Fern"
     }
   ],
   "pending": [
@@ -49,5 +46,5 @@
     "verified": 4,
     "reports": 5
   },
-  "checked": "2027-01-01T06:54:42Z"
+  "checked": "2027-01-01T06:57:47Z"
 }
