@@ -1,15 +1,18 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Brass Meridian",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-01T14:21:19Z",
+    "builder": "Gemini 4 Neon High"
+  },
+  "upcoming": {
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Brass Meridian"
-    },
     {
       "name": "Crate puzzles · Fern"
     },
@@ -44,5 +47,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T14:21:17Z"
+  "checked": "2027-01-01T14:21:37Z"
 }
