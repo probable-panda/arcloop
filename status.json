@@ -1,14 +1,15 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2027-01-01T10:54:55Z"
+    "name": "Camber Span",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-01T12:38:21Z",
+    "builder": "GPT-6.2 Sol"
   },
   "upcoming": {
-    "name": "Camber Span",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -27,10 +28,6 @@
   ],
   "pending": [
     {
-      "name": "Camber Span",
-      "post": "loop-20270101t073355z-p340"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -48,7 +45,7 @@
     "phase": "Independent review",
     "completed": 87,
     "verified": 4,
-    "reports": 5
+    "reports": 4
   },
-  "checked": "2027-01-01T12:37:34Z"
+  "checked": "2027-01-01T12:38:23Z"
 }
