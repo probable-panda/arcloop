@@ -3,7 +3,7 @@
   "current": {
     "name": "Compare drafts · macOS",
     "task": "Repair",
-    "phase": "Retrospective",
+    "phase": "Independent review",
     "started": "2027-01-01T10:45:50Z"
   },
   "upcoming": {
@@ -47,5 +47,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T10:49:35Z"
+  "checked": "2027-01-01T10:49:55Z"
 }
