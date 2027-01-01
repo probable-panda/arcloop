@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Brass Meridian",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2027-01-01T03:23:47Z",
-    "builder": "Gemini 4 Neon High"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -27,6 +21,9 @@
     {
       "name": "Night Shift · Fern",
       "post": "loop-20270101t013008z-p331"
+    },
+    {
+      "name": "Brass Meridian"
     }
   ],
   "pending": [
@@ -50,5 +47,5 @@
     "verified": 4,
     "reports": 7
   },
-  "checked": "2027-01-01T03:29:31Z"
+  "checked": "2027-01-01T03:30:35Z"
 }
