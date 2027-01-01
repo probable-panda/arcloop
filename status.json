@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2027-01-01T11:47:14Z"
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-01T13:31:06Z"
   },
   "upcoming": {
-    "name": "Room reservations + Platformer",
-    "task": "Workflow trial"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -47,7 +47,7 @@
     "phase": "Independent review",
     "completed": 90,
     "verified": 4,
-    "reports": 5
+    "reports": 4
   },
-  "checked": "2027-01-01T13:30:08Z"
+  "checked": "2027-01-01T13:31:11Z"
 }
