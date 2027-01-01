@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Checking publication",
-    "started": "2027-01-01T06:59:46Z"
+    "name": "Frame-by-frame animation · iPad",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-01T08:37:14Z"
   },
   "upcoming": {
-    "name": "Frame-by-frame animation · iPad",
-    "task": "Revisit"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -26,9 +26,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Frame-by-frame animation · iPad"
-    },
     {
       "name": "Field inspection · mobile"
     },
@@ -48,7 +45,7 @@
     "phase": "Building",
     "completed": 76,
     "verified": 4,
-    "reports": 6
+    "reports": 5
   },
-  "checked": "2027-01-01T08:37:02Z"
+  "checked": "2027-01-01T08:37:20Z"
 }
