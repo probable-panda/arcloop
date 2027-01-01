@@ -1,15 +1,18 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Night Shift · Fern",
-    "task": "Revisit"
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-01T13:09:56Z",
+    "builder": "Gemini 4 Neon XHigh"
+  },
+  "upcoming": {
+    "name": "Room reservations + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Night Shift · Fern"
-    },
     {
       "name": "Brass Meridian"
     },
@@ -44,5 +47,5 @@
     "verified": 4,
     "reports": 4
   },
-  "checked": "2027-01-01T13:09:54Z"
+  "checked": "2027-01-01T13:10:17Z"
 }
