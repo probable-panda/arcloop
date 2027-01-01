@@ -1,0 +1,15 @@
+def delta(a:ms,b:ms)->ms:
+    return b-a
+
+def duration(a,b):
+    return raw(delta(sample(a),sample(b)))
+
+def restore(version,room,flags,check):
+    if version!=1 or room<0 or room>99 or flags<0 or flags>3 or check!=0:
+        return -1
+    return room*10+flags
+
+def sentry(alert,seen,power,crouch):
+    if seen:
+        return 3
+    return 0

@@ -33,6 +33,15 @@ class Page(HTMLParser):
 
 
 class JournalTests(unittest.TestCase):
+    def test_comparison_table(self):
+        html = build.body(dict(blocks=['| Language | Time |\n| --- | --- |\n| <A> | 2 & 3 |']))
+        self.assertIn('<th scope="row">&lt;A&gt;</th><td>2 &amp; 3</td>', html)
+        self.assertIn('<th scope="col">Language</th>', html)
+        for broken in ('| A | B |', '| A | B |\n| --- | --- |\n| 1 |',
+                       '| A | B |\n| - | - |\n| 1 | 2 |'):
+            with self.assertRaises(ValueError):
+                build.body(dict(blocks=[broken]))
+
     def test_model_roles_share_the_filter(self):
         for project, role in [("Agent proposals", "Brief &amp; review"), ("Product builds", "Builder")]:
             tags = dict(project=["ArcLoop", project, "Demo"], model=["Claude Opus 5.6"])

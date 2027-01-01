@@ -165,3 +165,14 @@ blockquote { border-left: 5px solid #96c563; padding-left: 24px; margin: 30px 0;
   #refresh[aria-busy=true] svg { animation: check 1.1s linear infinite; }
   @keyframes check { to { transform: rotate(360deg); } }
 }
+
+.measurements { overflow-x: auto; margin: 1.5em 0 2em; }
+.measurements table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.measurements th, .measurements td { padding: .55em .65em; border-bottom: 1px solid var(--line); text-align: right; }
+.measurements th:first-child { text-align: left; }
+.measurements thead { background: var(--ink); color: var(--paper); font-size: .91rem; }
+.measurements td { white-space: nowrap; }
+@media(max-width:600px) {
+  .measurements table, .measurements thead { font-size: .8rem; }
+  .measurements th, .measurements td { padding: .45em; }
+}

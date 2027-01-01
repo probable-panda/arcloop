@@ -45,6 +45,9 @@ def coverage(state):
         steps = [] if name in projects.PREVIOUS else list(milestones.series(name))
         if state.get("fern") and name == start.LANGUAGE_ID:
             steps.extend([milestones.followup(6), milestones.followup(7)])
+            if state["fern"].get("direct_start"):
+                from . import backends
+                steps.extend(backends.STAGES)
         result[projects.label(state, name)] = dict(scope=scope, milestones=[list(pair) for pair in steps])
     return result
 

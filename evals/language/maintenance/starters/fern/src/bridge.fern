@@ -1,0 +1,11 @@
+def game(op,a,b,c,d):
+    if op==1:
+        return duration(a,b)
+    if op==2:
+        return restore(a,b,c,d)
+    if op==3:
+        return sentry(a,b,c,d)
+    return -1
+
+def main():
+    return 0

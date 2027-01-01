@@ -96,6 +96,12 @@ def validate_step(c, plan):
         if plan.get("dedicated"):
             if (c["name"] != start.LANGUAGE_ID or not re.fullmatch(r"[0-9]{8}t[0-9]{6}z-f[1-9][0-9]*", c["id"])):
                 raise Refused("Invalid dedicated project")
+            if "direct_start" in step:
+                from . import backends
+                if (step != backends.goal(step["number"], step["direct_start"])
+                        or plan.get("feedback")):
+                    raise Refused("Changed direct compiler assignment")
+                return step
             title, goal = milestones.followup(step["number"])
         elif step["number"] <= len(milestones.series(c["name"])):
             title, goal = milestones.series(c["name"])[step["number"] - 1]
@@ -558,7 +564,7 @@ def progress(root, chain, c):
             if not previous or step["number"] != completed + 1:
                 raise Refused("Out of sequence milestone")
             baseline = baseline or previous
-            passed = earned(review, dict(baseline, verified=required), current["path"], current["digest"])
+            passed = earned(review, dict(baseline, verified=required), current["path"], current["digest"], step)
             if plan.get("compiler") and not fern_games.has_source(current["path"]):
                 passed = False
             if result.get("advanced") is not passed or result.get("milestone") != review["milestone"]:
@@ -574,10 +580,14 @@ def progress(root, chain, c):
     return dict(completed=completed, baseline=dict(baseline or previous, verified=sorted(required)))
 
 
-def earned(review, baseline, snapshot, digest):
+def earned(review, baseline, snapshot, digest, step):
     before, after = manifest(baseline["path"]), manifest(snapshot)
     if key(before) != baseline["digest"] or key(after) != digest:
         raise Refused("Changed milestone evidence")
+    if "direct_start" in step:
+        from . import backends
+        if not backends.changed(before, after):
+            return False
     return milestones.earns(review, baseline["verified"], before, after)
 
 
@@ -853,7 +863,7 @@ def reconcile(root, c, legacy=None, *, captures=None):
                   files=built["files"], checks=review["succeeded"], verified=review["verified"],
                   correctness=review["correctness"], quality=review["quality"])
     if step:
-        advanced = earned(review, baseline, snapshot, built["digest"])
+        advanced = earned(review, baseline, snapshot, built["digest"], step)
         result.update(milestone=review["milestone"], advanced=advanced)
         if not advanced and result["decision"] == "verified":
             result["decision"] = "repair"

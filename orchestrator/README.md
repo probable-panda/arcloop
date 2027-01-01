@@ -36,6 +36,12 @@ The main coordinator skips Fern in ordinary scheduling. It imports reviewed repo
 
 Pause, resume and unload apply to both jobs. Subsequent upgrades retain the separate worker and require both writer locks. If registration was interrupted after the upgrade, `resume` checks the installed policy and starts the approved companion service. No provider credentials, model access or adoption permissions change.
 
+### Direct code generation
+
+This upgrade assigns the dedicated Fern agent a [seven-stage backend project](../evals/language/DIRECT.md). The worker pins its first step once from the latest sealed decision, taking account of an assigned or pending legacy step. The publisher can be several reviews behind. Each direct plan pins its start, goal and shared instruction digest. Retain the original plan version for retries and historical replay.
+
+The main queue keeps working. Game reports wait in their existing inbox during the seven steps and become eligible again afterward. The game kit stays on the previous interface during development. Watch the Fern task in the live panel or use the status command. A queued stage does not imply a working target.
+
 ### Games built with Fern
 
 Once the native compiler milestone has passed and its report has been imported, run `python3 -B -m orchestrator.control upgrade --fern-games` on a reviewed checkout. This adds three separate editions to the regular queue in order. Crate puzzles exercise undo and reset. Echo Vault exercises world state and saves. Night Shift exercises interacting systems. The original open-stack builds, their histories and the five checks for each game stay intact.

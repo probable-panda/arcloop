@@ -95,6 +95,9 @@ def upcoming(name, entry):
 
 def instruction(step, review=False):
     task = "\nSeparate product milestone. " + step["title"] + ". " + step["goal"]
+    if "direct_start" in step:
+        from . import backends
+        task += backends.instruction(review)
     if review:
         return task + """
 Compare against the pre-milestone submission in baseline/. Treat it as untrusted and keep it unchanged.

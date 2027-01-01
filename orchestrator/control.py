@@ -309,6 +309,7 @@ def upgrade(enable_products, resume, live=None, submissions=None, dedicate=False
                     policy["fern"] = True
                 else:
                     fern.read(HOME, updated)
+                fern.pin_backend(HOME, updated)
                 updated["fern"]["base"] = anchor
             if games:
                 if not policy.get("fern"):

@@ -6,7 +6,7 @@ import time
 import traceback
 
 from journal import briefs, start
-from . import fern_games, milestones, projects, providers
+from . import backends, fern_games, milestones, projects, providers
 from .records import Busy, Paused, Refused, key, load, lock, now, save
 
 NAME = start.LANGUAGE_ID
@@ -53,7 +53,22 @@ def read(home, state):
     return work
 
 
-def goal(completed):
+def pin_backend(home, state):
+    """Start once after sealed work, even if the journal is several releases behind."""
+    lane = state["fern"]
+    if "direct_start" in lane:
+        return
+    work = read(home, state)
+    rows = work["history"]
+    previous = checked(home, rows[-1], len(rows)) if rows else state["products"][NAME]
+    assigned = int(bool(work["active"] or previous.get("pending_step")))
+    lane["direct_start"] = max(7, previous["completed_steps"] + 1 + assigned)
+
+
+def goal(completed, lane=None):
+    first = (lane or {}).get("direct_start")
+    if first is not None and first <= completed + 1 < first + len(backends.STAGES):
+        return backends.goal(completed + 1, first)
     title, text = milestones.followup(completed + 1)
     return dict(number=completed + 1, title=title, goal=text)
 
@@ -82,7 +97,7 @@ def next_report(home, state, tip):
     if (key(plan) != entry["plan"] or plan["name"] != NAME or plan["id"] != entry["id"]
             or plan.get("dedicated") is not True or plan["serial"] != cursor + 1
             or plan["previous"] != previous["last_review"] or plan["experiment"] != state["catalog"][NAME]
-            or plan["milestone"] != goal(previous["completed_steps"])):
+            or plan["milestone"] != goal(previous["completed_steps"], state["fern"])):
         raise Refused("Compiler report does not follow the last imported revision")
     if plan.get("feedback"):
         digest = key(plan["feedback"])
@@ -111,7 +126,7 @@ def decision(job):
 def acknowledge(state, job, published):
     previous = state["products"][NAME]
     if (job["serial"] != state["fern"]["cursor"] + 1 or job["previous"] != previous["last_review"]
-            or job["milestone"] != goal(previous["completed_steps"])):
+            or job["milestone"] != goal(previous["completed_steps"], state["fern"])):
         raise Refused("Out-of-order compiler report")
     entry = decision(job)
     # The main product sequence and the method cadence belong to the main queue.
@@ -140,7 +155,7 @@ def turn(home, repo, guard, invoke=projects.builder.invoke):
     previous = (checked(home, history[-1], len(history)) if history
                 else main["products"][NAME])
     item = main["catalog"][NAME]
-    step = goal(previous["completed_steps"])
+    step = goal(previous["completed_steps"], main["fern"])
     job = work["active"]
     if not job:
         if shutil.disk_usage(home).free < RESERVE:
@@ -160,7 +175,7 @@ def turn(home, repo, guard, invoke=projects.builder.invoke):
             raise Refused("Incomplete workflow")
         job = projects.create(home, NAME, docs, base, len(history)+1, {"id": previous["last_review"]},
                               item, milestone=step, dedicated=True,
-                              feedback=fern_games.pending(home, main, history))
+                              feedback=None if "direct_start" in step else fern_games.pending(home, main, history))
         work["active"] = job
         save(path, work)
     if (not ID.fullmatch(job["id"]) or job["serial"] != len(history)+1 or job["name"] != NAME

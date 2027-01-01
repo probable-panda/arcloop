@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">The loop that stopped at nine</title>
+  <desc id="desc">A counter starts at one and adds two. Optimized Fern incorrectly returned nine when asked to stop at ten. Rust and Odin returned no value in three seconds.</desc>
+  <rect width="800" height="500" fill="#112f2a"/>
+  <g font-family="Menlo, monospace" fill="#f7f6ee">
+    <text x="48" y="58" font-size="20" letter-spacing="2.5" fill="#dcff82">FERN 145  /  LOOP TEST</text>
+    <text x="47" y="123" font-size="46" font-family="Georgia, serif">Add two until you reach ten.</text>
+    <path d="M76 225H722m-13-10 13 10-13 10" stroke="#9fbfb0" stroke-width="3" fill="none"/>
+    <g stroke="#9fbfb0" fill="#112f2a" stroke-width="2">
+      <circle cx="79" cy="225" r="29"/><circle cx="196" cy="225" r="29"/><circle cx="313" cy="225" r="29"/>
+      <circle cx="430" cy="225" r="29"/><circle cx="547" cy="225" r="29" fill="#ffb58e" stroke="#ffb58e"/><circle cx="664" cy="225" r="29"/>
+    </g>
+    <g text-anchor="middle" font-size="26">
+      <text x="79" y="234">1</text><text x="196" y="234">3</text><text x="313" y="234">5</text>
+      <text x="430" y="234">7</text><text x="547" y="234" fill="#112f2a">9</text><text x="664" y="234">11</text>
+    </g>
+    <path d="M606 193V268" stroke="#dcff82" stroke-width="2" stroke-dasharray="5 6"/>
+    <text x="606" y="179" text-anchor="middle" fill="#dcff82" font-size="20">10</text>
+    <path d="M48 291H752" stroke="#59756a"/>
+    <g font-size="25">
+      <text x="48" y="343">Fern</text><text x="265" y="343" fill="#ffb58e">Returned 9</text>
+      <text x="48" y="392">Rust</text><text x="265" y="392">No result within 3 s</text>
+      <text x="48" y="441">Odin</text><text x="265" y="441">No result within 3 s</text>
+    </g>
+  </g>
+</svg>

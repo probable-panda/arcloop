@@ -299,6 +299,103 @@ class FernWorker(unittest.TestCase):
         self.main.state["fern"]["games"] = True
         self.main.checkpoint()
 
+    def direct(self, work, prompt, sid, guard, **kwargs):
+        from orchestrator import backends
+        reply = self.native(work, prompt, sid, guard, **kwargs)
+        if prompt.startswith((projects.BUILD, projects.REVIEW)):
+            self.assertIn(backends.RULES, prompt)
+            self.assertIn("ARM64", prompt)
+            self.assertIn("x86-64", prompt)
+            self.assertIn("WebAssembly", prompt)
+            self.assertIn("No C or Clang", prompt)
+            if prompt.startswith(projects.BUILD) and not getattr(self, "host_only", False):
+                source = work / "product/direct/emit.fern"
+                source.parent.mkdir(exist_ok=True)
+                source.write_text("def byte():\n    return %d\n" % len(self.p.calls))
+            if prompt.startswith(projects.REVIEW):
+                self.assertIn(backends.REVIEW, prompt)
+        return reply
+
+    def test_direct_backend_handoff_with_unpublished_history(self):
+        from orchestrator import backends, fern_games
+        self.turn(self.native)
+        state = self.main.state
+        self.assertEqual(state["fern"]["cursor"], 0)
+        fern.pin_backend(self.home, state)
+        self.assertEqual(state["fern"]["direct_start"], 7)
+        report = dict(game="fern-04-sokoban", compiler="older", evidence="queued")
+        state["fern"]["inbox"] = {records.key(report): dict(report=report, serial=1)}
+        self.main.checkpoint()
+        self.assertEqual(status.fern_status(self.home, state)["task"], backends.STAGES[0][0])
+        # A passing legacy review and changes only to the host must not advance.
+        self.host_only = True
+        self.turn(self.direct)
+        work = fern.read(self.home, state)
+        row = fern.checked(self.home, work["history"][-1], 2)
+        self.assertFalse(row["result"]["advanced"])
+        self.host_only = False
+        for index, (title, _) in enumerate(backends.STAGES):
+            self.assertEqual(status.fern_status(self.home, state)["task"], title)
+            self.assertEqual(self.turn(self.direct), "complete")
+            work = fern.read(self.home, state)
+            latest = work["history"][-1]
+            plan = records.load(self.home / "projects" / latest["id"] / "project.json")
+            self.assertEqual(plan["milestone"], backends.goal(7+index, 7))
+            self.assertNotIn("feedback", plan)
+            self.assertEqual(fern_games.pending(self.home, state, work["history"]), report)
+        fern.pin_backend(self.home, state)
+        self.assertEqual(state["fern"]["direct_start"], 7)
+        for i in range(len(work["history"])):
+            self.main.state["fern"]["yield_main"] = False
+            self.main.checkpoint()
+            self.main.tick()
+            self.assertEqual(self.main.state["fern"]["cursor"], i+1)
+        self.turn(self.native)
+        work = fern.read(self.home, self.main.state)
+        plan = records.load(self.home / "projects" / work["history"][-1]["id"] / "project.json")
+        self.assertEqual(plan["feedback"], report)
+
+    def test_direct_backend_preserves_legacy_assignment(self):
+        from orchestrator import backends
+        self.enable_games()
+        def interrupt(work, prompt, *args, **kwargs):
+            if prompt.startswith(projects.REVIEW):
+                raise providers.Unavailable()
+            return self.native(work, prompt, *args, **kwargs)
+        with self.assertRaises(providers.Unavailable):
+            self.turn(interrupt)
+        state = self.main.state
+        fern.pin_backend(self.home, state)
+        self.assertEqual(state["fern"]["direct_start"], 8)
+        self.main.checkpoint()
+        self.p.calls.clear()
+        self.turn(self.native)
+        self.assertEqual([name for name, _ in self.p.calls], ["review"])
+        self.assertEqual(self.turn(self.direct), "complete")
+        step = backends.goal(8, 8)
+        plan = dict(dedicated=True, id="20270101t000000z-f3", previous="old",
+                    name=fern.NAME, milestone=step)
+        for bad in (dict(step, contract="other"), dict(step, goal="weaker"), dict(step, direct_start=7)):
+            altered = dict(plan, milestone=bad)
+            with self.assertRaises(records.Refused):
+                projects.validate_step(altered, altered)
+        for path in ("direct/fixtures/a.fern", "direct/test_a.fern", "direct/driver.py", "x.fern"):
+            self.assertFalse(backends.changed({}, {path: ["n", 0o600]}))
+
+    def test_direct_backend_preserves_pending_legacy_repair(self):
+        self.enable_games()
+        state = self.main.state
+        self.verdict = "CHANGES"
+        self.turn(self.native)
+        fern.pin_backend(self.home, state)
+        self.assertEqual(state["fern"]["direct_start"], 8)
+        self.main.checkpoint()
+        self.assertEqual(status.fern_status(self.home, state)["task"], fern.goal(6)["title"])
+        self.verdict = "PASS"
+        self.turn(self.native)
+        self.turn(self.direct)
+        self.assertIn("ARM64", status.fern_status(self.home, state)["task"])
+
     def test_game_feedback_recovery(self):
         from orchestrator import fern_games
         self.enable_games()

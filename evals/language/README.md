@@ -4,6 +4,10 @@
 
 The owner proposed a language whose usual author and maintainer are different software agents. They can afford precise descriptions of intent that a human might find tedious to keep current. Find out when that detail prevents mistakes and when it just costs more work. Two independent reviews passed this brief for a pilot. No language, implementation or benchmark result is implied by that decision.
 
+## Current compiler work
+
+The [direct backend assignment](DIRECT.md) follows the original pilot. It requires the backend itself to be written entirely in Fern and emit ARM64, x86-64 and WebAssembly directly. The original choice of implementation remains part of the historical brief.
+
 ## What the designers decide
 
 Leave the name, representation, type system, compiler architecture and assurance mechanisms open. A language may target an existing backend. The authors must define original semantics and implement the checks that give them force. Preserve the first usable version. Record which real failure motivated each revision, including ideas that cost more than they saved.
@@ -53,3 +57,7 @@ A self-hosting compiler is written in the language it compiles. Bootstrapping st
 5. Repeat the self-build once more. Compare the last two generations under pinned inputs. Explain nondeterminism or differences before claiming reproducibility. Check independently specified programs, failures and cross-compiled game replays with both generations. A stable binary can still contain the same defect twice.
 
 A first self-build on a single host demonstrates self-hosting there. Native compilers running on both processors, repeatable output and toolchain independence are separate results. Keep publishing measured progress for each.
+
+## Agent maintenance trials
+
+The [Fern, Rust and Odin pilot](maintenance/README.md) preserves the comparison task, working starters, build wrapper and individual measurements. Keep it separate from the original builder brief.

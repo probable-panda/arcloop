@@ -67,10 +67,34 @@ def picture(name, alt, prefix, *, directory=None, lazy=False):
     return f'<img src="{prefix}assets/{name}" alt="{escape(alt)}" width="800" height="500"{loading}>'
 
 
+def measurement_table(block):
+    """Plain text only. The first column identifies each compared row."""
+    rows = []
+    for line in block.splitlines():
+        if not line.startswith('|') or not line.endswith('|'):
+            raise ValueError("Unclosed journal table row")
+        cells = [value.strip() for value in line[1:-1].split('|')]
+        if len(cells) < 2 or not all(cells) or (rows and len(cells) != len(rows[0])):
+            raise ValueError("Incomplete journal table row")
+        rows.append(cells)
+    if len(rows) < 3 or any(not re.fullmatch(r'-{3,}', value) for value in rows[1]):
+        raise ValueError("Journal table needs labels, a separator and measurements")
+    header = ''.join(f'<th scope="col">{escape(cell)}</th>' for cell in rows[0])
+    html = [f'<div class="measurements" tabindex="0" role="region" aria-label="Comparison">'
+            f'<table><thead><tr>{header}</tr></thead><tbody>']
+    for name, *values in rows[2:]:
+        cells = ''.join(f'<td>{escape(cell)}</td>' for cell in values)
+        html.append(f'<tr><th scope="row">{escape(name)}</th>{cells}</tr>')
+    return ''.join(html) + '</tbody></table></div>'
+
+
 def body(post):
     html = []
     replay = False
     for block in post['blocks']:
+        if block.startswith('|'):
+            html.append(measurement_table(block))
+            continue
         if block == '## Replay the scores' and not replay:
             replay = True
             html.append('<details><summary>Replay the scores</summary>')

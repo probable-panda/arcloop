@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p scratch
+export TMPDIR="$PWD/scratch"
+rm -f scratch/game scratch/new-game scratch/game.o
+if test -f src/bridge.fern; then
+    ./tool/run native-c --target web ../src/clock.fern ../src/game.fern ../src/bridge.fern >scratch/game.c
+    clang -O3 -fwrapv -fno-strict-aliasing -Wno-parentheses-equality -c scratch/game.c -o scratch/game.o
+elif test -f src/bridge.rs; then
+    ./tool/bin/rustc --edition 2021 --crate-type lib src/bridge.rs -C opt-level=3 -C panic=abort --emit=obj -o scratch/game.o
+else
+    ./tool/odin build src -build-mode:obj -no-entry-point -o:speed -out:scratch/game.o
+fi
+clang -O3 driver.c scratch/game.o -o scratch/new-game
+mv scratch/new-game scratch/game

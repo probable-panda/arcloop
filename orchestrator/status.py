@@ -79,7 +79,7 @@ def fern_status(home, state):
         entry = (fern.checked(home, data["history"][-1], count)
                  if count else state["products"][fern.NAME])
         completed = entry["completed_steps"]
-        step = fern.goal(completed)
+        step = fern.goal(completed, state["fern"])
         active = data["active"]
         phase = "Preparing next build"
         if active:
