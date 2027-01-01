@@ -45,11 +45,11 @@
     }
   ],
   "fern": {
-    "task": "Feedback from Echo Vault · Fern",
-    "phase": "Awaiting worker update",
-    "completed": 74,
+    "task": "Fern improvement 71",
+    "phase": "Building",
+    "completed": 75,
     "verified": 4,
-    "reports": 5
+    "reports": 6
   },
-  "checked": "2027-01-01T07:48:23Z"
+  "checked": "2027-01-01T07:48:41Z"
 }
