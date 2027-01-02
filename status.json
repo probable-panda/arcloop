@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Platformer + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-02T16:22:38Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Compare drafts · macOS",
     "task": "Revisit"
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2027-01-02T16:23:43Z"
+  "checked": "2027-01-02T16:26:17Z"
 }
