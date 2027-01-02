@@ -1,14 +1,15 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-02T01:47:05Z"
+    "name": "Crate puzzles · Fern",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-02T02:38:50Z",
+    "builder": "Gemini 4 Neon XHigh"
   },
   "upcoming": {
-    "name": "Crate puzzles · Fern",
-    "task": "Revisit"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -20,10 +21,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Crate puzzles · Fern",
-      "post": "loop-20270101t193249z-p358"
-    },
     {
       "name": "Camber Span"
     },
@@ -45,7 +42,7 @@
     "phase": "Building",
     "completed": 104,
     "verified": 4,
-    "reports": 3
+    "reports": 2
   },
-  "checked": "2027-01-02T02:36:12Z"
+  "checked": "2027-01-02T02:39:02Z"
 }
