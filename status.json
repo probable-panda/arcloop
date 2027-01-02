@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2027-01-02T09:25:59Z"
+  },
   "upcoming": {
     "name": "Echo Vault · Fern",
     "task": "Revisit"
@@ -38,5 +43,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T10:13:04Z"
+  "checked": "2027-01-02T10:14:07Z"
 }
