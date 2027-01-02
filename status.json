@@ -3,7 +3,7 @@
   "current": {
     "name": "Field inspection · mobile",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2027-01-02T08:29:07Z"
   },
   "upcoming": {
@@ -40,5 +40,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2027-01-02T08:32:06Z"
+  "checked": "2027-01-02T08:32:24Z"
 }
