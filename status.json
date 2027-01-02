@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-02T16:44:48Z"
+    "name": "Cargo recovery + Offline sync",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-02T17:18:31Z"
   },
   "upcoming": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial"
+    "name": "Camber Span",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -41,7 +41,7 @@
     "phase": "Independent review",
     "completed": 104,
     "verified": 4,
-    "reports": 1
+    "reports": 0
   },
-  "checked": "2027-01-02T17:17:34Z"
+  "checked": "2027-01-02T17:18:37Z"
 }
