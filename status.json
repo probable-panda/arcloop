@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-02T14:07:30Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Night Shift · Fern",
     "task": "Revisit"
@@ -43,5 +38,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T14:29:59Z"
+  "checked": "2027-01-02T14:32:33Z"
 }
