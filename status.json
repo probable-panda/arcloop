@@ -3,7 +3,7 @@
   "current": {
     "name": "Cargo recovery + Offline sync",
     "task": "Workflow trial",
-    "phase": "Testing the workflow",
+    "phase": "Checking publication",
     "started": "2027-01-02T00:39:38Z"
   },
   "upcoming": {
@@ -50,5 +50,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T00:43:34Z"
+  "checked": "2027-01-02T00:43:52Z"
 }
