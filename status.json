@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "current": null,
+  "current": {
+    "name": "Fern",
+    "task": "Journal report",
+    "phase": "Preparing report",
+    "started": "2027-01-01T23:39:38Z"
+  },
   "upcoming": {
     "name": "Brass Meridian",
     "task": "Improve a measured limitation"
@@ -45,5 +50,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T00:12:13Z"
+  "checked": "2027-01-02T00:15:33Z"
 }
