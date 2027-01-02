@@ -1,20 +1,18 @@
 {
   "version": 1,
   "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-02T07:08:41Z"
+    "name": "Night Shift · Fern",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-02T06:15:41Z",
+    "builder": "Gemini 4 Neon XHigh"
   },
   "upcoming": {
-    "name": "Night Shift · Fern",
-    "task": "Resume build"
+    "name": "Recording publisher + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
-    {
-      "name": "Night Shift · Fern"
-    },
     {
       "name": "Echo Vault · Fern"
     },
@@ -43,5 +41,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T07:33:28Z"
+  "checked": "2027-01-02T07:34:47Z"
 }
