@@ -1,13 +1,8 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Offline sync",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-02T02:53:49Z"
-  },
+  "current": null,
   "upcoming": {
-    "name": "Workflow comparison",
+    "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -47,5 +42,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T02:53:50Z"
+  "checked": "2027-01-02T02:57:55Z"
 }
