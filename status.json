@@ -1,8 +1,13 @@
 {
   "version": 1,
-  "current": null,
-  "upcoming": {
+  "current": {
     "name": "Offline sync + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-02T04:05:33Z"
+  },
+  "upcoming": {
+    "name": "Workflow comparison",
     "task": "Workflow trial"
   },
   "waiting": null,
@@ -42,5 +47,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2027-01-02T04:05:24Z"
+  "checked": "2027-01-02T04:05:52Z"
 }
