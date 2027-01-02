@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Recording publisher + Platformer",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-01T23:49:36Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Field inspection · mobile",
     "task": "Revisit"
@@ -50,5 +45,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-01T23:55:12Z"
+  "checked": "2027-01-02T00:00:03Z"
 }
