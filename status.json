@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Crate puzzles · Fern",
-    "task": "Repair",
-    "phase": "Building",
-    "started": "2027-01-02T02:38:50Z",
-    "builder": "Gemini 4 Neon XHigh"
-  },
+  "current": null,
   "upcoming": {
     "name": "Offline sync + Platformer",
     "task": "Workflow trial"
@@ -21,6 +15,10 @@
     }
   ],
   "pending": [
+    {
+      "name": "Crate puzzles · Fern",
+      "post": "loop-20270101t193249z-p358"
+    },
     {
       "name": "Camber Span"
     },
@@ -44,5 +42,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2027-01-02T03:58:22Z"
+  "checked": "2027-01-02T03:58:42Z"
 }
