@@ -35,10 +35,10 @@
   ],
   "fern": {
     "task": "Ship the direct toolchain to games",
-    "phase": "Awaiting worker update",
+    "phase": "Building",
     "completed": 104,
     "verified": 4,
-    "reports": 0
+    "reports": 1
   },
-  "checked": "2027-01-02T08:50:11Z"
+  "checked": "2027-01-02T08:50:44Z"
 }
