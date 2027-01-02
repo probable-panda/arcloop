@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-02T08:50:31Z"
+    "name": "Compare drafts · macOS",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-02T09:40:02Z"
   },
   "upcoming": {
-    "name": "Compare drafts · macOS",
-    "task": "Revisit"
+    "name": "Offline sync + Platformer",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -24,9 +24,6 @@
   ],
   "pending": [
     {
-      "name": "Compare drafts · macOS"
-    },
-    {
       "name": "Frame-by-frame animation · iPad"
     },
     {
@@ -41,7 +38,7 @@
     "phase": "Independent review",
     "completed": 104,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2027-01-02T09:35:41Z"
+  "checked": "2027-01-02T09:40:03Z"
 }
