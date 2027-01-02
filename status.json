@@ -3,7 +3,7 @@
   "current": {
     "name": "Night Shift · Fern",
     "task": "Repair",
-    "phase": "Building",
+    "phase": "Retrospective",
     "started": "2027-01-02T14:44:19Z",
     "builder": "Gemini 4 Neon XHigh"
   },
@@ -41,5 +41,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T14:48:55Z"
+  "checked": "2027-01-02T14:49:28Z"
 }
