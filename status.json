@@ -1,15 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2027-01-02T14:02:45Z",
-    "builder": "GPT-6.2 Sol"
+    "name": "Inventory + Platformer",
+    "task": "Workflow trial",
+    "phase": "Testing the workflow",
+    "started": "2027-01-02T14:07:30Z"
   },
   "upcoming": {
-    "name": "Inventory + Platformer",
-    "task": "Workflow trial"
+    "name": "Night Shift · Fern",
+    "task": "Revisit"
   },
   "waiting": null,
   "repairs": [
@@ -18,6 +17,9 @@
     },
     {
       "name": "Echo Vault · Fern"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "pending": [
@@ -41,5 +43,5 @@
     "verified": 4,
     "reports": 0
   },
-  "checked": "2027-01-02T14:07:02Z"
+  "checked": "2027-01-02T14:07:34Z"
 }
