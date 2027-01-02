@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Cargo recovery + Room reservations",
-    "task": "Workflow trial",
-    "phase": "Testing the workflow",
-    "started": "2027-01-02T01:32:55Z"
-  },
+  "current": null,
   "upcoming": {
     "name": "Compare drafts · macOS",
     "task": "Revisit"
@@ -47,5 +42,5 @@
     "verified": 4,
     "reports": 2
   },
-  "checked": "2027-01-02T01:55:21Z"
+  "checked": "2027-01-02T01:59:11Z"
 }
