@@ -1,14 +1,14 @@
 {
   "version": 1,
   "current": {
-    "name": "Fern",
-    "task": "Journal report",
-    "phase": "Preparing report",
-    "started": "2027-01-02T00:43:29Z"
+    "name": "Reeds of the Drowned Light",
+    "task": "Repair",
+    "phase": "Building",
+    "started": "2027-01-02T01:17:18Z"
   },
   "upcoming": {
-    "name": "Reeds of the Drowned Light",
-    "task": "Revisit"
+    "name": "Cargo recovery + Room reservations",
+    "task": "Workflow trial"
   },
   "waiting": null,
   "repairs": [
@@ -20,9 +20,6 @@
     }
   ],
   "pending": [
-    {
-      "name": "Reeds of the Drowned Light"
-    },
     {
       "name": "Compare drafts · macOS"
     },
@@ -45,7 +42,7 @@
     "phase": "Building",
     "completed": 104,
     "verified": 4,
-    "reports": 2
+    "reports": 1
   },
-  "checked": "2027-01-02T01:15:18Z"
+  "checked": "2027-01-02T01:17:23Z"
 }
