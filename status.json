@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "current": {
-    "name": "Camber Span",
-    "task": "Repair",
-    "phase": "Independent review",
-    "started": "2027-01-02T10:42:01Z",
-    "builder": "GPT-6.2 Sol"
-  },
+  "current": null,
   "upcoming": {
     "name": "Recording publisher + Platformer",
     "task": "Workflow trial"
@@ -32,6 +26,9 @@
     },
     {
       "name": "Compare drafts · macOS"
+    },
+    {
+      "name": "Camber Span"
     }
   ],
   "fern": {
@@ -41,5 +38,5 @@
     "verified": 4,
     "reports": 1
   },
-  "checked": "2027-01-02T10:44:57Z"
+  "checked": "2027-01-02T10:46:45Z"
 }
